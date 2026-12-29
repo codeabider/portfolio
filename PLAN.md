@@ -1,0 +1,179 @@
+# Plan — Personal Portfolio (Harshdeep Bilaiya)
+
+## Goal
+
+Build a complete, polished, static-deployable personal portfolio for Harshdeep
+Bilaiya — a senior frontend engineer (10+ years) who also builds practical local
+AI systems (RAG, voice/vision assistants, model integrations, coding-agent
+workflows). The site must feel like the work of an experienced frontend
+engineer, present only evidence-backed content, support editable Markdown/TS
+case studies and projects, and deploy to GitHub Pages at
+`https://codeabider.github.io/portfolio/` via GitHub Actions.
+
+## Stack (decided)
+
+- **Framework:** SvelteKit 2 + Svelte 5 + TypeScript + Vite, `@sveltejs/adapter-static`
+  with every route prerendered (static HTML per route, `404.html` fallback for
+  unknown paths on GitHub Pages).
+- **Base path:** `paths.base = process.env.BASE_PATH || ''`; workflow sets
+  `BASE_PATH=/${{ github.event.repository.name }}` (`/portfolio`).
+- **Content layer:** typed TypeScript modules in `content/`
+  (`content/profile.ts`, `content/projects/*.ts`, `content/experience/*.ts`),
+  each project/case study is one file with typed metadata + Markdown body
+  rendered with `marked`. Loaded eagerly via `import.meta.glob('/content/...')`.
+- **Assets:** `static/images/projects/<slug>/`, `static/images/experience/`,
+  `static/favicon.svg`, `static/og-image.png`. No runtime GitHub API calls.
+- **Fonts:** self-hosted via `@fontsource-variable/*` packages (no runtime
+  Google Fonts requests).
+- **Testing:** Vitest for content-integrity and utility tests; `svelte-check`
+  for types; ESLint/Prettier for lint/format; `vite build` for production.
+- **Deployment:** `.github/workflows/deploy.yml` using official GitHub Pages
+  actions (`actions/configure-pages`, `actions/upload-pages-artifact`,
+  `actions/deploy-pages`). Nothing is pushed or deployed externally without the
+  owner's explicit instruction.
+
+## Design direction
+
+- **Identity:** "Ink & signal" — deep ink-green/near-black surfaces, warm ivory
+  text, sage muted text, a restrained signal-lime accent with a small copper
+  secondary. Hairline borders, subtle grain, layered cards. No heavy glow
+  gradients, no giant text walls, no template look.
+- **Type:** editorial serif display (Fraunces variable), clean sans body
+  (Inter variable), mono metadata/labels (JetBrains Mono variable).
+- **Hero:** large editorial name + concise positioning ("Senior frontend
+  engineer building polished interfaces and practical local AI systems"),
+  primary CTA to projects, secondary to experience, and an understated
+  canvas-based node/constellation "signal field" (paused for
+  `prefers-reduced-motion`, offscreen, or hidden tab; static fallback).
+- **Motion:** subtle IntersectionObserver scroll reveals, refined hover
+  states, optional lightbox transitions. No scroll hijacking.
+- **Responsive:** 390 / 768 / 1024 / 1440 px layouts, no horizontal overflow.
+- **Accessibility:** semantic landmarks, skip link, visible focus, keyboard
+  operable menu/filters/lightbox, alt text, AA contrast, reduced-motion
+  support, unique title/description/OG metadata per page.
+
+## Information architecture
+
+- `/` Home — hero, intro, CTAs, selected projects, engineering strengths, AI
+  work, professional highlights, contact band.
+- `/projects/` Gallery — category filters (All, Frontend, AI Agents, RAG,
+  Full Stack, Experiments) with counts, polished preview cards, kind/status
+  badges, links.
+- `/projects/[slug]/` Project detail — overview/motivation, gallery +
+  accessible lightbox, main features, architecture diagram, data flow, my
+  contribution, technical decisions & trade-offs, challenges & lessons,
+  stack, repo/demo links, related projects.
+- `/experience/` — readable timeline of 4 roles + case study cards.
+- `/experience/[slug]/` — professional case study pages (markdown): company
+  or anonymized description, role/timeframe, product context, ownership,
+  technical challenges, architecture approach, collaboration/leadership,
+  verified outcomes only, technologies, lessons. Flagged `needsReview` where
+  the owner should review before publishing.
+- `/about/` — narrative, grouped skills with evidence links (no percentages),
+  writing & talks, education.
+- `/contact/` — email, GitHub, LinkedIn, location, copy-email affordance.
+- 404 — useful not-found experience linking back to home/projects.
+
+## Projects (8 curated, evidence-backed)
+
+1. `magical-companion` — Magical Companion (Lumos) — local-first, voice-first
+   AI companion (Svelte 5 + Three.js + FastAPI + Ollama + hybrid RAG +
+   faster-whisper/Kokoro + wake phrase). [AI Agents, RAG] — local project.
+2. `local-ai-observer` — Local AI Observer — private local voice + vision
+   assistant (Svelte 5 + FastAPI + Ollama vision + Moonshine STT + Kokoro TTS
+   + macOS camera + WebSockets + SQLite). [AI Agents, Full Stack].
+3. `workout-buddy` — Workout Buddy — local-first AI workout coach: MediaPipe
+   Pose Landmarker in-browser + deterministic TS rep engine + Ollama coach.
+   [AI Agents, Frontend].
+4. `magic-wand` — Magic Wand — Raspberry Pi 5 AI wand: Moonshine ASR + Gemma 3
+   1B via Ollama, spellbook fast path, LED effects, Telegram bot; software
+   tested, Pi hardware wiring pending. [AI Agents, Experiments].
+5. `ai-agent-tutorial` — AI Agent Tutorial — learn-by-uncommenting local AI
+   companion (Svelte + FastAPI + Ollama + RAG + streaming + voice, LEARN_01–18).
+   [RAG, Full Stack].
+6. `workout-tracker` — Workout Tracker — local-first strength/body tracker
+   with optional Supabase sync; live at
+   https://codeabider.github.io/workout-tracker/ . [Frontend, Full Stack].
+7. `birthday-card` — Birthday Card — interactive multi-scene SvelteKit
+   birthday experience; live at https://codeabider.github.io/birthday-card/ .
+   [Frontend, Experiments].
+8. `thank-you-note-threejs` — Thank You Note (Three.js) — personalised
+   Three.js 3D thank-you note; live at
+   https://codeabider.github.io/thank-you-note-threejs/ . [Experiments,
+   Frontend].
+
+## Content rules (non-negotiable)
+
+- Use only facts from `resume/`, local project docs/source, and the public
+  GitHub profile. Do not invent metrics, employers, responsibilities, or
+  project details.
+- Never copy the resume PDF, phone number, proprietary code, internal
+  screenshots, or confidential employer material into the site or repo.
+- Resume PDF stays gitignored. Phone number is not published.
+- Professional case studies are grounded in resume statements; mark
+  `needsReview: true` with a visible, subtle review notice until the owner
+  approves.
+- Local-only projects have no public repo link; show honest availability text
+  instead of fake links.
+- Illustrative previews are labelled "Illustrative preview"; real screenshots
+  are labelled as screenshots.
+
+## Milestones & acceptance criteria
+
+### M1 — Scaffold, content layer, docs
+- SvelteKit + TS + adapter-static scaffold, design tokens, fonts, favicon,
+  base-path helper, 404, SEO component.
+- Typed content (`content/profile.ts`, 8 projects, 4 experience roles + 4 case
+  studies), content loader, markdown renderer.
+- README.md, CONTENT_GUIDE.md, DEPLOYMENT.md, MISSING_INFO.md + workflow.
+- Acceptance: `npm run dev`, `npm run check`, `npm run test`, `npm run lint`,
+  `npm run build` work; `BASE_PATH=/portfolio npm run build` emits all routes.
+
+### M2 — Pages & components
+- Layout/header/footer, home, project gallery + filters, project details,
+  experience + case studies, about/skills, contact, 404.
+- Components: hero signal canvas, reveal, project card, gallery/lightbox,
+  architecture diagram, data-flow list, tags, icon set, skill groups,
+  timeline, copy-email, theme tokens.
+- Acceptance: all routes render; navigation works; filters/lightbox keyboard
+  accessible; content matches brief.
+
+### M3 — Assets & visual polish
+- Real screenshots (headless Chrome) for deployed projects; original abstract
+  SVG illustrations for local AI projects; OG image; favicon; image `srcset`
+  for screenshots where produced.
+- Responsive checks at 390 / 768 / 1280 / 1440; reduced-motion; focus states.
+- Acceptance: screenshots/illustrations labelled correctly; zero horizontal
+  overflow; no console errors; AA contrast.
+
+### M4 — Verification & docs
+- Vitest content tests; svelte-check; lint; production build with and without
+  `BASE_PATH`; local static serve of `build/` under `/portfolio/` verifying
+  direct URLs and 404 fallback; visual screenshots of final site (desktop +
+  mobile); verify no resume PDF or private data in `build/`; update all docs
+  and git commits (local only, no push/deploy).
+- Acceptance: all checks green, evidence recorded in `PROGRESS.md`, review
+  remediation complete.
+
+## Risks
+
+- Headless Chrome screenshots of live sites may fail/timeout → fall back to
+  clean original illustrations, labelled illustrative.
+- Prerender + base path + 404 on GitHub Pages needs explicit verification →
+  test locally under `/portfolio/` subpath.
+- Current-employer/NDA sensitivity → keep case studies resume-grounded,
+  flagged `needsReview`, no confidential details.
+- Scope/time → prioritise complete working portfolio over extra polish; max 2
+  remediation cycles per milestone.
+
+## Commands
+
+```bash
+npm install
+npm run dev        # local preview
+npm run check      # svelte-check / TypeScript
+npm run test       # Vitest
+npm run lint       # ESLint
+npm run build      # production build (BASE_PATH=/portfolio for GH Pages)
+npm run preview    # preview build
+```

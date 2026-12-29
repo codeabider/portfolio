@@ -27,8 +27,8 @@ export default {
       width: 1440,
       height: 900,
       kind: 'screenshot',
-      alt: 'Screenshot of the Birthday Card live site landing / gate scene.',
-      caption: 'Screenshot captured from the live site at codeabider.github.io/birthday-card.'
+      alt: 'Screenshot of the Birthday Card live site showing a cinematic filmstrip scene ("it\'s your time").',
+      caption: 'Screenshot captured from the live site at codeabider.github.io/birthday-card (personalised with a sample ?for= name).'
     }
   ],
   body: `Birthday Card is a multi-scene birthday experience built with SvelteKit and Svelte 5 runes, deployed as a static site on GitHub Pages. It opens behind a BirthdayGate, personalises the recipient through a \`?for=\` query (persona state), and stages a flow with progress and restore so a refresh resumes where the visitor left off.

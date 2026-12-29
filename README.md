@@ -1,0 +1,64 @@
+# Portfolio — Harshdeep Bilaiya
+
+A static, prerendered portfolio for a senior frontend engineer who also builds
+practical local-first AI systems. Design: **Ink & signal** — near-black ink-green
+surfaces, warm ivory text, sage muted text, restrained signal-lime accent.
+
+Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
+
+## Stack
+
+- SvelteKit 2 + Svelte 5 (runes) + TypeScript (strict) + Vite
+- `@sveltejs/adapter-static` — every route prerendered, `404.html` fallback
+- Content layer: typed TypeScript files in `content/` (one file per project /
+  case study, Markdown bodies rendered with `marked`)
+- Self-hosted fonts via `@fontsource-variable/*` (Fraunces, Inter, JetBrains Mono)
+- Vitest content-integrity tests, `svelte-check`, ESLint
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # local preview at http://localhost:5173
+npm run check      # svelte-check / TypeScript
+npm run test       # Vitest
+npm run lint       # ESLint
+npm run build      # production build → build/ (root paths)
+BASE_PATH=/portfolio npm run build   # GitHub Pages subpath build
+npm run preview    # preview the production build
+```
+
+## Structure
+
+```text
+content/
+  profile.ts            # identity, strengths, skills, writing, education
+  projects/<slug>.ts    # one typed file per project (metadata + Markdown)
+  experience/<slug>.ts  # one typed file per role / case study
+src/
+  lib/types.ts          # Project, CaseStudy, Profile types
+  lib/content.ts        # eager glob loader, helpers (featured, related, counts)
+  lib/markdown.ts       # marked renderer
+  lib/components/       # Seo, Reveal, SignalField, ProjectCard, Lightbox, …
+  routes/               # /, /projects, /projects/[slug], /experience,
+                        # /experience/[slug], /about, /contact, +error
+static/
+  favicon.svg  og-image.png  .nojekyll  robots.txt
+  images/projects/<slug>/   # screenshots / original SVG illustrations
+.github/workflows/deploy.yml  # GitHub Pages (check → test → lint → build → deploy)
+```
+
+## Editing content
+
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) — adding a project is one new file in
+`content/projects/` plus images in `static/images/projects/<slug>/`.
+
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md). Nothing is published automatically from
+this repo until you push to `main` with GitHub Pages enabled.
+
+## Known open items
+
+See [MISSING_INFO.md](MISSING_INFO.md) (owner review of case studies, article
+URLs, local-project demos).

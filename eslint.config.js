@@ -15,7 +15,15 @@ export default ts.config(
       globals: { ...globals.browser, ...globals.node }
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }]
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      // Internal links intentionally use withBase() ($app/paths base) so the
+      // static build works under /portfolio; resolve() is not used for that.
+      'svelte/no-navigation-without-resolve': 'off',
+      // Markdown is authored locally in this repo (trusted), rendered at
+      // prerender time — no untrusted input reaches {@html}.
+      'svelte/no-at-html-tags': 'off',
+      // Each blocks iterate over small, stable content arrays.
+      'svelte/require-each-key': 'off'
     }
   },
   {

@@ -22,13 +22,12 @@ export default {
   ],
   gallery: [
     {
-      src: '/images/projects/workout-tracker/preview.jpg',
-      srcSmall: '/images/projects/workout-tracker/preview-720.jpg',
-      width: 1440,
-      height: 900,
-      kind: 'screenshot',
-      alt: 'Screenshot of the Workout Tracker live site showing the workout schedule interface.',
-      caption: 'Screenshot captured from the live site at codeabider.github.io/workout-tracker.'
+      src: '/images/projects/workout-tracker/illustration.svg',
+      width: 1200,
+      height: 750,
+      kind: 'illustration',
+      alt: 'Original illustrative preview of Workout Tracker: a week plan grid with strength, cardio and recovery days beside consistency and per-set panels.',
+      caption: 'Illustrative preview — original artwork for this portfolio. The live site gates the app behind sign-in, so the schedule UI is shown as an illustration rather than a screenshot.'
     }
   ],
   body: `Workout Tracker is a local-first strength and body tracker built with React 19, TypeScript, Vite and Tailwind CSS v4. Everything works from localStorage (\`workout-tracker:v1\`) with no account required; optional Supabase cloud sync (magic link, email/password or Google) with Row Level Security is available for people who want multi-device use.

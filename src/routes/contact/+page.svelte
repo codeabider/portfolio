@@ -1,0 +1,91 @@
+<script lang="ts">
+  import Seo from '$lib/components/Seo.svelte';
+  import Reveal from '$lib/components/Reveal.svelte';
+  import CopyEmail from '$lib/components/CopyEmail.svelte';
+  import { profile } from '$lib/content';
+  import { withBase } from '$lib/paths';
+</script>
+
+<Seo
+  title="Contact — Harshdeep Bilaiya"
+  description="Contact Harshdeep Bilaiya: email, GitHub and LinkedIn. Based in Pune, India; working with clients across the USA, UK and EU."
+  path="/contact/"
+/>
+
+<section class="block first">
+  <div class="wrap">
+    <Reveal>
+      <p class="eyebrow">01 — Contact</p>
+      <h1>Say hello.</h1>
+      <p class="lead">
+        The fastest way to reach me is email. I am open to conversations about frontend engineering roles,
+        AI product work, and collaborations — and happy to walk through any project on this site.
+      </p>
+    </Reveal>
+
+    <Reveal>
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <h2>Email</h2>
+          <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+          <CopyEmail />
+        </div>
+        <div class="card contact-card">
+          <h2>Elsewhere</h2>
+          <ul class="links">
+            <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub — codeabider ↗</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn — Harshdeep Bilaiya ↗</a></li>
+          </ul>
+        </div>
+        <div class="card contact-card">
+          <h2>Location &amp; background</h2>
+          <p>Based in {profile.location}.</p>
+          <p>
+            10+ years in BFS and enterprise frontend work, with clients across the USA, UK and EU. See
+            <a href={withBase('/experience/')}>experience</a> for the full story.
+          </p>
+        </div>
+      </div>
+      <p class="note">
+        I do not publish a phone number or a resume PDF here — the experience pages carry the evidence, and I am
+        glad to share a tailored resume on request.
+      </p>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .first {
+    border-top: none;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .contact-card {
+    padding: 1.6rem;
+  }
+  .contact-card a {
+    color: var(--accent);
+  }
+  .links {
+    padding-left: 1.2rem;
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .links li {
+    margin-bottom: 0.7rem;
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .note {
+    margin-top: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--sage);
+  }
+</style>

@@ -48,7 +48,7 @@ The differentiator is the combination of enterprise frontend delivery depth and 
   - Professional case studies stay grounded in resume statements and flagged `needsReview: true` (visible draft notice) until the owner approves each one.
   - Public contact details are email, location (Pune, India), GitHub, and LinkedIn only.
   - Nothing is pushed or deployed externally without the owner's explicit instruction.
-- **Open / undecided facts (do not fabricate):** owner approval of the four case studies; article URLs and talk link/recording; whether a resume PDF will be published and how; public repos or recorded demos for local-only projects; representative screenshots for sign-in/input-gated demos; push/deploy to GitHub Pages.
+- **Open / undecided facts (do not fabricate):** owner approval of the four case studies; whether a resume PDF will be published and how; public repos or recorded demos for local-only projects; representative screenshots for sign-in/input-gated demos; push/deploy to GitHub Pages.
 
 ## Brand Commitments
 
@@ -59,12 +59,12 @@ The differentiator is the combination of enterprise frontend delivery depth and 
 ## Evidence on Hand
 
 - Resume: `resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf` (private; gitignored, and must never be published or copied into a build). Roles: UBS Business Solutions (Associate Director, Tech Engineer), Nagarro Enterprise (Staff Engineer), Globant India (Software Designer / Tech Lead), Cognizant (Programmer Analyst); B.E. Computer Science, Rishiraj Institute of Technology, 2011–2015.
-- Profile content: `content/profile.ts` (positioning, summary, strengths, AI focus, highlights, skill groups with evidence links, writing titles, talk, education, contact).
+- Profile content: `content/profile.ts` (positioning, summary, strengths, AI focus, highlights, skill groups with evidence links, writing titles with Medium URLs, talk with YouTube link, education, contact).
 - Projects: `content/projects/{magical-companion,local-ai-observer,workout-buddy,magic-wand,ai-agent-tutorial,workout-tracker,birthday-card,thank-you-note-threejs}.ts`. Source material: local folders in `/Users/harshdeep/Documents/webdev` (READMEs, docs, dependencies) and public live demos for workout-tracker, birthday-card, and thank-you-note-threejs.
 - Case studies: `content/experience/{ubs-knowledge-graph-tooling,nagarro-bfs-angular-platform,globant-react-micro-frontends,cognizant-accessibility-component-library}.ts` — all `needsReview: true`.
 - Media: `static/images/projects/<slug>/` — 1 real screenshot set (birthday-card `?for=Alex` scene, full + 720px variant) and 7 original SVG illustrations labelled "Illustrative preview"; `static/og-image.png` (1200×630), `static/favicon.svg`, `static/robots.txt`.
 - Public presence: GitHub `https://github.com/codeabider`, LinkedIn `https://www.linkedin.com/in/harshdeep-bilaiya`.
-- Known absences (state them; do not fill by invention): article URLs, talk link, public repos/demos for the five local-only projects, owner-approved case-study wording, published resume PDF.
+- Known absences (state them; do not fill by invention): public repos/demos for the five local-only projects, owner-approved case-study wording, published resume PDF.
 
 ## Product Principles
 

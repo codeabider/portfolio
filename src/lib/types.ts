@@ -93,7 +93,15 @@ export interface SkillGroup {
 
 export interface WritingItem {
   title: string;
+  /** Public article URL; omit when the piece is not linked anywhere. */
+  href?: string;
   note?: string;
+}
+
+export interface TalkItem {
+  title: string;
+  /** Public recording or slides URL; omit when nothing is linked yet. */
+  href?: string;
 }
 
 export interface Profile {
@@ -112,6 +120,6 @@ export interface Profile {
   highlights: Array<{ company: string; title: string; body: string; href: string }>;
   skillGroups: SkillGroup[];
   writing: WritingItem[];
-  talks: string[];
+  talks: TalkItem[];
   education: Array<{ school: string; degree: string; timeframe: string }>;
 }

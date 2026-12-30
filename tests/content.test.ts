@@ -127,6 +127,19 @@ describe('profile & privacy', () => {
     expect(profile.writing).toHaveLength(5);
   });
 
+  it('writing and talks link to public sources', () => {
+    expect(profile.writing.length).toBeGreaterThanOrEqual(5);
+    for (const item of profile.writing) {
+      expect(item.title.trim(), 'writing title').not.toBe('');
+      expect(item.href, item.title).toMatch(/^https:\/\//);
+    }
+    expect(profile.talks.length).toBeGreaterThanOrEqual(1);
+    for (const talk of profile.talks) {
+      expect(talk.title.trim(), 'talk title').not.toBe('');
+      expect(talk.href, talk.title).toMatch(/^https:\/\//);
+    }
+  });
+
   it('no phone number or placeholder text in published content', () => {
     const everything = [
       JSON.stringify(profile),

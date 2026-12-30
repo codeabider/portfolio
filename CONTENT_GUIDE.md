@@ -88,8 +88,10 @@ grounded in resume statements only.
 Edit `content/profile.ts` for name, role, headline, positioning, summary,
 location, email, GitHub, LinkedIn, strengths, AI focus, highlights, skill
 groups (no percentages — evidence links point at project/case-study routes),
-writing titles, talks, and education. The phone number is deliberately not
-published; do not add it. `siteUrl` is the canonical base used for
+writing entries (`title` + optional `href`), talks (`title` + optional `href`),
+and education. `/about/` renders an external link when `href` is present and
+falls back to a plain title with an honest note when it is not. The phone
+number is deliberately not published; do not add it. `siteUrl` is the canonical base used for
 canonical/OG URLs.
 
 ## Screenshots workflow (live sites)

@@ -53,7 +53,8 @@
       <div class="teaser card">
         <h2>Writing &amp; talks</h2>
         <p>
-          Five technical articles (titles on the About page) and a UINXT 2021 India Edition bonus talk on Svelte.
+          Five technical articles on Medium and a UINXT 2021 India Edition bonus talk on Svelte, recorded on
+          YouTube — all linked from the About page.
           <a href={withBase('/about/')}>See writing, talks &amp; education →</a>
         </p>
       </div>

@@ -62,18 +62,38 @@
         <section aria-labelledby="writing-h">
           <h2 id="writing-h">Writing</h2>
           <ul class="plain">
-            {#each profile.writing as item}<li>{item.title}</li>{/each}
+            {#each profile.writing as item}
+              <li>
+                {#if item.href}
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a>
+                {:else}
+                  {item.title}
+                {/if}
+              </li>
+            {/each}
           </ul>
-          <p class="small-note">Not linked here yet — ask me for a copy or a link.</p>
+          {#if profile.writing.some((item) => !item.href)}
+            <p class="small-note">Not linked here yet — ask me for a copy or a link.</p>
+          {/if}
         </section>
       </Reveal>
       <Reveal>
         <section aria-labelledby="talks-h">
           <h2 id="talks-h">Talks</h2>
           <ul class="plain">
-            {#each profile.talks as talk}<li>{talk}</li>{/each}
+            {#each profile.talks as talk}
+              <li>
+                {#if talk.href}
+                  <a href={talk.href} target="_blank" rel="noopener noreferrer">{talk.title} <span aria-hidden="true">↗</span></a>
+                {:else}
+                  {talk.title}
+                {/if}
+              </li>
+            {/each}
           </ul>
-          <p class="small-note">No recording or slides linked yet.</p>
+          {#if profile.talks.some((talk) => !talk.href)}
+            <p class="small-note">No recording or slides linked yet.</p>
+          {/if}
         </section>
       </Reveal>
     </div>
@@ -181,6 +201,13 @@
   }
   .plain li::marker {
     color: var(--accent);
+  }
+  .plain a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .plain a:hover {
+    text-decoration: underline;
   }
   .small-note {
     margin-top: 0.75rem;

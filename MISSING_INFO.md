@@ -30,11 +30,12 @@ Nothing here blocks the site. These are the items only the owner can supply.
 
 ## Writing
 
-- [ ] **Article URLs** — the five article titles on `/about/` have no links
-      (none were provided). Add URLs to `content/profile.ts` `writing[]` when
-      available; the UI currently renders titles only.
-- [ ] **Talk** — UINXT 2021 bonus talk “Svelte” is listed by title only; add
-      a recording/slides link if one exists.
+- [x] **Article URLs** — supplied 2026-12-31 from the link annotations in the
+      owner's resume PDF; added to `content/profile.ts` `writing[]` (Medium
+      URLs) and `/about/` now links each title (external ↗).
+- [x] **Talk** — the UINXT 2021 bonus talk “Svelte” now links to its YouTube
+      recording (`https://youtu.be/k3PKQ8a1dtE`), confirmed via YouTube oEmbed
+      (“UINXT 2021 - India Edition - Bonus Talk - Svelte”, Globant).
 
 ## Deployment
 

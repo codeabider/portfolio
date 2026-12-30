@@ -168,14 +168,35 @@ export const profile: Profile = {
       ]
     }
   ],
+  // Article and talk URLs taken from the link annotations in the owner's resume PDF.
   writing: [
-    { title: 'Heeding to the Structure of your House — The Paint & The Decor' },
-    { title: 'Heeding to the Structure of your House — The Tools & The Foundation' },
-    { title: 'Google Authentication with Firebase — the Duck Soup!' },
-    { title: 'Can AI Write Your React Code?' },
-    { title: 'Angular: Multi-Step Form — with Reactive Forms Sorcery' }
+    {
+      title: 'Heeding to the Structure of your House — The Paint & The Decor',
+      href: 'https://medium.com/p/ed9ef5a396c5'
+    },
+    {
+      title: 'Heeding to the Structure of your House — The Tools & The Foundation',
+      href: 'https://medium.com/p/644b8b59b1f4'
+    },
+    {
+      title: 'Google Authentication with Firebase — the Duck Soup!',
+      href: 'https://medium.com/p/2bc504d67a33'
+    },
+    {
+      title: 'Can AI Write Your React Code?',
+      href: 'https://medium.com/p/c36c9f16b1f5'
+    },
+    {
+      title: 'Angular: Multi-Step Form — with Reactive Forms Sorcery',
+      href: 'https://medium.com/p/f34cd0941e2c'
+    }
   ],
-  talks: ['UINXT 2021 — India Edition — Bonus Talk — Svelte'],
+  talks: [
+    {
+      title: 'UINXT 2021 — India Edition — Bonus Talk — Svelte',
+      href: 'https://youtu.be/k3PKQ8a1dtE'
+    }
+  ],
   education: [
     {
       school: 'Rishiraj Institute of Technology (LNCTS, Rajiv Gandhi Proudyogiki Vishwavidyalaya), Indore',

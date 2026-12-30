@@ -379,3 +379,37 @@
   undersized-text / line-length / straggler / heading); 16 align + 16 optical →
   8 wordmark-lockup hits only, 0 optical.
 - Commit: see `fix: address Signal City re-critique findings`.
+
+## Writing & talk links from the resume (2026-12-31)
+- Owner reported the Medium article links and the UINXT talk link were missing
+  from the page and exist in the shared resume PDF. Extracted the six link
+  annotations from the gitignored
+  `resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf`
+  (5 × `medium.com/p/…`, 1 × `youtu.be/k3PKQ8a1dtE`) and mapped each URL to
+  its title by annotation order + link-rect width against title length. The
+  YouTube link was independently confirmed via YouTube oEmbed ("UINXT 2021 -
+  India Edition - Bonus Talk - Svelte", Globant). Medium blocks automated
+  HEAD/GET (Cloudflare 403), so the five article URLs were verified from the
+  PDF annotations only, not re-fetched.
+- `src/lib/types.ts`: `WritingItem.href?`, new `TalkItem { title; href? }`,
+  `Profile.talks: TalkItem[]`.
+- `content/profile.ts`: the five writing items carry their Medium URLs; the
+  UINXT talk carries its YouTube URL. The resume PDF itself is still not
+  published — only the six public URLs were copied.
+- `/about/`: Writing and Talks items render as external links
+  (`target="_blank" rel="noopener noreferrer"`, accent cyan, `↗` aria-hidden)
+  when `href` is present; the "Not linked here yet…" and "No recording or
+  slides linked yet." notes now render only if an item lacks a link (so both
+  are gone for the current content). Experience teaser updated: "Five
+  technical articles on Medium and a UINXT 2021 India Edition bonus talk on
+  Svelte, recorded on YouTube — all linked from the About page."
+- Tests: new `writing and talks link to public sources` (≥5 writing items and
+  ≥1 talk, each with a non-empty title and `https://` href) → **17 tests pass**.
+- Docs: `MISSING_INFO.md` marks both Writing items done; `PRODUCT.md` open
+  facts / evidence / known absences updated; `CONTENT_GUIDE.md` describes
+  `href`.
+- Verification: check 0/0, test 17 passed, lint exit 0, build OK; built
+  `/about/` contains the 5 medium.com + 1 youtu.be links; CDP at 1440×900 and
+  390×844: 6 external links with target/rel, 0 leftover notes, 0 overflow,
+  0 text <13px; screenshots reviewed.
+- Commit: see `feat: link Medium articles and UINXT talk from About`.

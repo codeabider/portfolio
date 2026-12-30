@@ -32,6 +32,11 @@
   all the intentional eyebrow system / intentional advisories); source scan 52
   advisory-only docs-drift findings; measure 16 align (8 wordmark-lockup hits
   only) + 16 optical (0).
+- **Writing & talk links (2026-12-31):** the owner supplied the Medium article
+  URLs and the UINXT talk link from the resume PDF; all five writing items and
+  the talk now link out from `/about/` (`content/profile.ts` `href` fields,
+  `TalkItem` type, conditional "not linked yet" notes, new content test → 17
+  tests). See `PROGRESS.md` "Writing & talk links from the resume".
 - `git status` clean; nothing pushed or deployed (no remote).
 
 ## Current task
@@ -45,13 +50,13 @@ privacy, honest local links, case-study `needsReview` flags, no push/deploy).
   advisories clear; consider a gallery position cue if hidden scrollbars are
   ever revisited.
 - Owner-only items remain in `MISSING_INFO.md` (case-study approvals, contact
-  posture, article/talk links, optional local-project demos, push + Pages).
+  posture, optional local-project demos, push + Pages). Article/talk links are
+  done (from the resume).
 
 ## Outstanding issues / owner-only items (MISSING_INFO.md)
 - Review the four professional case studies and clear `needsReview` where
   approved (tests treat it as boolean).
 - Confirm public email/location posture and omission of phone/resume PDF.
-- Supply article URLs and talk links for the About "Writing & talks" list.
 - Optionally publish repos/demos or better screenshots for local-only projects.
 - Push to `codeabider/portfolio` and enable GitHub Pages — only after explicit
   approval. Manual Back/Forward cache check on `/projects/` after deployment.

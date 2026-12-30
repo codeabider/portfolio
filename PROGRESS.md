@@ -25,6 +25,22 @@ Complete (M1–M4 implemented and verified 2026-12-30). Awaiting independent rev
 ## Blockers
 - None (owner review of case studies and optional asset upgrades tracked in MISSING_INFO.md).
 
+## Remediation cycle 1 — verification evidence (2026-12-30)
+- `npm run check` 0 errors / 0 warnings; `npm run test` 14 passed (2 files);
+  `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build`
+  both succeed (17 routes + 404.html, no unprefixed internal links).
+- CDP real-time checks against the BASE_PATH build served under `/portfolio/`:
+  (a) `?category=RAG` → open Magical Companion → Back → Projects h1, 2 cards,
+  URL `?category=RAG`, RAG pressed; Work nav → 8 cards, unfiltered.
+  (b) Lightbox: opens with focus on Close preview, body scroll locked,
+  background inerted; Shift+Tab and Tab stay inside dialog (disabled prev/next
+  skipped); Esc closes, focus returns to trigger, scroll/inert restored.
+  (c) JS disabled on `/about/`: `.reveal` computed opacity 1.
+  (d) thank-you-note body text contains "Thank you, <name>!"; built HTML has
+  no `<name>` element.
+- Follow-up fix commits (filter prerender guard, lightbox focus/inert):
+  see `git log` after `70a61f4`.
+
 ## Remediation cycle 1 (2026-12-30)
 - [High] Projects filter: SvelteKit `goto(replaceState)` + URL-derived reactive
   filter (no native history.replaceState, no onMount seed). Lightbox: enabled-only

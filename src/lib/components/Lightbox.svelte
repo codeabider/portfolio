@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import type { GalleryItem } from '$lib/types';
   import { withBase } from '$lib/paths';
 
@@ -21,40 +20,71 @@
       .filter((el) => !el.hasAttribute('disabled') && el.tabIndex >= 0 && el.getClientRects().length > 0);
   }
 
+  let wasOpen = false;
   $effect(() => {
     if (index !== null) {
+      const opening = !wasOpen;
+      wasOpen = true;
       // Only remember the trigger on the initial open; arrow-key navigation
       // re-runs this effect with focus already inside the dialog.
       if (!previousFocus) previousFocus = document.activeElement as HTMLElement | null;
-      // Lock background: inert header/main/footer and prevent body scroll.
-      for (const selector of ['header', 'main', 'footer']) {
-        document.querySelector(selector)?.setAttribute('inert', '');
+      // Lock background: inert header/footer and main's children EXCEPT the
+      // backdrop itself (the lightbox renders inside <main>, so inerting
+      // main would inert the dialog too).
+      const inerted: Element[] = [];
+      const setInert = (el: Element | null) => {
+        if (el && !el.hasAttribute('inert')) {
+          el.setAttribute('inert', '');
+          inerted.push(el);
+        }
+      };
+      setInert(document.querySelector('header'));
+      setInert(document.querySelector('footer'));
+      const main = document.querySelector('main');
+      const backdrop = document.querySelector('.backdrop');
+      if (main) {
+        for (const child of [...main.children]) {
+          if (child !== backdrop) setInert(child);
+        }
       }
       const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      dialog?.querySelector<HTMLButtonElement>('[data-close]')?.focus();
+      // Focus the close button on open only (not on arrow-key navigation).
+      // Deferred one tick so the dialog DOM is guaranteed present.
+      if (opening) {
+        window.setTimeout(
+          () => document.querySelector<HTMLButtonElement>('[role="dialog"] [data-close]')?.focus(),
+          0
+        );
+      }
       return () => {
-        for (const selector of ['header', 'main', 'footer']) {
-          document.querySelector(selector)?.removeAttribute('inert');
-        }
+        for (const el of inerted) el.removeAttribute('inert');
         document.body.style.overflow = previousOverflow;
       };
-    } else if (previousFocus) {
-      previousFocus.focus();
+    } else {
+      wasOpen = false;
+      // Return focus to the opener. Fall back to the preview trigger when
+      // the opener was the body (e.g. keyboard/programmatic activation).
+      if (previousFocus && previousFocus !== document.body) previousFocus.focus();
+      else document.querySelector<HTMLElement>('.main-preview')?.focus();
       previousFocus = null;
     }
   });
 
-  onMount(() => {
+  // Register the key handler only while open, keyed on the live index, so
+  // arrow navigation and the focus trap always see current state (an
+  // onMount listener would close over the initial null index).
+  $effect(() => {
+    if (index === null) return;
+    const currentIndex = index;
     const onKey = (event: KeyboardEvent) => {
-      if (index === null) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
       } else if (event.key === 'ArrowRight') {
-        onNavigate((index + 1) % items.length);
+        onNavigate((currentIndex + 1) % items.length);
       } else if (event.key === 'ArrowLeft') {
-        onNavigate((index - 1 + items.length) % items.length);
+        onNavigate((currentIndex - 1 + items.length) % items.length);
       } else if (event.key === 'Tab') {
         const focusables = enabledFocusables();
         if (!focusables.length) {

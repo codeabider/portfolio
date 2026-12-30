@@ -1,17 +1,19 @@
 # Model Handoff
 
 ## Current state
-- Complete implementation on `main`, no remote, nothing pushed/deployed.
-- Commits: `5f9c5c6` (scaffold + content layer), `25ce54d` (all routes, assets,
-  docs, workflow) — plus this docs commit.
-- All checks green 2026-12-30: check 0/0, test 12 passed, lint exit 0,
-  build + BASE_PATH build OK, 17 routes + 404.html, subpath serve verified,
-  CDP filter/lightbox checks passed, screenshots inspected.
+- Complete implementation + remediation cycle 1 on `main`, no remote, nothing
+  pushed/deployed. `git status` clean.
+- Commits: `5f9c5c6` scaffold, `25ce54d` routes/assets/docs, `9851610` docs,
+  `70a61f4` remediation cycle 1, plus follow-up fix + docs commits (see
+  `git log`).
+- All checks green 2026-12-30 (post-remediation): check 0/0, test 14 passed,
+  lint exit 0, build + BASE_PATH build OK, 17 routes + 404.html. CDP
+  real-time checks (a)–(d) from the review all pass.
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-Independent review of the completed implementation; remediate critical/high
-findings only (max 2 cycles per milestone), then final verification.
+Remediation cycle 1 complete (1 High, 2 Medium, 7 Low fixed). Awaiting
+re-review of outstanding findings only; cycle 2 available if needed.
 
 ## Next task
 Owner review: clear `needsReview` on approved case studies, optionally add

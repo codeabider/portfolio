@@ -11,15 +11,15 @@
   const counts = categoryCounts();
   const filters: Filter[] = ['All', ...counts.map((c) => c.category)];
 
-  // URL is the single source of truth: derive the active filter reactively
-  // from the SvelteKit page store so Back/Forward and header navigation
-  // always show the filter the URL says.
-  const active: Filter = $derived(
-    (() => {
-      const param = page.url.searchParams.get('category');
-      return param && filters.includes(param as Filter) ? (param as Filter) : 'All';
-    })()
-  );
+  // URL is the single source of truth. Sync the active filter from the
+  // SvelteKit page store in an effect (not a $derived) because reading
+  // url.searchParams during prerendering throws. Effects run client-side
+  // only, so Back/Forward and header navigation re-sync the filter.
+  let active: Filter = $state('All');
+  $effect(() => {
+    const param = page.url.searchParams.get('category');
+    active = param && filters.includes(param as Filter) ? (param as Filter) : 'All';
+  });
 
   async function applyFilter(next: Filter) {
     const url = new URL(page.url);

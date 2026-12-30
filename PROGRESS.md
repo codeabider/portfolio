@@ -79,3 +79,10 @@ Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medi
 
 ## Next steps
 - Owner: review case studies (clear `needsReview` where approved — tests no longer require them to stay true), optionally supply article URLs / local-project demos; then push to `codeabider/portfolio` and enable GitHub Pages (see DEPLOYMENT.md). Remaining owner decisions are listed in MISSING_INFO.md.
+
+## Impeccable init (2026-12-30)
+- Captured durable product truth in `PRODUCT.md` (schema 1, platform `web`) from repo docs plus owner interview. Owner answers: all four listed audiences are intended together (not narrowed to one); positioning is **frontend-first, AI applied**; all proposed evidence, privacy, honest-link, review-flag, and no-push/no-deploy constraints confirmed.
+- Build-path default for future new landing/showcase surfaces: **code-first** (owner choice), saved in `.impeccable/config.json` as `{"buildPath":"code"}`.
+- Added `TESTING.md` assembled from recorded M1–M4 evidence (automated checks, browser scenarios, remediation history; B10 bfcache remains not verified) to complete the five project docs.
+- Docs-only session: no UI, content, dependency, test, or build changes; verification was not re-run. Commit `f88a885`.
+- `DESIGN.md` was intentionally not created; recording or replacing the visual world belongs to `document`/`new-work`.

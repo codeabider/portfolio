@@ -4,6 +4,10 @@
 - Complete, reviewed, remediated and accepted on `main` (2026-12-30); no remote,
   nothing pushed/deployed. `git status` clean. 9 commits, HEAD at the final
   docs commit (`a30c58a` cycle-2 fix, `331ccb1` cycle-2 docs + finalization).
+- 2026-12-30 impeccable `init`: added `PRODUCT.md` (product truth only),
+  `TESTING.md` (recorded M1–M4 evidence) and `.impeccable/config.json`
+  (`buildPath: "code"`), commit `f88a885`; followed by docs updates. No UI,
+  content, dependency, test, or build changes. No `DESIGN.md` yet.
 - Commits: `5f9c5c6` scaffold, `25ce54d` routes/assets/docs, `9851610` docs,
   `70a61f4`/`e190b43`/`a2a285e` remediation cycle 1, `a30c58a`/`331ccb1`
   remediation cycle 2.
@@ -16,15 +20,17 @@
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-Accepted — no open findings. Nothing further to implement unless the owner
-requests changes after reviewing the case studies.
+Impeccable `init` complete — `PRODUCT.md` captured from repo evidence + owner
+interview; no open implementation task.
 
 ## Next task
-Owner review: clear `needsReview` on approved case studies, optionally add
-article URLs / local-project demos, then push and enable GitHub Pages
-(see DEPLOYMENT.md). Note: an in-page Back/Forward cache restore was not
-exercisable in headless Chrome — a quick manual Back/Forward check after
-deployment is worthwhile (filter on `/projects/`, open a project, press Back).
+- Optional design-doc step: run `/impeccable document` to record the incumbent
+  "Ink & signal" system in `DESIGN.md` (init intentionally did not create it).
+- Owner review: clear `needsReview` on approved case studies, optionally add
+  article URLs / local-project demos, then push and enable GitHub Pages
+  (see DEPLOYMENT.md). Note: an in-page Back/Forward cache restore was not
+  exercisable in headless Chrome — a quick manual Back/Forward check after
+  deployment is worthwhile (filter on `/projects/`, open a project, press Back).
 
 ## Acceptance criteria
 See `PLAN.md` milestones M1–M4 and the orchestrator brief (content accuracy,

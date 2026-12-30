@@ -99,7 +99,8 @@ parallax — never scroll hijacking, and never for `prefers-reduced-motion`.
 Typography is the personality: Space Grotesk (self-hosted variable font,
 weights 300–700) at huge, tight sizes for display; Inter Variable for body;
 JetBrains Mono only for data, labels, numerals and code. Headings use
-`text-wrap: balance`; body copy uses `text-wrap: pretty` and a 68ch measure.
+`text-wrap: balance`; body copy uses `text-wrap: pretty` and a 64ch measure
+(`--measure`, in the 62–70ch band).
 
 ## Colors
 
@@ -122,7 +123,7 @@ JetBrains Mono only for data, labels, numerals and code. Headings use
 Display: Space Grotesk 700, `clamp(2.9rem, 7.5vw, 5.5rem)`, letter-spacing
 −0.03em, line-height 1.02, balanced wraps. Headlines: same family,
 `clamp(2rem, 4.5vw, 3.4rem)`. Body: Inter Variable 1.0625rem / 1.65, measure
-capped at 68ch for prose and leads. Labels/badges/tags/eyebrows: JetBrains Mono,
+capped at 64ch (`--measure`) for prose, lists and leads. Labels/badges/tags/eyebrows: JetBrains Mono,
 uppercase, tracked — minimum 13px (14px at ≤720px). Numerals in timelines and
 flow steps are mono data, intentionally.
 

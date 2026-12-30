@@ -27,7 +27,7 @@
       <div class="contact-grid">
         <div class="card contact-card">
           <h2>Email</h2>
-          <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+          <p class="email-link"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
           <CopyEmail />
         </div>
         <div class="card contact-card">
@@ -66,17 +66,32 @@
   }
   .contact-card {
     padding: 1.6rem;
+    min-width: 0;
+  }
+  .contact-card h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .contact-card p {
+    max-width: var(--measure);
   }
   .contact-card a {
     color: var(--accent);
   }
+  .email-link {
+    word-break: break-word;
+  }
   .links {
-    padding-left: 1.2rem;
+    padding-left: 1.25rem;
     margin: 0;
     color: var(--ink-2);
   }
   .links li {
     margin-bottom: 0.7rem;
+  }
+  .links li::marker {
+    color: var(--accent);
   }
   @media (max-width: 900px) {
     .contact-grid {
@@ -86,6 +101,7 @@
   .note {
     margin-top: 1.5rem;
     font-size: 0.92rem;
-    color: var(--sage);
+    color: var(--muted);
+    max-width: var(--measure);
   }
 </style>

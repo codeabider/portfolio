@@ -32,8 +32,8 @@
     <p class="meta">{study.timeframe} · {study.location}</p>
     {#if study.needsReview}
       <p class="review-notice" role="note">
-        <span class="badge badge-copper">Draft · review</span>
-        Draft case study — pending owner review before publication.
+        <span class="badge badge-warn">Draft · review</span>
+        <span>Draft case study — pending owner review before publication.</span>
       </p>
     {/if}
     <p class="lead">{study.summary}</p>
@@ -47,20 +47,9 @@
 
       {#if study.architecture}
         <Reveal>
-          <section aria-labelledby="arch-h">
+          <section class="architecture" aria-labelledby="arch-h">
             <h2 id="arch-h">Architecture (high level, original diagram)</h2>
             <ArchitectureDiagram layers={study.architecture.layers} />
-          </section>
-        </Reveal>
-      {/if}
-
-      {#if study.outcomes}
-        <Reveal>
-          <section aria-labelledby="outcomes-h">
-            <h2 id="outcomes-h">Outcomes</h2>
-            <ul class="feature-list">
-              {#each study.outcomes as outcome}<li>{outcome}</li>{/each}
-            </ul>
           </section>
         </Reveal>
       {/if}
@@ -68,27 +57,10 @@
 
     <aside class="sidebar" aria-label="Role details">
       <div class="card side-card">
-        <h2>At a glance</h2>
-        <dl>
-          <dt>Role</dt>
-          <dd>{study.role}</dd>
-          <dt>Timeframe</dt>
-          <dd>{study.timeframe}</dd>
-          <dt>Location</dt>
-          <dd>{study.location}</dd>
-        </dl>
-      </div>
-      <div class="card side-card">
         <h2>Technologies</h2>
         <div class="tags">
           {#each study.technologies as tech}<span class="tag">{tech}</span>{/each}
         </div>
-      </div>
-      <div class="card side-card">
-        <h2>Highlights</h2>
-        <ul class="highlights">
-          {#each study.bullets as bullet}<li>{bullet}</li>{/each}
-        </ul>
       </div>
     </aside>
   </div>
@@ -98,11 +70,14 @@
   .breadcrumb {
     padding-top: 2rem;
     font-size: 0.9rem;
-    color: var(--sage);
+    color: var(--muted);
   }
   .breadcrumb a {
     color: var(--accent);
     text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
   .header {
     padding: 1.5rem 0 2.5rem;
@@ -111,27 +86,33 @@
   .company {
     font-family: var(--font-display);
     font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--ink);
     margin-bottom: 0.4rem;
   }
   .company-note {
-    color: var(--sage);
+    color: var(--muted);
     font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    max-width: var(--measure);
   }
   .meta {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--sage);
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .review-notice {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.7rem;
-    border: 1px dashed rgba(224, 138, 90, 0.6);
+    gap: 0.5rem 0.7rem;
+    border: 1px dashed rgba(255, 180, 84, 0.55);
     border-radius: var(--radius-sm);
     padding: 0.7rem 1rem;
     color: var(--ink-2);
     font-size: 0.92rem;
+    max-width: var(--measure);
   }
   .content {
     display: grid;
@@ -145,12 +126,19 @@
       grid-template-columns: 1fr;
     }
   }
-  .feature-list {
-    padding-left: 1.3rem;
-    color: var(--ink-2);
+  .main-col {
+    min-width: 0;
   }
-  .feature-list li {
-    margin-bottom: 0.6rem;
+  .architecture {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .architecture h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 1.25rem;
+    max-width: 24ch;
   }
   .sidebar {
     position: sticky;
@@ -169,38 +157,12 @@
   }
   .side-card h2 {
     font-size: 1.25rem;
-  }
-  dl {
-    margin: 0;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.4rem 1rem;
-    font-size: 0.95rem;
-  }
-  dt {
-    color: var(--sage);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding-top: 0.2rem;
-  }
-  dd {
-    margin: 0;
-    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
   }
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-  }
-  .highlights {
-    padding-left: 1.2rem;
-    margin: 0;
-    color: var(--ink-2);
-    font-size: 0.95rem;
-  }
-  .highlights li {
-    margin-bottom: 0.6rem;
   }
 </style>

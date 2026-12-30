@@ -214,3 +214,55 @@ Redesign in progress — **"Signal City"** (started 2026-12-30, replaces the acc
   reveals at opacity 1 with transition disabled.
 - Commit: see `feat: redesign projects gallery, detail page and lightbox`.
 - Next: M4 — Experience + case studies + About + Contact + 404.
+
+## Redesign M4 — Experience, case studies, About, Contact, 404 (2026-12-31)
+- **Token cleanup:** `--sage`, `--copper`, old green-black rgba borders and
+  the lime accent shadow are gone from `src/`; all remaining pages/components
+  now use `--muted` / `--muted-dim` / `--warn` and the Signal City surface
+  ramp (grep clean across `src/` and `static/` SVGs).
+- **Experience list:** timeline selectors are child combinators
+  (`.timeline > li`, `.timeline > li::before`) so nested bullets no longer
+  inherit the rail, dots, border or padding; `.role-head` aligns the badge to
+  flex-start and uses `badge-warn` — "Draft · review" renders as a
+  147×33px pill on desktop / 156×35px on mobile; summary, bullets, company
+  note and teaser copy capped at `var(--measure)` (64ch); `.t-company` 13px;
+  teaser `h2` scaled down from display size; cyan list markers.
+- **Case-study pages:** removed the page-level "Outcomes" section (the body's
+  own `## Outcomes` is now the single Outcomes H2), removed the duplicated
+  "At a glance" and "Highlights" sidebar cards (sidebar keeps only the
+  non-duplicative Technologies card); amber dashed review notice with
+  `badge-warn` + flex-wrap; Architecture section heading scaled to section
+  size; prose capped at 64ch; sidebar labels 13px.
+- **About:** headline shortened to "Frontend depth, AI close by." (two
+  balanced lines at 1440 and 390, no orphan); intro paragraph rewritten to
+  add evidence-backed facts instead of repeating the lead (migrations
+  Angular 13 → 18 / Svelte 3 → 5, monolith → micro-frontends, shared
+  component libraries; Node.js mock server ~20% effort cut, Angular training
+  for 15+ engineers, Svelte & SvelteKit webinar); Writing list gains
+  "Not linked here yet — ask me for a copy or a link." and Talks gains "No
+  recording or slides linked yet." (no links invented); new next-step band
+  after Education linking to `/experience/` and `/contact/`; section h2s
+  scaled to section size; intro, lists, notes and education copy at 64ch;
+  writing titles balanced; cyan list markers.
+- **Contact + CopyEmail:** failure message is cause-neutral ("Couldn't copy
+  automatically — the address is selected, press Ctrl/Cmd + C.") and there is
+  one live region only (the button label stays "Copy email", no `aria-live`
+  on the button; status turns amber on failure and focuses + selects the
+  input); input and full-width button are deliberately stacked (307px wide
+  in the 360px card at 1440, 305px at 390) so nothing wraps unexpectedly;
+  contact card `h2`s 1.35rem; note muted at 64ch; cards get cyan markers.
+- **404:** no change needed — already uses Signal City tokens; verified H1 +
+  three CTAs, 0 overflow, 0 sub-13px text.
+- **Verification (root build, CDP headless Chrome at 1440×900 and 390×844):**
+  check 0/0, test 16 passed, lint exit 0, build + BASE_PATH build green.
+  Experience: badge pills 147×33 / 156×35, `.bullets li` ::before none,
+  border-left 0, padding-left 0, 13px company label, 0 overflow, 0 text
+  <13px, 0 long lines (64ch). Case study (UBS + Nagarro): one "Outcomes" H2,
+  one sidebar card, review badge 147×33 / 156×35, 0 overflow, 0 text <13px.
+  About: h1 two lines at both viewports, intro 686px (64ch), notes and
+  next-step band present. Contact: 1 live region; mocked success → "Email
+  copied to clipboard." with button label unchanged; mocked rejection →
+  cause-neutral status, input focused with selection [0,19], status class
+  `failed`; input/button stacked at both viewports; 0 overflow. 404: clean.
+- Commit: see `feat: redesign experience, case study, about and contact pages`.
+- Next: M5 — site-wide QA, cleanup, docs and fresh critique.

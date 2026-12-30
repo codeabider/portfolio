@@ -124,7 +124,7 @@
   .desc {
     font-size: 0.98rem;
     margin-bottom: 1rem;
-    max-width: 64ch;
+    max-width: var(--measure);
   }
   .tags {
     display: flex;

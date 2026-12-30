@@ -15,42 +15,46 @@
   <div class="wrap">
     <Reveal>
       <p class="eyebrow">01 — About</p>
-      <h1>Frontend depth, with AI close by.</h1>
+      <h1>Frontend depth, AI close by.</h1>
       <p class="lead">{profile.summary}</p>
-      <p>
-        My core strength is frontend engineering in regulated, high-volume environments: Angular and TypeScript over
-        many years, React in production, and recent hands-on Svelte and SvelteKit — including a Svelte 3 → 5
-        upgrade of a production SSR application and a Svelte &amp; SvelteKit webinar supporting internal adoption.
-        Lately I have been building local AI systems in my own time: companions, RAG, voice and vision, and
-        agent workflows — always local-first, always measured.
-      </p>
-      <p>
-        I work comfortably with clients across the USA, UK and EU, and I am as interested in the tooling and
-        training that make teams faster as in the features themselves.
-      </p>
+      <div class="intro">
+        <p>
+          What I do best is take a frontend that has to work for real people in regulated, high-volume products and
+          make it faster, more accessible and easier for a team to change — leading framework migrations (Angular 13
+          → 18, Svelte 3 → 5 in production), splitting a monolith into micro-frontends, and building shared component
+          libraries that other teams adopt.
+        </p>
+        <p>
+          I am as interested in the tooling and training that make teams faster as in the features themselves: a
+          Node.js mock server that cut related frontend effort by ~20%, Angular training for 15+ engineers, and a
+          Svelte &amp; SvelteKit webinar supporting internal adoption.
+        </p>
+      </div>
     </Reveal>
 
     <Reveal>
-      <h2>Skills</h2>
-      <p class="lead">Grouped by what they are for — no percentages, just what I have actually shipped.</p>
-      <div class="skills">
-        {#each profile.skillGroups as group}
-          <article class="card skill-card">
-            <h3>{group.title}</h3>
-            <ul>
-              {#each group.items as item}<li>{item}</li>{/each}
-            </ul>
-            {#if group.evidence}
-              <p class="evidence">
-                Evidence:
-                {#each group.evidence as link, i}
-                  <a href={withBase(link.href)}>{link.label}</a>{i < group.evidence.length - 1 ? ' · ' : ''}
-                {/each}
-              </p>
-            {/if}
-          </article>
-        {/each}
-      </div>
+      <section class="about-section" aria-labelledby="skills-h">
+        <h2 id="skills-h">Skills</h2>
+        <p class="lead">Grouped by what they are for — no percentages, just what I have actually shipped.</p>
+        <div class="skills">
+          {#each profile.skillGroups as group}
+            <article class="card skill-card">
+              <h3>{group.title}</h3>
+              <ul>
+                {#each group.items as item}<li>{item}</li>{/each}
+              </ul>
+              {#if group.evidence}
+                <p class="evidence">
+                  Evidence:
+                  {#each group.evidence as link, i}
+                    <a href={withBase(link.href)}>{link.label}</a>{i < group.evidence.length - 1 ? ' · ' : ''}
+                  {/each}
+                </p>
+              {/if}
+            </article>
+          {/each}
+        </div>
+      </section>
     </Reveal>
 
     <div class="two-col">
@@ -60,6 +64,7 @@
           <ul class="plain">
             {#each profile.writing as item}<li>{item.title}</li>{/each}
           </ul>
+          <p class="small-note">Not linked here yet — ask me for a copy or a link.</p>
         </section>
       </Reveal>
       <Reveal>
@@ -68,12 +73,13 @@
           <ul class="plain">
             {#each profile.talks as talk}<li>{talk}</li>{/each}
           </ul>
+          <p class="small-note">No recording or slides linked yet.</p>
         </section>
       </Reveal>
     </div>
 
     <Reveal>
-      <section aria-labelledby="education-h">
+      <section class="about-section education" aria-labelledby="education-h">
         <h2 id="education-h">Education</h2>
         {#each profile.education as edu}
           <article class="card edu">
@@ -84,6 +90,19 @@
         {/each}
       </section>
     </Reveal>
+
+    <Reveal>
+      <div class="next-step card">
+        <div class="next-copy">
+          <h2>See the work, or get in touch</h2>
+          <p>Read the professional case studies, or send a note about a role or collaboration.</p>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-primary" href={withBase('/experience/')}>Read case studies</a>
+          <a class="btn" href={withBase('/contact/')}>Contact</a>
+        </div>
+      </div>
+    </Reveal>
   </div>
 </section>
 
@@ -91,14 +110,28 @@
   .first {
     border-top: none;
   }
+  .wrap h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.025em;
+  }
+  .intro p {
+    max-width: var(--measure);
+  }
+  .about-section {
+    margin-bottom: 3rem;
+  }
   .skills {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
-    margin: 2rem 0 3rem;
+    margin-top: 1.75rem;
   }
   .skill-card {
     padding: 1.5rem;
+  }
+  .skill-card h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
   }
   .skill-card ul {
     padding-left: 1.2rem;
@@ -108,9 +141,14 @@
   .skill-card li {
     margin-bottom: 0.4rem;
   }
+  .skill-card li::marker {
+    color: var(--accent);
+  }
   .evidence {
     font-size: 0.9rem;
-    margin-top: 1rem;
+    margin: 1rem 0 0;
+    color: var(--muted);
+    max-width: var(--measure);
   }
   .evidence a {
     color: var(--accent);
@@ -129,25 +167,82 @@
   @media (max-width: 820px) {
     .two-col {
       grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
   .plain {
-    padding-left: 1.3rem;
+    padding-left: 1.25rem;
     color: var(--ink-2);
+    max-width: var(--measure);
   }
   .plain li {
     margin-bottom: 0.6rem;
+    text-wrap: balance;
+  }
+  .plain li::marker {
+    color: var(--accent);
+  }
+  .small-note {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+  .education {
+    margin-bottom: 3rem;
   }
   .edu {
     padding: 1.5rem;
     max-width: 42rem;
+    margin-top: 1rem;
   }
   .edu h3 {
     color: var(--accent);
+    font-size: 1.3rem;
   }
-  .meta {
+  .edu p {
+    max-width: 60ch;
+  }
+  .edu .meta {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--sage);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+  .next-step {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: 1.75rem 2rem;
+    background: linear-gradient(120deg, var(--surface-2), var(--surface));
+  }
+  .next-step:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .next-copy {
+    flex: 1 1 22rem;
+    min-width: 0;
+  }
+  .next-step h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .next-step p {
+    margin: 0;
+    max-width: 56ch;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  @media (max-width: 720px) {
+    .next-step {
+      padding: 1.4rem;
+    }
   }
 </style>

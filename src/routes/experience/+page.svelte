@@ -28,15 +28,15 @@
           <Reveal>
             <article class="role-card">
               <div class="role-head">
-                <div>
+                <div class="role-title">
                   <p class="t-company">{study.company}</p>
                   {#if study.companyNote}<p class="company-note">{study.companyNote}</p>{/if}
                   <h2>{study.role}</h2>
                   <p class="meta">{study.timeframe} · {study.location}</p>
                 </div>
-                {#if study.needsReview}<span class="badge badge-copper">Draft · review</span>{/if}
+                {#if study.needsReview}<span class="badge badge-warn">Draft · review</span>{/if}
               </div>
-              <p>{study.summary}</p>
+              <p class="summary">{study.summary}</p>
               <ul class="bullets">
                 {#each study.bullets as bullet}<li>{bullet}</li>{/each}
               </ul>
@@ -71,12 +71,16 @@
     margin: 2.5rem 0;
     padding: 0;
   }
-  .timeline li {
+  /* Child combinators: nested bullets must not inherit the timeline rail or dots. */
+  .timeline > li {
     border-left: 2px solid var(--border-strong);
     padding: 0 0 2rem 1.5rem;
     position: relative;
   }
-  .timeline li::before {
+  .timeline > li:last-child {
+    padding-bottom: 0;
+  }
+  .timeline > li::before {
     content: '';
     position: absolute;
     left: -7px;
@@ -94,22 +98,27 @@
   }
   .role-head {
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem 1rem;
     flex-wrap: wrap;
+  }
+  .role-title {
+    min-width: 0;
   }
   .t-company {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
     margin: 0 0 0.3rem;
   }
   .company-note {
-    font-size: 0.85rem;
-    color: var(--sage);
+    font-size: 0.9rem;
+    color: var(--muted);
     margin: 0 0 0.3rem;
+    max-width: var(--measure);
   }
   h2 {
     font-size: 1.6rem;
@@ -117,15 +126,24 @@
   }
   .meta {
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--sage);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .summary {
+    margin-top: 1rem;
+    max-width: var(--measure);
   }
   .bullets {
-    padding-left: 1.3rem;
+    padding-left: 1.25rem;
     color: var(--ink-2);
+    max-width: var(--measure);
   }
   .bullets li {
     margin-bottom: 0.5rem;
+  }
+  .bullets li::marker {
+    color: var(--accent);
   }
   .tags {
     display: flex;
@@ -138,10 +156,29 @@
     font-weight: 600;
     text-decoration: none;
   }
+  .case-link:hover {
+    text-decoration: underline;
+  }
   .teaser {
     padding: 1.6rem;
   }
+  .teaser h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    letter-spacing: -0.025em;
+  }
+  .teaser p {
+    margin: 0;
+    max-width: var(--measure);
+  }
   .teaser a {
     color: var(--accent);
+  }
+  @media (max-width: 720px) {
+    .role-card {
+      padding: 1.25rem;
+    }
+    .timeline > li {
+      padding-left: 1.25rem;
+    }
   }
 </style>

@@ -244,7 +244,7 @@
     margin: 1.1rem 0 0;
     color: var(--muted);
     font-size: 0.95rem;
-    max-width: 64ch;
+    max-width: var(--measure);
   }
   .gallery {
     padding: 2rem 0 2.5rem;
@@ -332,7 +332,8 @@
     margin: 0.9rem 0 0;
     font-size: 0.9rem;
     color: var(--ink-2);
-    max-width: 68ch;
+    max-width: var(--measure);
+    text-wrap: balance;
   }
   .content {
     display: grid;
@@ -369,7 +370,7 @@
   .feature-list {
     padding-left: 1.25rem;
     color: var(--ink-2);
-    max-width: 68ch;
+    max-width: var(--measure);
   }
   .feature-list li {
     margin-bottom: 0.55rem;
@@ -384,7 +385,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    max-width: 68ch;
+    max-width: var(--measure);
   }
   .flow li {
     display: flex;
@@ -407,7 +408,7 @@
   }
   .decision {
     margin-bottom: 1.6rem;
-    max-width: 68ch;
+    max-width: var(--measure);
   }
   .decision h3 {
     margin-top: 1.4rem;

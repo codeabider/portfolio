@@ -1,7 +1,7 @@
 # Progress
 
 ## Current milestone
-Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medium and Lows were fixed across 2 remediation cycles (max 2); re-review found no open High/Medium; orchestrator final verification passed. No push/deploy made — owner action only.
+Redesign in progress — **"Signal City"** (started 2026-12-30, replaces the accepted "Ink & signal" build at `331ccb1`). Done: redesign M1 (foundation + shell), M2 (home), M3 (projects gallery + detail + lightbox). Next: M4 (Experience, case studies, About, Contact, 404 + remaining `--sage`/`--copper` token cleanup), then M5 (site-wide QA + docs cleanup). Original M1–M4 remain accepted (`331ccb1`); nothing pushed or deployed. See the redesign entries at the bottom of this file and `MODEL_HANDOFF.md`.
 
 ## Log
 - 2026-12-30 — Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
@@ -148,3 +148,69 @@ Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medi
   capture shows Reveal-hidden below-fold text (capture artifact; reveals
   fire on scroll / tall viewport, as in the tall-viewport capture).
 - Next: M3 projects gallery + detail + lightbox.
+
+## Redesign M3 — Projects gallery + detail + lightbox (2026-12-31)
+- **ProjectCard** (finishes the interrupted uncommitted change): `level` prop
+  (index cards render `<h2>`, home/related stay `<h3>`); overlay badges removed;
+  metadata strip (categories · timeframe), status strip (status, `Screenshot`
+  badge only for real screenshots, neutral `Local-only · no public repo` badge
+  when no repo/demo), one stretched title link per card (demo/repo links stay
+  above it; clicks on the "View project →" affordance fall through to the
+  title link), focus ring drawn on the card via `:has()` because `.card`
+  clips overflow. `card-title` overridden to 1.35rem so index `<h2>` cards
+  don't hit hero scale.
+- **Projects index:** lead rewritten (no "each one local-first", no "the
+  preview says so"): "A mix of local-first tools, applied AI and front-end
+  builds — each documented honestly, including what is still pending.
+  Local-only projects have no public repo, and their cards say so." Filters
+  reduced 6 → 4 (All, Frontend, AI Agents, RAG; every project matches at
+  least one); per-chip counts removed; `role="status"` line "Showing X of 8
+  projects[ in <filter>]. Some projects appear under more than one category.";
+  chips min-height 44px, pill radius kept on focus; `level={2}` passed. URL
+  state (`?category=`), `aria-pressed`, keyboard activation, invalid-category
+  fallback to All all preserved.
+- **Project detail:** overlay kind badge + old zoom pill replaced by a single
+  `Enlarge` affordance pill (SVG icon, 13px) at the image's bottom-right;
+  caption sits below the image and carries the one honest label per image
+  (no HTML "Illustrative preview" badge duplicating the SVGs' baked-in
+  caption; no "Screenshot Screenshot …" doubling). Section `h2`s scaled down
+  from hero size; `.subhead` gives 28px gap between the architecture diagram
+  and "Data flow"; lists/decisions capped at 68ch with cyan markers; sidebar
+  migrated to Signal City tokens; all `--sage`/`--copper` removed from this
+  page; labels ≥13px.
+- **Lightbox:** single-image galleries render no counter and no arrows (only
+  Close, focused on open); multi-image renders `n / m` + prev/next, all
+  44×44 circular icon buttons using authored SVGs (no unicode glyph icons);
+  arrow keys only act when `items.length > 1`; on phones/landscape phones
+  (≤640px wide or ≤500px tall) the dialog is full-viewport with the image
+  `object-fit: contain` filling the space between toolbar and caption, so the
+  Birthday Card preview grows from 356px inline to 390px in the dialog
+  (displayed bitmap 390×244); desktop dialog 1040px / image up to 1008×630.
+  Focus trap / background inert (header, footer, skip link, main children) /
+  scroll lock / Esc / focus return / slug-change reset all retained.
+- **ArchitectureDiagram + illustrations:** `--sage`/lime/copper/Georgia palette
+  swapped to Signal City tokens (ink, surface ramp, cyan, amber, magenta-free),
+  layer/note labels 13px, connector arrow is an SVG chevron instead of a
+  unicode glyph. All 7 `illustration.svg` files recolored with the same
+  mapping (no geometry/content edits; baked-in "ILLUSTRATIVE PREVIEW — NOT A
+  SCREENSHOT" caption retained; serif chat labels → Helvetica Neue/Arial).
+- **Verification (root build served at 127.0.0.1:4173, CDP + headless Chrome):**
+  `npm run check` 0/0, `npm run test` 16 passed, `npm run lint` exit 0;
+  `npm run build` and `BASE_PATH=/portfolio npm run build` succeed.
+  BASE_PATH check: 9 routes (8 pages + unknown → 404 as expected), 34 internal
+  assets fetched OK, 0 unprefixed internal URLs. Index 1440×900 & 390×844:
+  H1 → 8×H2 card titles, 4 chips 44px tall, "Showing 8 of 8 …", 0 overflow,
+  0 text <13px. Detail (birthday-card + magical-companion, both viewports):
+  0 overlay badges, "Data flow" gap 28px, zoom hint 13px, 0 overflow, 0 text
+  <13px. Lightbox mobile: dialog 390×844, displayed image 390×244 (vs 358px
+  inline preview), only Close (44×44), focus stays on Close through Tab, Esc
+  restores focus/inert/scroll. Lightbox desktop: dialog 1040×754, image
+  1008×630. Multi-image branch exercised with a temporary 2-item gallery
+  (reverted before commit): counter `1 / 2`, arrows 44×44, ArrowRight/Left
+  navigate, Tab cycles Close → Previous → Next → Close, Esc closes. Filters:
+  RAG → 2 cards (`?category=RAG`), Frontend (keyboard Enter) → 4 cards,
+  AI Agents (keyboard Space) → 4 cards, `?category=Bogus` → All/8 cards, focus
+  kept on the pressed chip, `?category=AI+Agents` URL sync. Reduced motion:
+  reveals at opacity 1 with transition disabled.
+- Commit: see `feat: redesign projects gallery, detail page and lightbox`.
+- Next: M4 — Experience + case studies + About + Contact + 404.

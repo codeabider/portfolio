@@ -2,14 +2,16 @@
   import type { Project } from '$lib/types';
   import { withBase } from '$lib/paths';
 
-  let { project }: { project: Project } = $props();
+  let { project, level = 3 }: { project: Project; level?: 2 | 3 } = $props();
   const preview = $derived(project.gallery[0]);
   const visibleTags = $derived(project.tags.slice(0, 3));
   const extra = $derived(project.tags.length - visibleTags.length);
+  const hasPublicLink = $derived(Boolean(project.repoUrl || project.demoUrl));
+  const href = $derived(withBase(`/projects/${project.slug}/`));
 </script>
 
 <article class="card project-card">
-  <a class="preview" href={withBase(`/projects/${project.slug}/`)} aria-label={`View ${project.title}`}>
+  <div class="preview">
     {#if preview}
       <img
         src={withBase(preview.src)}
@@ -21,24 +23,30 @@
         loading="lazy"
         decoding="async"
       />
-      <span class={preview.kind === "screenshot" ? "badge preview-badge badge-accent" : "badge preview-badge"}>
-        {preview.kind === 'screenshot' ? 'Screenshot' : 'Illustrative preview'}
-      </span>
     {/if}
-    <span class="kind-badge badge">{project.kind}</span>
-  </a>
+  </div>
   <div class="body">
-    <p class="meta">
-      <span>{project.categories.join(' · ')}</span><span class="dot">·</span><span>{project.timeframe}</span>
-    </p>
-    <h3><a href={withBase(`/projects/${project.slug}/`)}>{project.title}</a></h3>
+    <div class="meta-strip card-meta">
+      <span>{project.categories.join(' · ')}</span>
+      <span>{project.timeframe}</span>
+    </div>
+    {#if level === 2}
+      <h2 class="card-title"><a class="title-link" href={href}>{project.title}</a></h2>
+    {:else}
+      <h3 class="card-title"><a class="title-link" href={href}>{project.title}</a></h3>
+    {/if}
     <p class="desc">{project.description}</p>
     <div class="tags" aria-label="Technologies">
       {#each visibleTags as tag}<span class="tag">{tag}</span>{/each}
       {#if extra > 0}<span class="tag">+{extra}</span>{/if}
     </div>
+    <div class="status-strip">
+      <span class="status">{project.status}</span>
+      {#if preview?.kind === 'screenshot'}<span class="badge badge-accent">Screenshot</span>{/if}
+      {#if !hasPublicLink}<span class="badge">Local-only · no public repo</span>{/if}
+    </div>
     <div class="links">
-      <a class="text-link" href={withBase(`/projects/${project.slug}/`)}>View project →</a>
+      <span class="affordance" aria-hidden="true">View project →</span>
       {#if project.demoUrl}
         <a class="text-link" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
       {/if}
@@ -50,59 +58,73 @@
 </article>
 
 <style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
   .preview {
     position: relative;
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--bg-2);
+    flex: none;
   }
   .preview img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform var(--dur-2) var(--ease-out);
   }
   .project-card:hover .preview img {
     transform: scale(1.03);
   }
-  .preview-badge {
-    position: absolute;
-    left: 0.7rem;
-    bottom: 0.7rem;
+  .project-card:hover .card-title a {
+    color: var(--accent);
   }
-  .kind-badge {
+  /* One stretched link to the project; demo/repo links stay above it. */
+  .title-link::after {
+    content: '';
     position: absolute;
-    top: 0.7rem;
-    left: 0.7rem;
+    inset: 0;
+    z-index: 1;
+  }
+  .title-link:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  /* The card clips its children, so draw the ring on the card itself. */
+  .project-card:has(.title-link:focus-visible) {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 3px rgba(47, 230, 255, 0.32),
+      var(--shadow);
   }
   .body {
     padding: 1.25rem 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
-  .meta {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sage-dim);
-    margin-bottom: 0.6rem;
+  .card-meta {
+    font-size: 0.8125rem;
+    margin-bottom: 0.75rem;
   }
-  .dot {
-    margin: 0 0.4rem;
-    color: var(--accent);
-  }
-  h3 {
+  .card-title {
+    font-size: 1.35rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     margin-bottom: 0.5rem;
   }
-  h3 a {
+  .card-title a {
     text-decoration: none;
-  }
-  h3 a:hover {
-    color: var(--accent);
   }
   .desc {
     font-size: 0.98rem;
     margin-bottom: 1rem;
+    max-width: 64ch;
   }
   .tags {
     display: flex;
@@ -110,12 +132,38 @@
     gap: 0.4rem;
     margin-bottom: 1rem;
   }
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .status {
+    font-weight: 500;
+  }
   .links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 1.1rem;
     border-top: 1px solid var(--border);
     padding-top: 0.9rem;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+    /* Let clicks on the affordance fall through to the stretched title link. */
+    pointer-events: none;
+  }
+  .links a {
+    pointer-events: auto;
+  }
+  .affordance {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
   }
   .text-link {
     font-size: 0.9rem;

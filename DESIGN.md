@@ -159,12 +159,22 @@ Pills (999px) for buttons, badges, tags, chips. Cards 18px, inner controls
 - **Buttons:** `.btn` secondary (surface tint, border) and `.btn-primary`
   (cyan fill, dark ink), min-height 3rem, lift on hover.
 - **Cards:** gradient surface, full border; project cards use a metadata strip
-  (status, preview kind, local-only note) below the artwork — never overlay
-  badges on images.
+  (categories, timeframe) above the title and a status strip (status, kind,
+  local-only note) below the tags — never overlay badges on images. Only real
+  screenshots get an HTML `Screenshot` badge; illustrations carry their
+  baked-in "Illustrative preview" caption and the page caption below the
+  image. One stretched title link per card; demo/repo links stay clickable
+  above it; the focus ring is drawn on the card.
 - **Badges/tags:** mono pills, 13px desktop / 14px mobile, `white-space: nowrap`,
-  `align-self: flex-start`. Draft uses amber.
-- **Lightbox:** viewport-filling dialog, ≥44px controls, counter/arrows only
-  for multi-image galleries, focus trap + inert background + scroll lock.
+  `align-self: flex-start`. Draft uses amber; a neutral badge is used for
+  "Local-only · no public repo".
+- **Lightbox:** viewport-filling dialog on phones (full-bleed 100dvh, image
+  `object-fit: contain`), ≥44px circular SVG controls, counter/arrows only
+  for multi-image galleries, caption below the image carries the kind label,
+  focus trap + inert background + scroll lock.
+- **Gallery / illustrations:** original SVG previews use the Signal City
+  palette (obsidian panels, ink text, cyan signal, amber caution); no lime,
+  ivory, olive or copper remains.
 - **Cursor ring:** fine-pointer, non-reduced-motion supplement only; native
   cursor always visible. Hidden on touch.
 - **Selection / focus / caret:** cyan selection with dark ink, cyan focus ring,

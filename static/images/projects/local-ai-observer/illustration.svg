@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustrative preview of Local AI Observer">
-<rect width="1200" height="750" fill="#0e130f"/>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171f18"/><stop offset="1" stop-color="#0a0e0b"/></linearGradient></defs>
-<rect x="40" y="40" width="1120" height="670" rx="20" fill="url(#g)" stroke="rgba(242,238,225,0.14)"/>
-<rect x="72" y="72" width="520" height="560" rx="14" fill="#121812" stroke="rgba(242,238,225,0.16)"/><text x="96" y="112" font-family="monospace" font-size="18" letter-spacing="2" fill="#a8b5a0">CAMERA — LIVE</text><rect x="640" y="72" width="488" height="560" rx="14" fill="#121812" stroke="rgba(242,238,225,0.16)"/><text x="664" y="112" font-family="monospace" font-size="18" letter-spacing="2" fill="#a8b5a0">CONVERSATION</text><rect x="96" y="130" width="472" height="300" rx="12" fill="#0a0e0b" stroke="rgba(216,243,107,0.4)"/>
-<circle cx="332" cy="280" r="60" fill="none" stroke="#d8f36b" stroke-width="3"/>
-<circle cx="332" cy="280" r="4" fill="#d8f36b"/><path d="M 250 170 L 320 170 L 332 158" stroke="#e08a5a" stroke-width="3" fill="none"/><path d="M 414 170 L 444 170 L 444 200" stroke="#e08a5a" stroke-width="3" fill="none"/>
-<text x="96" y="468" font-family="monospace" font-size="16" fill="#7f8f7a">MJPEG · ~12 FPS · CAMERA ONLY WHILE STREAMING</text>
-<rect x="96" y="500" width="150" height="44" rx="22" fill="#d8f36b"/><text x="171" y="528" text-anchor="middle" font-family="monospace" font-size="15" fill="#1a2210">SNAPSHOT</text>
-<rect x="664" y="130" width="440" height="60" rx="10" fill="#171f18"/><text x="684" y="167" font-family="Georgia,serif" font-size="21" fill="#f2eee1">What am I holding?</text>
-<rect x="664" y="210" width="440" height="80" rx="10" fill="#1d281e"/><text x="684" y="246" font-family="Georgia,serif" font-size="21" fill="#d8d3c2">A mug — mostly empty, like my</text><text x="684" y="272" font-family="Georgia,serif" font-size="21" fill="#d8d3c2">Sunday plans.</text>
-<rect x="664" y="310" width="440" height="60" rx="10" fill="#171f18"/><text x="684" y="347" font-family="Georgia,serif" font-size="21" fill="#f2eee1">और मौसम कैसा है?</text>
-<rect x="664" y="390" width="440" height="60" rx="10" fill="#1d281e"/><text x="684" y="427" font-family="Georgia,serif" font-size="21" fill="#d8d3c2">Reply in the same language, spoken locally.</text>
-<text x="664" y="500" font-family="monospace" font-size="16" fill="#7f8f7a">ENGLISH / हिंदी · VOICE ON · LOCAL ONLY</text>
-<text x="664" y="530" font-family="monospace" font-size="16" fill="#7f8f7a">NOTHING UPLOADED · SQLITE MEMORY</text>
-<text x="72" y="668" font-family="monospace" font-size="20" fill="#7f8f7a">ILLUSTRATIVE PREVIEW — NOT A SCREENSHOT</text>
+<rect width="1200" height="750" fill="#05070d"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a30"/><stop offset="1" stop-color="#070c18"/></linearGradient></defs>
+<rect x="40" y="40" width="1120" height="670" rx="20" fill="url(#g)" stroke="rgba(244,247,255,0.14)"/>
+<rect x="72" y="72" width="520" height="560" rx="14" fill="#0b1222" stroke="rgba(244,247,255,0.16)"/><text x="96" y="112" font-family="monospace" font-size="18" letter-spacing="2" fill="#9db1d4">CAMERA — LIVE</text><rect x="640" y="72" width="488" height="560" rx="14" fill="#0b1222" stroke="rgba(244,247,255,0.16)"/><text x="664" y="112" font-family="monospace" font-size="18" letter-spacing="2" fill="#9db1d4">CONVERSATION</text><rect x="96" y="130" width="472" height="300" rx="12" fill="#070c18" stroke="rgba(47,230,255,0.4)"/>
+<circle cx="332" cy="280" r="60" fill="none" stroke="#2fe6ff" stroke-width="3"/>
+<circle cx="332" cy="280" r="4" fill="#2fe6ff"/><path d="M 250 170 L 320 170 L 332 158" stroke="#ffb454" stroke-width="3" fill="none"/><path d="M 414 170 L 444 170 L 444 200" stroke="#ffb454" stroke-width="3" fill="none"/>
+<text x="96" y="468" font-family="monospace" font-size="16" fill="#8ba0c4">MJPEG · ~12 FPS · CAMERA ONLY WHILE STREAMING</text>
+<rect x="96" y="500" width="150" height="44" rx="22" fill="#2fe6ff"/><text x="171" y="528" text-anchor="middle" font-family="monospace" font-size="15" fill="#03212b">SNAPSHOT</text>
+<rect x="664" y="130" width="440" height="60" rx="10" fill="#101a30"/><text x="684" y="167" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f4f7ff">What am I holding?</text>
+<rect x="664" y="210" width="440" height="80" rx="10" fill="#18263f"/><text x="684" y="246" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#c6d2ea">A mug — mostly empty, like my</text><text x="684" y="272" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#c6d2ea">Sunday plans.</text>
+<rect x="664" y="310" width="440" height="60" rx="10" fill="#101a30"/><text x="684" y="347" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f4f7ff">और मौसम कैसा है?</text>
+<rect x="664" y="390" width="440" height="60" rx="10" fill="#18263f"/><text x="684" y="427" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#c6d2ea">Reply in the same language, spoken locally.</text>
+<text x="664" y="500" font-family="monospace" font-size="16" fill="#8ba0c4">ENGLISH / हिंदी · VOICE ON · LOCAL ONLY</text>
+<text x="664" y="530" font-family="monospace" font-size="16" fill="#8ba0c4">NOTHING UPLOADED · SQLITE MEMORY</text>
+<text x="72" y="668" font-family="monospace" font-size="20" fill="#8ba0c4">ILLUSTRATIVE PREVIEW — NOT A SCREENSHOT</text>
 </svg>

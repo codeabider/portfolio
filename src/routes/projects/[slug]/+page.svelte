@@ -20,6 +20,7 @@
     lightboxIndex = null;
   });
   const related = $derived(relatedProjects(project));
+  const preview = $derived(project.gallery[0]);
   const bodyHtml = $derived(renderMarkdown(project.body));
 </script>
 
@@ -41,46 +42,61 @@
       <span class="badge">{project.status}</span>
       {#if project.role}<span class="badge">{project.role}</span>{/if}
     </div>
-    <div class="actions">
-      {#if project.demoUrl}
-        <a class="btn btn-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-      {/if}
-      {#if project.repoUrl}
-        <a class="btn" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-      {/if}
-    </div>
+    {#if project.demoUrl || project.repoUrl}
+      <div class="actions">
+        {#if project.demoUrl}
+          <a class="btn btn-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+        {/if}
+        {#if project.repoUrl}
+          <a class="btn" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+        {/if}
+      </div>
+    {/if}
     {#if !project.repoUrl && project.linksNote}
       <p class="links-note">{project.linksNote}</p>
     {/if}
   </header>
 
   <section class="gallery" aria-label="Project previews">
-    {#if project.gallery.length}
-      <button type="button" class="main-preview" onclick={() => (lightboxIndex = 0)} aria-label="Open preview gallery (image 1 of {project.gallery.length})">
-        <img
-          src={withBase(project.gallery[0].src)}
-          srcset={project.gallery[0].srcSmall ? `${withBase(project.gallery[0].srcSmall)} ${project.gallery[0].srcSmallWidth ?? 720}w, ${withBase(project.gallery[0].src)} ${project.gallery[0].width}w` : undefined}
-          sizes="(max-width: 720px) 100vw, 900px"
-          width={project.gallery[0].width}
-          height={project.gallery[0].height}
-          alt={project.gallery[0].alt}
-        />
-        <span class={project.gallery[0].kind === "screenshot" ? "badge preview-badge badge-accent" : "badge preview-badge"}>
-          {project.gallery[0].kind === 'screenshot' ? 'Screenshot' : 'Illustrative preview'}
-        </span>
-        <span class="zoom" aria-hidden="true">⤢ Enlarge</span>
-      </button>
-      {#if project.gallery.length > 1}
-        <div class="thumbs">
-          {#each project.gallery as item, i}
-            <button type="button" class="thumb" onclick={() => (lightboxIndex = i)} aria-label={`View preview ${i + 1} (${item.kind})`}>
-
-              <img src={withBase(item.src)} width={item.width} height={item.height} alt="" loading="lazy" />
-            </button>
-          {/each}
-        </div>
-      {/if}
-      <p class="caption">{project.gallery[0].caption}</p>
+    {#if preview}
+      <figure class="preview-figure">
+        <button
+          type="button"
+          class="main-preview"
+          onclick={() => (lightboxIndex = 0)}
+          aria-label={project.gallery.length > 1
+            ? `Open preview gallery (image 1 of ${project.gallery.length})`
+            : `Enlarge preview: ${preview.alt}`}
+        >
+          <img
+            src={withBase(preview.src)}
+            srcset={preview.srcSmall ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w` : undefined}
+            sizes="(max-width: 720px) 100vw, 900px"
+            width={preview.width}
+            height={preview.height}
+            alt={preview.alt}
+          />
+          <span class="zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+            Enlarge
+          </span>
+        </button>
+        {#if project.gallery.length > 1}
+          <div class="thumbs">
+            {#each project.gallery as item, i}
+              <button
+                type="button"
+                class="thumb"
+                onclick={() => (lightboxIndex = i)}
+                aria-label={`View preview ${i + 1} (${item.kind === 'screenshot' ? 'screenshot' : 'illustrative preview'})`}
+              >
+                <img src={withBase(item.src)} width={item.width} height={item.height} alt="" loading="lazy" />
+              </button>
+            {/each}
+          </div>
+        {/if}
+        <figcaption class="caption">{preview.caption}</figcaption>
+      </figure>
     {/if}
   </section>
 
@@ -106,9 +122,9 @@
         <section aria-labelledby="arch-h">
           <h2 id="arch-h">Architecture</h2>
           <ArchitectureDiagram layers={project.architecture.layers} />
-          <h3>Data flow</h3>
+          <h3 class="subhead">Data flow</h3>
           <ol class="flow">
-            {#each project.dataFlow as step, i}<li><span class="flow-num">{i + 1}</span><span>{step}</span></li>{/each}
+            {#each project.dataFlow as step, i}<li><span class="flow-num" aria-hidden="true">{i + 1}</span><span>{step}</span></li>{/each}
           </ol>
         </section>
       </Reveal>
@@ -144,7 +160,7 @@
               <p>{challenge.body}</p>
             </article>
           {/each}
-          <h3>Lessons learned</h3>
+          <h3 class="subhead">Lessons learned</h3>
           <ul class="feature-list">
             {#each project.lessons as lesson}<li>{lesson}</li>{/each}
           </ul>
@@ -200,11 +216,14 @@
   .breadcrumb {
     padding-top: 2rem;
     font-size: 0.9rem;
-    color: var(--sage);
+    color: var(--muted);
   }
   .breadcrumb a {
     color: var(--accent);
     text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
   .header {
     padding: 1.5rem 0 2.5rem;
@@ -222,11 +241,16 @@
     gap: 0.8rem;
   }
   .links-note {
-    color: var(--copper);
+    margin: 1.1rem 0 0;
+    color: var(--muted);
     font-size: 0.95rem;
+    max-width: 64ch;
   }
   .gallery {
-    padding: 2rem 0;
+    padding: 2rem 0 2.5rem;
+  }
+  .preview-figure {
+    margin: 0;
   }
   .main-preview {
     position: relative;
@@ -238,30 +262,52 @@
     overflow: hidden;
     background: var(--bg-2);
     cursor: zoom-in;
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+  .main-preview:hover {
+    border-color: var(--accent);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .main-preview:focus-visible {
+    border-radius: var(--radius);
   }
   .main-preview img {
+    display: block;
     width: 100%;
     height: auto;
+    transition: transform var(--dur-3) var(--ease-out);
   }
-  .preview-badge {
-    position: absolute;
-    left: 0.8rem;
-    bottom: 0.8rem;
+  .main-preview:hover img {
+    transform: scale(1.015);
   }
   .zoom {
     position: absolute;
-    right: 0.8rem;
-    bottom: 0.8rem;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--ink);
-    background: rgba(10, 14, 11, 0.7);
+    background: rgba(5, 7, 13, 0.74);
+    backdrop-filter: blur(8px);
     border: 1px solid var(--border-strong);
-    padding: 0.3rem 0.6rem;
+    padding: 0.4rem 0.7rem;
     border-radius: 999px;
+    pointer-events: none;
+  }
+  .main-preview:hover .zoom {
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .thumbs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.7rem;
     margin-top: 0.8rem;
   }
@@ -274,14 +320,19 @@
     width: 120px;
     background: var(--bg-2);
   }
+  .thumb:hover {
+    border-color: var(--accent);
+  }
   .thumb img {
     width: 100%;
     height: 75px;
     object-fit: cover;
   }
   .caption {
-    margin-top: 0.8rem;
+    margin: 0.9rem 0 0;
     font-size: 0.9rem;
+    color: var(--ink-2);
+    max-width: 68ch;
   }
   .content {
     display: grid;
@@ -299,19 +350,41 @@
     margin-bottom: 2.5rem;
     border-bottom: 1px solid var(--border);
   }
+  .main-col section:last-child {
+    border-bottom: none;
+  }
+  .main-col h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 1.25rem;
+  }
+  .main-col h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+    margin: 1.75rem 0 0.6rem;
+  }
+  .main-col .subhead {
+    margin-top: 1.75rem;
+  }
   .feature-list {
-    padding-left: 1.3rem;
+    padding-left: 1.25rem;
     color: var(--ink-2);
+    max-width: 68ch;
   }
   .feature-list li {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+  .feature-list li::marker {
+    color: var(--accent);
   }
   .flow {
     list-style: none;
     padding: 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
+    max-width: 68ch;
   }
   .flow li {
     display: flex;
@@ -325,19 +398,29 @@
     color: var(--accent);
     border: 1px solid var(--border-strong);
     border-radius: 50%;
-    width: 1.7rem;
-    height: 1.7rem;
+    width: 1.8rem;
+    height: 1.8rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
   }
   .decision {
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.6rem;
+    max-width: 68ch;
+  }
+  .decision h3 {
+    margin-top: 1.4rem;
+  }
+  .decision p {
+    margin-bottom: 0.6rem;
   }
   .tradeoff {
-    color: var(--sage);
+    color: var(--muted);
     font-size: 0.95rem;
+  }
+  .tradeoff strong {
+    color: var(--ink);
   }
   .sidebar {
     position: sticky;
@@ -356,14 +439,16 @@
   }
   .side-card h2 {
     font-size: 1.25rem;
+    letter-spacing: -0.02em;
     margin-bottom: 1rem;
   }
   .side-card h3 {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--sage);
+    color: var(--muted);
     margin: 1rem 0 0.4rem;
   }
   .side-card ul {
@@ -372,15 +457,27 @@
     color: var(--ink-2);
     font-size: 0.95rem;
   }
+  .side-card li::marker {
+    color: var(--accent);
+  }
   .side-card a {
     color: var(--accent);
   }
+  .side-card .links-note {
+    margin: 0 0 0.8rem;
+    font-size: 0.9rem;
+  }
   .meta {
     font-size: 0.9rem;
-    color: var(--sage);
+    color: var(--muted);
+    margin-bottom: 0.4rem;
   }
   .related {
     padding: 3rem 0 1rem;
+  }
+  .related h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.025em;
   }
   .grid {
     display: grid;

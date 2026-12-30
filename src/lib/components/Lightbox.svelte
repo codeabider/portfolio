@@ -13,6 +13,7 @@
   let previousFocus: HTMLElement | null = null;
 
   const current = $derived(index === null ? undefined : items[index]);
+  const multiple = $derived(items.length > 1);
 
   function enabledFocusables(): HTMLElement[] {
     if (!dialog) return [];
@@ -82,9 +83,9 @@
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
-      } else if (event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight' && items.length > 1) {
         onNavigate((currentIndex + 1) % items.length);
-      } else if (event.key === 'ArrowLeft') {
+      } else if (event.key === 'ArrowLeft' && items.length > 1) {
         onNavigate((currentIndex - 1 + items.length) % items.length);
       } else if (event.key === 'Tab') {
         const focusables = enabledFocusables();
@@ -123,21 +124,36 @@
       bind:this={dialog}
       role="dialog"
       aria-modal="true"
-      aria-label={`Preview ${index + 1} of ${items.length}: ${current.alt}`}
+      aria-label={multiple ? `Preview ${index + 1} of ${items.length}: ${current.alt}` : `Preview: ${current.alt}`}
       class="dialog"
     >
       <div class="toolbar">
-        <span class={current.kind === "screenshot" ? "badge badge-accent" : "badge"}>
-          {current.kind === 'screenshot' ? 'Screenshot' : 'Illustrative preview'}
-        </span>
-        <span class="counter">{index + 1} / {items.length}</span>
-        <button type="button" class="nav-btn" aria-label="Previous image" disabled={items.length < 2}
-          onclick={() => onNavigate((index - 1 + items.length) % items.length)}>←</button>
-        <button type="button" class="nav-btn" aria-label="Next image" disabled={items.length < 2}
-          onclick={() => onNavigate((index + 1) % items.length)}>→</button>
-        <button type="button" data-close class="nav-btn" aria-label="Close preview" onclick={onClose}>✕</button>
+        {#if multiple}
+          <span class="counter" aria-hidden="true">{index + 1} / {items.length}</span>
+          <span class="spacer" aria-hidden="true"></span>
+          <button type="button" class="nav-btn" aria-label="Previous image"
+            onclick={() => onNavigate((index - 1 + items.length) % items.length)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <button type="button" class="nav-btn" aria-label="Next image"
+            onclick={() => onNavigate((index + 1) % items.length)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        {:else}
+          <span class="spacer" aria-hidden="true"></span>
+        {/if}
+        <button type="button" data-close class="nav-btn" aria-label="Close preview" onclick={onClose}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
-      <img src={withBase(current.src)} width={current.width} height={current.height} alt={current.alt} />
+      <img
+        src={withBase(current.src)}
+        srcset={current.srcSmall ? `${withBase(current.srcSmall)} ${current.srcSmallWidth ?? 720}w, ${withBase(current.src)} ${current.width}w` : undefined}
+        sizes="100vw"
+        width={current.width}
+        height={current.height}
+        alt={current.alt}
+      />
       <p class="caption">{current.caption}</p>
     </div>
   </div>
@@ -148,62 +164,105 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(5, 7, 6, 0.88);
+    background: rgba(5, 7, 13, 0.9);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1rem;
   }
   .dialog {
-    max-width: min(1000px, 100%);
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    max-width: min(1040px, 100%);
+    max-height: calc(100dvh - 2rem);
     background: var(--surface);
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-lift);
   }
   .toolbar {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.7rem 0.9rem;
+    gap: 0.5rem;
+    padding: 0.65rem 0.8rem;
     border-bottom: 1px solid var(--border);
+    flex: none;
+  }
+  .spacer {
+    flex: 1;
   }
   .counter {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--sage);
-    margin-right: auto;
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .nav-btn {
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: transparent;
+    background: rgba(16, 26, 48, 0.6);
     color: var(--ink);
     cursor: pointer;
-    font-size: 1rem;
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out);
   }
-  .nav-btn:hover:not(:disabled) {
+  .nav-btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .nav-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
-  .nav-btn:disabled {
-    opacity: 0.4;
-    cursor: default;
+  .nav-btn:focus-visible {
+    border-radius: 50%;
   }
   .dialog img {
+    display: block;
     width: 100%;
     height: auto;
-    max-height: 70vh;
+    max-height: min(70vh, calc(100dvh - 12rem));
     object-fit: contain;
     background: var(--bg-2);
   }
   .caption {
-    padding: 0.9rem 1.1rem;
     margin: 0;
+    padding: 0.9rem 1.1rem 1.1rem;
     font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  /* Phones (portrait or landscape): the dialog fills the viewport so the
+     image is larger than the inline preview instead of identically sized. */
+  @media (max-width: 640px), (max-height: 500px) {
+    .backdrop {
+      padding: 0;
+    }
+    .dialog {
+      max-width: none;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100vh;
+      max-height: 100dvh;
+      border: none;
+      border-radius: 0;
+    }
+    .dialog img {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+    }
   }
 </style>

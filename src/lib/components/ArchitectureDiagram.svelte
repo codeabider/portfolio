@@ -18,7 +18,9 @@
       </div>
     </div>
     {#if i < layers.length - 1}
-      <div class="connector" aria-hidden="true"><span>↓</span></div>
+      <div class="connector" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </div>
     {/if}
   {/each}
 </div>
@@ -30,15 +32,15 @@
     gap: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface), var(--bg-2));
     padding: 1.5rem;
   }
   .layer-title {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--sage);
+    color: var(--muted);
     margin: 0 0 0.8rem;
   }
   .nodes {
@@ -57,20 +59,21 @@
   }
   .node.accent {
     border-color: var(--accent);
-    box-shadow: inset 0 0 0 1px rgba(216, 243, 107, 0.25);
+    box-shadow: inset 0 0 0 1px rgba(47, 230, 255, 0.22);
   }
   .node-label {
     font-weight: 600;
     font-size: 0.95rem;
+    color: var(--ink);
   }
   .node-note {
-    font-size: 0.8rem;
-    color: var(--sage);
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .connector {
-    text-align: center;
+    display: flex;
+    justify-content: center;
     color: var(--accent);
-    font-family: var(--font-mono);
-    padding: 0.4rem 0;
+    padding: 0.45rem 0;
   }
 </style>

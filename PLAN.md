@@ -23,8 +23,9 @@ case studies and projects, and deploy to GitHub Pages at
   rendered with `marked`. Loaded eagerly via `import.meta.glob('/content/...')`.
 - **Assets:** `static/images/projects/<slug>/`, `static/images/experience/`,
   `static/favicon.svg`, `static/og-image.png`. No runtime GitHub API calls.
-- **Fonts:** self-hosted via `@fontsource-variable/*` packages (no runtime
-  Google Fonts requests).
+- **Fonts:** self-hosted (no runtime Google Fonts requests): Space Grotesk
+  variable in `static/fonts/`, Inter Variable and JetBrains Mono Variable via
+  `@fontsource-variable/*`.
 - **Testing:** Vitest for content-integrity and utility tests; `svelte-check`
   for types; ESLint/Prettier for lint/format; `vite build` for production.
 - **Deployment:** `.github/workflows/deploy.yml` using official GitHub Pages
@@ -62,24 +63,30 @@ case studies and projects, and deploy to GitHub Pages at
 
 ### Redesign milestones (2026-12-30, fixing all 24 CRITIQUE.md findings)
 
-- **M1 — Foundation + shell** (in progress): new tokens, hidden scrollbars,
-  header/nav/footer, no-JS mobile nav, truthful footer, ≥12px labels,
-  `DESIGN.md` generated. Acceptance: check/test/lint green; 390×844 and
-  1440×900 screenshots; no overflow; keyboard/no-JS/reduced-motion verified.
-- **M2 — Home:** hero → proof/timeline (02) → featured snap gallery
-  (2 frontend-forward + 2 applied-AI) → one "AI, applied" section linking
-  only non-featured work → contact band. No repeated meta/strengths/AI rows.
-- **M3 — Projects gallery + detail + lightbox:** metadata strips instead of
-  overlay badges, honest status labels, truthful lead, 3–4 filters or mobile
-  select with "Showing X of 8", one focusable link per card, heading fix,
-  enlarging lightbox with ≥44px controls, single-image chrome hidden.
-- **M4 — Experience + case studies + About + Contact + 404:** badge pill fix,
-  bullet timeline reset, de-duplicated case-study sidebar, About intro /
-  writing honesty / next-step band, cause-neutral single-live-region
-  CopyEmail, 1440px wrap fix.
+- **M1 — Foundation + shell** ✅ (2026-12-30, `c710278` + `a97e428`): new
+  tokens, hidden scrollbars, header/nav/footer, no-JS mobile nav, truthful
+  footer, ≥13px labels, `DESIGN.md` generated. Acceptance: check/test/lint
+  green; 390×844 and 1440×900 screenshots; no overflow;
+  keyboard/no-JS/reduced-motion verified.
+- **M2 — Home** ✅ (2026-12-30, `bacecc5`): hero → proof/timeline (02) →
+  featured snap gallery (2 frontend-forward + 2 applied-AI) → one "AI, applied"
+  section linking only non-featured work → contact band. No repeated
+  meta/strengths/AI rows.
+- **M3 — Projects gallery + detail + lightbox** ✅ (2026-12-31, see
+  `PROGRESS.md`): metadata strips instead of overlay badges, honest status
+  labels, truthful lead, 4 filters with "Showing X of 8" + overlap note, one
+  focusable link per card, H2 card titles on the index, mobile-enlarging
+  lightbox with ≥44px SVG controls, single-image chrome hidden, Signal City
+  migration of detail page, ArchitectureDiagram and SVG illustrations.
+- **M4 — Experience + case studies + About + Contact + 404** (next): badge
+  pill fix, bullet timeline reset, de-duplicated case-study sidebar, About
+  intro / writing honesty / next-step band, cause-neutral single-live-region
+  CopyEmail, 1440px wrap fix, remaining `--sage`/`--copper` token cleanup,
+  68ch measures.
 - **M5 — Site-wide QA + docs:** full check/test/lint/prettier/build +
   BASE_PATH build, all 8 pages at both viewports, detector scans both
-  viewports, `measure align`/`optical`, docs updated, clean tree.
+  viewports, `measure align`/`optical`, docs cleanup (README, PRODUCT,
+  package.json, PLAN, DESIGN, TESTING, PROGRESS, MODEL_HANDOFF), clean tree.
 
 ## Information architecture
 

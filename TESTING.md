@@ -85,3 +85,26 @@ not claim a fresh re-run after the docs-only `impeccable init` session.
   no open High/Medium.
 - **Open:** B10 (manual bfcache check post-deploy); owner review of case-study
   wording and optional content/assets in `MISSING_INFO.md`.
+
+## Signal City redesign (2026-12-30 →)
+
+The redesign fixes the 24 `CRITIQUE.md` findings on the new "Signal City"
+world (`DESIGN.md`). M1/M2 evidence is logged in `PROGRESS.md`; the table below
+records the scenarios checked for each redesign milestone.
+
+| ID | Scenario | Expected | Recorded result |
+|---|---|---|---|
+| R0 | Redesign M1 (shell) + M2 (home) | New tokens/fonts, no-JS mobile nav, truthful footer, proof-first home order, featured 2 frontend + 2 AI | Pass — see `PROGRESS.md` "Redesign M1"/"Redesign M2" (check 0/0, 16 tests, lint 0, builds green, screenshots at 1440×900 + 390×844, source/URL detect only intentional advisories) |
+| R1 | M3 automated checks | check 0/0, 16 tests, lint 0, both builds green | Pass (2026-12-31) — check 0 errors/0 warnings; test 16 passed (2 files); lint exit 0; `npm run build` + `BASE_PATH=/portfolio npm run build` OK |
+| R2 | M3 BASE_PATH build | 8 routes + 404 under `/portfolio/`, internal URLs prefixed, assets load | Pass — `/portfolio/` 200 ×8, unknown path 404, 34 internal assets 200, 0 unprefixed internal URLs |
+| R3 | Projects index heading outline (F20) | H1 → H2 per card, no H1→H3 skip | Pass — 1×H1 "Projects" + 8×H2 card titles (390 & 1440) |
+| R4 | Projects index lead copy (F6) | No "each one local-first" / "the preview says so"; honest note pointing to cards | Pass — lead rewritten; cards carry a "Local-only · no public repo" badge for the 5 projects without repo/demo |
+| R5 | Projects filters (F22) | 4 filters, no per-chip counts, "Showing X of 8", overlap note, URL state + aria-pressed + keyboard + invalid fallback | Pass — All/Frontend/AI Agents/RAG (44px tall chips); `?category=RAG` → 2 cards; keyboard Enter on Frontend → 4 cards; Space on AI Agents → 4 cards, URL `?category=AI+Agents`; `?category=Bogus` → All/8; focus stays on pressed chip; status line "Showing 2 of 8 projects in RAG. Some projects appear under more than one category." |
+| R6 | ProjectCard one link per destination (F21) | Card title is the only project-detail tab stop; demo/repo links remain separate; "View project" non-focusable | Pass — cards with repo+demo expose 3 anchors (title, demo, repo), local-only cards 1; clicking the "View project →" affordance falls through to the stretched title link; focus ring drawn on the card |
+| R7 | Project detail preview (F4, F13) | No overlay kind badge, no doubled illustration label, spacing above "Data flow", no old tokens | Pass — 0 overlay badges on `.main-preview`; caption below the image is the single label; "Data flow" gap 28px; zoom hint 13px; 0 text <13px; 0 overflow (birthday-card + magical-companion, 390 & 1440) |
+| R8 | Lightbox mobile enlargement (F10) | Dialog image visibly larger than inline preview at 390×844 | Pass — dialog 390×844, displayed bitmap 390×244 vs inline preview 358×223 (full-viewport dialog, `object-fit: contain`) |
+| R9 | Lightbox chrome (F18, F19) | Single-image galleries: no counter/arrows; ≥44px controls; icon glyphs are SVG | Pass — single-image: only Close (44×44, focus on open); multi-image (temporary 2-item gallery, reverted): `1 / 2`, Previous/Next/Close all 44×44, ArrowRight/Left navigate, Tab cycles Close → Previous → Next → Close |
+| R10 | Lightbox focus/inert/Esc (regression) | Focus trapped, background inert, scroll locked, Esc restores | Pass — `main > .wrap` + header/footer/skip-link inert while open; body overflow hidden; Tab stays on Close (single-image); Esc closes, focus returns to `.main-preview`, inert + scroll restored |
+| R11 | Reduced motion on new pages | Reveals visible, transitions off | Pass — `prefers-reduced-motion: reduce` → reveal opacity 1, transition 1e-05s |
+| R12 | Illustration palette (redesign consistency) | No old lime/olive/ivory/copper in previews | Pass — 7 SVGs recolored to Signal City hex values; baked-in "ILLUSTRATIVE PREVIEW — NOT A SCREENSHOT" labels kept; geometry unchanged |
+| R13 | M4 + M5 verification | See `PROGRESS.md` redesign M4/M5 entries | Not run yet |

@@ -4,12 +4,12 @@
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
-  import { categoryCounts, projects, projectsByCategory } from '$lib/content';
-  import type { Category } from '$lib/types';
+  import { projects, projectsByCategory } from '$lib/content';
 
-  type Filter = Category | 'All';
-  const counts = categoryCounts();
-  const filters: Filter[] = ['All', ...counts.map((c) => c.category)];
+  // Four essential filters. Categories overlap, so a project can match more
+  // than one filter; every project matches at least one of these three.
+  const filters = ['All', 'Frontend', 'AI Agents', 'RAG'] as const;
+  type Filter = (typeof filters)[number];
 
   // URL is the single source of truth. Sync the active filter from the
   // SvelteKit page store in an effect (not a $derived) because reading
@@ -18,7 +18,7 @@
   let active: Filter = $state('All');
   $effect(() => {
     const param = page.url.searchParams.get('category');
-    active = param && filters.includes(param as Filter) ? (param as Filter) : 'All';
+    active = param && (filters as readonly string[]).includes(param) ? (param as Filter) : 'All';
   });
 
   async function applyFilter(next: Filter) {
@@ -31,6 +31,9 @@
   }
 
   const visible = $derived(projectsByCategory(active));
+  const showingText = $derived(
+    `Showing ${visible.length} of ${projects.length} ${projects.length === 1 ? 'project' : 'projects'}${active === 'All' ? '' : ` in ${active}`}. Some projects appear under more than one category.`
+  );
 </script>
 
 <Seo
@@ -45,29 +48,31 @@
       <p class="eyebrow">01 — Work</p>
       <h1>Projects</h1>
       <p class="lead">
-        Personal projects, experiments and a learning build — each one local-first, evidence-backed, and documented
-        honestly (including what is still pending). Local-only projects have no public repo; the preview says so.
+        A mix of local-first tools, applied AI and front-end builds — each documented honestly, including what is still
+        pending. Local-only projects have no public repo, and their cards say so.
       </p>
     </Reveal>
 
-    <div class="filters" role="group" aria-label="Filter projects by category">
-      {#each filters as filter}
-        <button
-          type="button"
-          class="chip"
-          aria-pressed={active === filter}
-          onclick={() => applyFilter(filter)}
-        >
-          {filter}
-          <span class="count">{filter === 'All' ? projects.length : (counts.find((c) => c.category === filter)?.count ?? 0)}</span>
-        </button>
-      {/each}
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        {#each filters as filter}
+          <button
+            type="button"
+            class="chip"
+            aria-pressed={active === filter}
+            onclick={() => applyFilter(filter)}
+          >
+            {filter}
+          </button>
+        {/each}
+      </div>
+      <p class="showing" role="status">{showingText}</p>
     </div>
 
     {#if visible.length > 0}
       <div class="grid">
         {#each visible as project (project.slug)}
-          <Reveal><ProjectCard {project} /></Reveal>
+          <Reveal><ProjectCard {project} level={2} /></Reveal>
         {/each}
       </div>
     {:else}
@@ -84,24 +89,32 @@
   .first {
     border-top: none;
   }
+  .toolbar {
+    margin: 2rem 0 1.75rem;
+  }
   .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin: 2rem 0;
   }
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 1.05rem;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.2rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: transparent;
+    background: rgba(16, 26, 48, 0.5);
     color: var(--ink-2);
     font: inherit;
     font-size: 0.9rem;
+    font-weight: 500;
     cursor: pointer;
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out),
+      background var(--dur-2) var(--ease-out);
   }
   .chip:hover {
     border-color: var(--accent);
@@ -113,10 +126,16 @@
     border-color: var(--accent);
     font-weight: 700;
   }
-  .chip .count {
+  .chip:focus-visible {
+    border-radius: 999px;
+  }
+  .showing {
+    margin: 0.9rem 0 0;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    opacity: 0.8;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    max-width: 68ch;
   }
   .grid {
     display: grid;

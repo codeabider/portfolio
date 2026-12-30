@@ -32,6 +32,11 @@
   all the intentional eyebrow system / intentional advisories); source scan 52
   advisory-only docs-drift findings; measure 16 align (8 wordmark-lockup hits
   only) + 16 optical (0).
+- **Scroll feel (2026-12-31):** owner picked "smooth glide + scroll story":
+  new `SmoothScroll.svelte` (wheel-only inertial glide on fine pointers;
+  touch/keyboard/scrollbar/programmatic/reduced-motion stay native) and
+  staggered reveals (`Reveal` delay/stagger props; projects grid columns
+  0ms/90ms). Verified in `PROGRESS.md` "Scroll feel upgrade".
 - **Writing & talk links (2026-12-31):** the owner supplied the Medium article
   URLs and the UINXT talk link from the resume PDF; all five writing items and
   the talk now link out from `/about/` (`content/profile.ts` `href` fields,

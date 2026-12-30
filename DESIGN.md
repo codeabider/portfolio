@@ -93,8 +93,10 @@ magenta spark, and type at product-launch scale. It replaces the former
 The physical scene: a recruiter or peer engineer scanning on a phone or laptop,
 often at night, in limited time. Dark surfaces keep the site calm at a glance;
 the cyan is reserved for what is current, actionable, or alive. Motion is
-scroll storytelling — pinned/sticky framing, horizontal snap galleries, subtle
-parallax — never scroll hijacking, and never for `prefers-reduced-motion`.
+scroll storytelling — an inertial wheel glide on fine pointers, pinned/sticky
+framing, horizontal snap galleries, staggered reveals and subtle parallax.
+Touch, keyboard, scrollbar and programmatic scrolling are never intercepted,
+and none of this animates for `prefers-reduced-motion`.
 
 Typography is the personality: Space Grotesk (self-hosted variable font,
 weights 300–700) at huge, tight sizes for display; Inter Variable for body;
@@ -139,7 +141,8 @@ flow steps are mono data, intentionally.
   horizontal `scroll-snap` galleries with a labelled `Auto-scroll` toggle
   (auto-start only on fine pointers and wide screens; touch/narrow starts
   still; any manual scroll/drag turns it off; reduced motion keeps it off),
-  parallax drift via transform-only `--drift-y` (≤18px).
+  staggered section reveals (children cascade 70ms apart; only when JS is on
+  and motion is allowed), parallax drift via transform-only `--drift-y` (≤18px).
 - No visual scrollbars anywhere (`scrollbar-width: none`, `::-webkit-scrollbar`
   hidden) — wheel, touch and keyboard scrolling are untouched.
 - Fine circuit-grid backdrop (`.grid-bg`) and blurred radial glows on display
@@ -187,6 +190,11 @@ Pills (999px) for buttons, badges, tags, chips. Cards 18px, inner controls
   ivory, olive or copper remains.
 - **Cursor ring:** fine-pointer, non-reduced-motion supplement only; native
   cursor always visible. Hidden on touch.
+- **Wheel glide (`SmoothScroll`):** wheel/trackpad input is eased into an
+  inertial momentum scroll (exponential approach, exact landing on target) on
+  fine pointers only. Touch panning, keyboard scrolling, scrollbar drags,
+  anchor jumps, SvelteKit navigation, horizontal gallery gestures, zoom and
+  the lightbox-locked page are never intercepted; reduced motion disables it.
 - **Selection / focus / caret:** cyan selection with dark ink, cyan focus ring,
   cyan text caret.
 

@@ -49,10 +49,13 @@ case studies and projects, and deploy to GitHub Pages at
   field (cyan/magenta, paused for `prefers-reduced-motion`, offscreen or
   hidden tab; static fallback). First employer appears within the first two
   viewport heights.
-- **Motion:** Apple-style scroll storytelling — sticky proof framing,
-  horizontal snap galleries with accessible auto-scroll, subtle GPU
-  transform-only parallax (`Parallax` component, ≤18px, disabled for
-  reduced motion), IntersectionObserver reveals. No scroll hijacking.
+- **Motion:** Apple-style scroll storytelling — inertial wheel glide
+  (`SmoothScroll`: wheel-only eased momentum; touch, keyboard, scrollbar,
+  programmatic scrolls and reduced motion stay native), sticky proof framing,
+  horizontal snap galleries with accessible auto-scroll, staggered section
+  reveals, subtle GPU transform-only parallax (`Parallax` component, ≤18px,
+  disabled for reduced motion), IntersectionObserver reveals. No content is
+  hidden without JavaScript and no reduced-motion user sees animation.
 - **Shell details:** no visual scrollbars anywhere (scrolling still works),
   cyan `::selection`, focus-visible ring, caret color, custom cursor ring
   on fine pointers only (native cursor kept), ≥13px functional labels.

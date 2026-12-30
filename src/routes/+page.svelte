@@ -45,7 +45,7 @@
 <section class="block proof" aria-labelledby="proof-h">
   <div class="wrap proof-grid">
     <div class="proof-sticky">
-      <Reveal>
+      <Reveal stagger>
         <p class="eyebrow">02 — Professional highlights</p>
         <h2 id="proof-h">A decade in BFS &amp; enterprise</h2>
         <p class="lead">Enterprise frontend first — banking platforms, migrations, micro-frontends and accessibility work, then AI applied on top.</p>
@@ -74,12 +74,12 @@
 
 <section class="block" aria-labelledby="featured-h">
   <div class="wrap-wide">
-    <Reveal>
+    <Reveal stagger>
       <p class="eyebrow">03 — Selected work</p>
       <h2 id="featured-h">Featured projects</h2>
       <p class="lead">Two frontend-forward builds and two applied-AI systems — scroll the gallery, or let it drift.</p>
     </Reveal>
-    <Reveal>
+    <Reveal stagger>
       <AutoGallery label="Featured projects gallery">
         {#each featured as project}
           <div class="gallery-item"><ProjectCard {project} /></div>
@@ -92,7 +92,7 @@
 
 <section class="block" aria-labelledby="ai-h">
   <div class="wrap">
-    <Reveal>
+    <Reveal stagger>
       <p class="eyebrow">04 — AI, applied</p>
       <h2 id="ai-h">Local-first AI, built and measured</h2>
       <p class="lead">Not a researcher — an engineer who ships AI features that run privately on the user's machine and can be evaluated honestly. The builds not featured above:</p>
@@ -119,7 +119,7 @@
     <div class="glow band-glow" aria-hidden="true"></div>
   </Parallax>
   <div class="wrap">
-    <Reveal>
+    <Reveal stagger>
       <p class="eyebrow">05 — Contact</p>
       <h2 id="contact-h">Let's talk about frontend — or local AI.</h2>
       <p class="lead">Open to conversations with engineering managers, staff engineers and teams building AI products.</p>

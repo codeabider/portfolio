@@ -14,7 +14,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal>
+    <Reveal stagger>
       <p class="eyebrow">01 — Contact</p>
       <h1>Say hello.</h1>
       <p class="lead">
@@ -23,7 +23,7 @@
       </p>
     </Reveal>
 
-    <Reveal>
+    <Reveal stagger>
       <div class="contact-grid">
         <div class="card contact-card">
           <h2>Email</h2>

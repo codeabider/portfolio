@@ -13,7 +13,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal>
+    <Reveal stagger>
       <p class="eyebrow">01 — About</p>
       <h1>Frontend depth, AI close by.</h1>
       <p class="lead">{profile.summary}</p>
@@ -32,7 +32,7 @@
       </div>
     </Reveal>
 
-    <Reveal>
+    <Reveal stagger>
       <section class="about-section" aria-labelledby="skills-h">
         <h2 id="skills-h">Skills</h2>
         <p class="lead">Grouped by what they are for — no percentages, just what I have actually shipped.</p>
@@ -58,7 +58,7 @@
     </Reveal>
 
     <div class="two-col">
-      <Reveal>
+      <Reveal stagger>
         <section aria-labelledby="writing-h">
           <h2 id="writing-h">Writing</h2>
           <ul class="plain">
@@ -77,7 +77,7 @@
           {/if}
         </section>
       </Reveal>
-      <Reveal>
+      <Reveal stagger>
         <section aria-labelledby="talks-h">
           <h2 id="talks-h">Talks</h2>
           <ul class="plain">
@@ -98,7 +98,7 @@
       </Reveal>
     </div>
 
-    <Reveal>
+    <Reveal stagger>
       <section class="about-section education" aria-labelledby="education-h">
         <h2 id="education-h">Education</h2>
         {#each profile.education as edu}

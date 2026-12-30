@@ -2,7 +2,11 @@
   import { onMount } from 'svelte';
   import type { Snippet } from 'svelte';
 
-  let { children }: { children: Snippet } = $props();
+  let {
+    children,
+    delay = 0,
+    stagger = false
+  }: { children: Snippet; delay?: number; stagger?: boolean } = $props();
   let el: HTMLElement | undefined = $state();
 
   onMount(() => {
@@ -36,4 +40,6 @@
   });
 </script>
 
-<div bind:this={el} class="reveal">{@render children()}</div>
+<div bind:this={el} class={stagger ? 'reveal stagger' : 'reveal'} style={`--reveal-delay: ${delay}ms`}>
+  {@render children()}
+</div>

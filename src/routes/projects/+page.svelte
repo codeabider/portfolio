@@ -80,8 +80,8 @@
 
     {#if visible.length > 0}
       <div class="grid">
-        {#each visible as project (project.slug)}
-          <Reveal><ProjectCard {project} level={2} /></Reveal>
+        {#each visible as project, i (project.slug)}
+          <Reveal delay={(i % 2) * 90}><ProjectCard {project} level={2} /></Reveal>
         {/each}
       </div>
     {:else}

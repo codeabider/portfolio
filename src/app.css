@@ -345,14 +345,51 @@ section.block:first-of-type {
 
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.55s var(--ease-out),
-    transform 0.55s var(--ease-out);
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Staggered reveals: children cascade in after the wrapper is visible.
+   Animation (not transition) so card hover transitions keep their own timing. */
+.reveal.stagger > * {
+  opacity: 0;
+}
+.reveal.stagger.is-visible > * {
+  opacity: 1;
+  animation: reveal-child 0.7s var(--ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+.reveal.stagger.is-visible > *:nth-child(2) {
+  animation-delay: calc(var(--reveal-delay, 0ms) + 70ms);
+}
+.reveal.stagger.is-visible > *:nth-child(3) {
+  animation-delay: calc(var(--reveal-delay, 0ms) + 140ms);
+}
+.reveal.stagger.is-visible > *:nth-child(4) {
+  animation-delay: calc(var(--reveal-delay, 0ms) + 210ms);
+}
+.reveal.stagger.is-visible > *:nth-child(5) {
+  animation-delay: calc(var(--reveal-delay, 0ms) + 280ms);
+}
+.reveal.stagger.is-visible > *:nth-child(6) {
+  animation-delay: calc(var(--reveal-delay, 0ms) + 350ms);
+}
+@keyframes reveal-child {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .prose {
@@ -454,9 +491,11 @@ section.block:first-of-type {
 
 /* Without JavaScript the reveal animation never runs; keep content visible. */
 @media (scripting: none) {
-  .reveal {
+  .reveal,
+  .reveal.stagger > * {
     opacity: 1;
     transform: none;
+    animation: none;
   }
 }
 
@@ -471,9 +510,11 @@ section.block:first-of-type {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal {
+  .reveal,
+  .reveal.stagger > * {
     opacity: 1;
     transform: none;
+    animation: none;
   }
   .btn:hover,
   .card:hover {

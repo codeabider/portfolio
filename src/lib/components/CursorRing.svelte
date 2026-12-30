@@ -2,15 +2,15 @@
   import { onMount } from 'svelte';
 
   let ring: HTMLDivElement | undefined = $state();
-  let active = $state(false);
 
   onMount(() => {
     const node = ring;
     if (!node) return;
     // Safe only on fine pointers without reduced motion. Native cursor stays.
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    active = true;
+    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      node.style.display = 'none';
+      return;
+    }
     let x = -100;
     let y = -100;
     let tx = -100;
@@ -43,9 +43,7 @@
   });
 </script>
 
-{#if active}
-  <div bind:this={ring} class="cursor-ring" aria-hidden="true"></div>
-{/if}
+<div bind:this={ring} class="cursor-ring" aria-hidden="true"></div>
 
 <style>
   .cursor-ring {

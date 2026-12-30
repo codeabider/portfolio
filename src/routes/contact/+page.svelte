@@ -27,8 +27,10 @@
       <div class="contact-grid">
         <div class="card contact-card">
           <h2>Email</h2>
-          <p class="email-link"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-          <CopyEmail />
+          <div class="email-row">
+            <a class="email-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+            <CopyEmail />
+          </div>
         </div>
         <div class="card contact-card">
           <h2>Elsewhere</h2>
@@ -78,6 +80,12 @@
   }
   .contact-card a {
     color: var(--accent);
+  }
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
   }
   .email-link {
     word-break: break-word;

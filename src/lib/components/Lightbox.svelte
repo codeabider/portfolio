@@ -175,7 +175,8 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: min(1040px, 100%);
+    /* Wider than the 1120px inline preview so "Enlarge" enlarges on desktop. */
+    max-width: min(1400px, 100%);
     max-height: calc(100dvh - 2rem);
     background: var(--surface);
     border: 1px solid var(--border-strong);
@@ -230,7 +231,7 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: min(70vh, calc(100dvh - 12rem));
+    max-height: min(82vh, calc(100dvh - 10rem));
     object-fit: contain;
     background: var(--bg-2);
   }
@@ -240,8 +241,11 @@
     font-size: 0.9rem;
     color: var(--ink-2);
   }
-  /* Phones (portrait or landscape): the dialog fills the viewport so the
-     image is larger than the inline preview instead of identically sized. */
+  /* Phones (portrait or landscape): full-bleed dialog. The image takes the
+     full viewport width (bigger than the inline preview) and the dialog hugs
+     the content — no empty letterbox bands. In landscape, where the natural
+     image is taller than the viewport, the image shrinks inside its box with
+     object-fit: contain. */
   @media (max-width: 640px), (max-height: 500px) {
     .backdrop {
       padding: 0;
@@ -249,15 +253,14 @@
     .dialog {
       max-width: none;
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
+      height: auto;
       max-height: 100vh;
       max-height: 100dvh;
       border: none;
       border-radius: 0;
     }
     .dialog img {
-      flex: 1 1 0;
+      flex: 0 1 auto;
       min-height: 0;
       width: 100%;
       height: auto;

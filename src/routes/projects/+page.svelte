@@ -18,7 +18,14 @@
   let active: Filter = $state('All');
   $effect(() => {
     const param = page.url.searchParams.get('category');
-    active = param && (filters as readonly string[]).includes(param) ? (param as Filter) : 'All';
+    const valid = param !== null && (filters as readonly string[]).includes(param);
+    active = valid ? (param as Filter) : 'All';
+    // Unknown category: show All and drop the stale parameter from the URL.
+    if (param !== null && !valid) {
+      const url = new URL(page.url);
+      url.searchParams.delete('category');
+      void goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    }
   });
 
   async function applyFilter(next: Filter) {
@@ -67,7 +74,9 @@
         {/each}
       </div>
       <p class="showing" role="status">{showingText}</p>
+      <p class="gloss">RAG = retrieval-augmented generation — answers grounded in your own documents.</p>
     </div>
+    <p class="nojs-note">All {projects.length} projects are listed below; category filtering needs JavaScript.</p>
 
     {#if visible.length > 0}
       <div class="grid">
@@ -135,7 +144,29 @@
     font-size: 0.8125rem;
     letter-spacing: 0.02em;
     color: var(--muted);
-    max-width: 68ch;
+    max-width: var(--measure);
+  }
+  .gloss {
+    margin: 0.45rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+  .nojs-note {
+    display: none;
+  }
+  @media (scripting: none) {
+    /* Without JS the filter chips cannot work: hide them and say so. */
+    .toolbar {
+      display: none;
+    }
+    .nojs-note {
+      display: block;
+      margin: 2rem 0 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
   }
   .grid {
     display: grid;

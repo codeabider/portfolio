@@ -34,9 +34,8 @@
                   <h2>{study.role}</h2>
                   <p class="meta">{study.timeframe} · {study.location}</p>
                 </div>
-                {#if study.needsReview}<span class="badge badge-warn">Draft · review</span>{/if}
+                {#if study.needsReview}<span class="review-note">Draft · pending review</span>{/if}
               </div>
-              <p class="summary">{study.summary}</p>
               <ul class="bullets">
                 {#each study.bullets as bullet}<li>{bullet}</li>{/each}
               </ul>
@@ -130,12 +129,22 @@
     color: var(--muted);
     margin: 0;
   }
-  .summary {
-    margin-top: 1rem;
-    max-width: var(--measure);
+  /* Quiet per-role draft flag; the page lead carries the full disclosure and
+     the case-study page shows the amber notice. */
+  .review-note {
+    flex: none;
+    align-self: flex-start;
+    padding-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
   }
   .bullets {
     padding-left: 1.25rem;
+    margin: 1.1rem 0 0;
     color: var(--ink-2);
     max-width: var(--measure);
   }

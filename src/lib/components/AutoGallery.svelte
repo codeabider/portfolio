@@ -44,7 +44,11 @@
 
   onMount(() => {
     reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) auto = false;
+    // Auto-scroll is a fine-pointer extra: touch and narrow screens start
+    // still, so cards never slide away while someone is reading or tapping.
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const narrow = window.matchMedia('(max-width: 720px)').matches;
+    if (reduced || coarse || narrow) auto = false;
     const observer = new IntersectionObserver((entries) => (visible = entries[0]?.isIntersecting ?? false), {
       threshold: 0.2
     });
@@ -76,14 +80,14 @@
       type="button"
       class="ctrl play"
       aria-pressed={auto}
-      aria-label={auto ? 'Pause auto-scroll' : 'Play auto-scroll'}
       onclick={() => (auto = !auto)}
     >
       {#if auto}
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.4" height="11" rx="1" /><rect x="9.6" y="2.5" width="3.4" height="11" rx="1" /></svg>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.4" height="11" rx="1" /><rect x="9.6" y="2.5" width="3.4" height="11" rx="1" /></svg>
       {:else}
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8c0-.8.9-1.3 1.5-.9l7.3 4.7c.7.4.7 1.4 0 1.9L6 13.2c-.7.4-1.5-.1-1.5-.9V2.8Z" /></svg>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8c0-.8.9-1.3 1.5-.9l7.3 4.7c.7.4.7 1.4 0 1.9L6 13.2c-.7.4-1.5-.1-1.5-.9V2.8Z" /></svg>
       {/if}
+      <span>Auto-scroll</span>
     </button>
     <button type="button" class="ctrl" aria-label="Next projects" onclick={() => stepBy(1)}>
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6" /></svg>
@@ -98,13 +102,17 @@
     onmouseleave={() => (hovering = false)}
     onfocusin={() => (focused = true)}
     onfocusout={() => (focused = false)}
-    onpointerdown={() => (pressing = true)}
+    onpointerdown={() => {
+      pressing = true;
+      auto = false;
+    }}
     onpointerup={() => (pressing = false)}
     onpointercancel={() => (pressing = false)}
+    onwheel={() => (auto = false)}
   >
     {@render children()}
   </div>
-  <p class="gallery-hint">Scroll or use the arrows. Auto-scroll pauses when you hover, focus, or drag.</p>
+  <p class="gallery-hint">Scroll or use the arrows. Auto-scroll pauses on hover, focus or drag; press Auto-scroll to turn it off.</p>
 </div>
 
 <style>
@@ -137,6 +145,25 @@
   .ctrl:hover {
     border-color: var(--accent);
     color: var(--accent);
+  }
+  /* Visible, constant label; aria-pressed carries the on/off state. */
+  .ctrl.play {
+    width: auto;
+    min-width: 0;
+    gap: 0.45rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ctrl.play[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ctrl.play:focus-visible {
+    border-radius: 999px;
   }
   .gallery-track {
     outline-offset: 4px;

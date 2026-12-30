@@ -38,8 +38,12 @@
     <h1>{project.title}</h1>
     <p class="lead">{project.tagline}</p>
     <div class="badges">
-      <span class="badge badge-accent">{project.kind}</span>
-      <span class="badge">{project.status}</span>
+      <span class="badge">{project.kind}</span>
+      {#if project.status.startsWith('Live')}
+        <span class="badge badge-accent">{project.status}</span>
+      {:else}
+        <span class="badge">{project.status}</span>
+      {/if}
       {#if project.role}<span class="badge">{project.role}</span>{/if}
     </div>
     {#if project.demoUrl || project.repoUrl}

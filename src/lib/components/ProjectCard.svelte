@@ -42,7 +42,7 @@
     </div>
     <div class="status-strip">
       <span class="status">{project.status}</span>
-      {#if preview?.kind === 'screenshot'}<span class="badge badge-accent">Screenshot</span>{/if}
+      {#if preview?.kind === 'screenshot'}<span class="badge">Screenshot</span>{/if}
       {#if !hasPublicLink}<span class="badge">Local-only · no public repo</span>{/if}
     </div>
     <div class="links">

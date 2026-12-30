@@ -39,7 +39,7 @@ export const profile: Profile = {
     },
     {
       title: 'RAG, built and measured',
-      body: 'Hybrid vector + BM25 retrieval over personal books, evaluated against a 70-question set and improved through two-mode answering. See the AI Agent Tutorial for the learn-by-doing version.',
+      body: 'Retrieval-augmented generation (RAG): hybrid vector + BM25 keyword retrieval over personal books, evaluated against a 70-question set and improved through two-mode answering. See the AI Agent Tutorial for the learn-by-doing version.',
       href: '/projects/ai-agent-tutorial/'
     },
     {

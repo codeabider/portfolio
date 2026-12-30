@@ -127,6 +127,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 700;
@@ -162,11 +164,14 @@
   }
   .desktop-nav a {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: none;
     font-size: 1rem;
     font-weight: 550;
     color: var(--ink-2);
-    padding: 0.4rem 0;
+    padding: 0;
   }
   .desktop-nav a::after {
     content: '';
@@ -245,8 +250,14 @@
     .mobile-nav {
       display: block;
     }
+    /* Without JS the nav is always open: let the header flow above the page
+       instead of staying fixed over (and hiding) the hero. */
     .site-header {
+      position: static;
       height: auto;
+    }
+    main {
+      padding-top: 0;
     }
   }
   .site-footer {
@@ -291,10 +302,13 @@
     margin-left: auto;
   }
   .site-footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: none;
     color: var(--ink-2);
     font-size: 1rem;
-    padding: 0.5rem 0;
+    padding: 0;
   }
   .site-footer nav a:hover {
     color: var(--accent);

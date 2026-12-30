@@ -25,6 +25,17 @@ Complete (M1–M4 implemented and verified 2026-12-30). Awaiting independent rev
 ## Blockers
 - None (owner review of case studies and optional asset upgrades tracked in MISSING_INFO.md).
 
+## Remediation cycle 2 — final (2026-12-30)
+- `prefixBase` now takes an explicit base (`basePath = base` default) and uses
+  `/\b(href|src)="\/(?!\/)[^"]*"/g`, so bare `href="/"` is prefixed too.
+  Tests exercise the `/portfolio` branch (`/x` → `/portfolio/x`, `/` →
+  `/portfolio/`, protocol-relative/external/fragment unchanged, empty base
+  no-op). Skip link added to the lightbox inert set (verified via CDP:
+  inert while open, restored on close).
+- Commit: `a30c58a`.
+- Verification: check 0/0, test 16 passed (2 files), lint exit 0, build +
+  BASE_PATH build green, 0 unprefixed internal links.
+
 ## Remediation cycle 1 — verification evidence (2026-12-30)
 - `npm run check` 0 errors / 0 warnings; `npm run test` 14 passed (2 files);
   `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build`

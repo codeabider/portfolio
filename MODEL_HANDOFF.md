@@ -1,8 +1,10 @@
 # Model Handoff
 
 ## Current state
-- Complete implementation + remediation cycle 1 on `main`, no remote, nothing
-  pushed/deployed. `git status` clean.
+- Complete implementation + remediation cycles 1 and 2 (final) on `main`, no
+  remote, nothing pushed/deployed. `git status` clean. Re-review confirmed
+  all prior findings resolved; cycle 2 fixed the last 2 Lows
+  (prefixBase root handling + skip-link inert).
 - Commits: `5f9c5c6` scaffold, `25ce54d` routes/assets/docs, `9851610` docs,
   `70a61f4` remediation cycle 1, plus follow-up fix + docs commits (see
   `git log`).
@@ -12,8 +14,8 @@
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-Remediation cycle 1 complete (1 High, 2 Medium, 7 Low fixed). Awaiting
-re-review of outstanding findings only; cycle 2 available if needed.
+No open findings. Implementation is complete and verified; awaiting owner
+review / deployment decision.
 
 ## Next task
 Owner review: clear `needsReview` on approved case studies, optionally add

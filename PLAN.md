@@ -51,10 +51,12 @@ case studies and projects, and deploy to GitHub Pages at
   viewport heights.
 - **Motion:** Apple-style scroll storytelling — inertial wheel glide
   (`SmoothScroll`: wheel-only eased momentum; touch, keyboard, scrollbar,
-  programmatic scrolls and reduced motion stay native), sticky proof framing,
-  horizontal snap galleries with accessible auto-scroll, staggered section
-  reveals, subtle GPU transform-only parallax (`Parallax` component, ≤18px,
-  disabled for reduced motion), IntersectionObserver reveals. No content is
+  programmatic scrolls and reduced motion stay native), two-way scroll-linked
+  section fade (brighten entering, dim leaving; first viewport never dimmed),
+  2px scroll-progress line, sticky proof framing, horizontal snap galleries
+  with accessible auto-scroll, staggered section reveals, subtle GPU
+  transform-only parallax (`Parallax` component, ≤18px, disabled for
+  reduced motion), IntersectionObserver reveals. No content is
   hidden without JavaScript and no reduced-motion user sees animation.
 - **Shell details:** no visual scrollbars anywhere (scrolling still works),
   cyan `::selection`, focus-visible ring, caret color, custom cursor ring

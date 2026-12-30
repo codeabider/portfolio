@@ -5,6 +5,7 @@
   import { profile } from '$lib/content';
   import CursorRing from '$lib/components/CursorRing.svelte';
   import SmoothScroll from '$lib/components/SmoothScroll.svelte';
+  import ScrollProgress from '$lib/components/ScrollProgress.svelte';
   import type { Snippet } from 'svelte';
 
   let { children }: { children: Snippet } = $props();
@@ -41,6 +42,7 @@
 <svelte:window onkeydown={onKeydown} />
 <CursorRing />
 <SmoothScroll />
+<ScrollProgress />
 
 <a class="skip-link" href="#main">Skip to content</a>
 

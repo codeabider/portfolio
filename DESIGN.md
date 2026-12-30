@@ -190,11 +190,20 @@ Pills (999px) for buttons, badges, tags, chips. Cards 18px, inner controls
   ivory, olive or copper remains.
 - **Cursor ring:** fine-pointer, non-reduced-motion supplement only; native
   cursor always visible. Hidden on touch.
+- **Scroll progress line:** 2px cyan line fixed across the very top of the
+  viewport, scaleX-driven from scroll position; hidden when a page does not
+  scroll; decorative.
 - **Wheel glide (`SmoothScroll`):** wheel/trackpad input is eased into an
-  inertial momentum scroll (exponential approach, exact landing on target) on
+  inertial momentum scroll (~200ms time constant, exact landing on target) on
   fine pointers only. Touch panning, keyboard scrolling, scrollbar drags,
   anchor jumps, SvelteKit navigation, horizontal gallery gestures, zoom and
   the lightbox-locked page are never intercepted; reduced motion disables it.
+- **Two-way section fade (`Reveal`):** content brightens entering from below
+  (26px travel over a 140–320px edge zone) and dims as it leaves above, fully
+  scroll-linked and reversible. Content already on screen when the page loads
+  never fades in (the first viewport is never half-dimmed); child cascades
+  fire once on first visibility; without JS or with reduced motion everything
+  is static and visible.
 - **Selection / focus / caret:** cyan selection with dark ink, cyan focus ring,
   cyan text caret.
 

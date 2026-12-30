@@ -418,38 +418,58 @@
 - Owner asked for a fancier "slide scroll" feel. Options (smooth glide,
   slide-snap sections, both, animations only) were offered; owner chose
   **smooth glide + scroll story**, which keeps free-wheel reading and the
-  spirit of "no scroll hijacking".
+  spirit of "no scroll hijacking". After a first pass the owner said it felt
+  unchanged and asked for **sections that fade in/out in both scroll
+  directions** ("no v-scroll", i.e. keep native scrolling — approved).
 - New `SmoothScroll.svelte`: wheel/trackpad input is eased into an inertial
-  glide (exponential approach, ~110ms time constant, the last few px snap so
+  glide (exponential approach, ~200ms time constant, the last few px snap so
   the landing is exact). It intercepts wheel input only on fine pointers and
   only when reduced motion is off. Everything else stays native: touch
   panning, keyboard scrolling, scrollbar drags, anchor jumps, SvelteKit
   navigation (external scrolls sync the glide target), horizontal gestures
   over snap galleries, zoom (ctrl/meta/alt) and the lightbox-locked page
-  (`body { overflow: hidden }` guard). Each animation frame scrolls with
+  (`body { overflow: hidden }` guard). Each frame scrolls with
   `behavior: 'instant'`, so the CSS smooth-scroll behaviour remains reserved
   for programmatic/keyboard scrolling.
-- `Reveal.svelte`: optional `delay` and `stagger` props. Stagger cascades
-  direct children 70ms apart using a one-shot entry **animation** (not
-  transitions, so card hover timing is untouched). The projects grid staggers
-  columns (`delay={(i % 2) * 90}`); stagger is applied to the home
-  proof/featured/AI/contact sections and the About intro, Skills, Writing,
-  Talks and Education sections plus Contact.
-- Verified (CDP, headless Chrome): glide is progressive and lands exactly on
-  target (scrollY samples 209 → 299 → 339 → 353 → 360 for a 360px wheel
-  input); with reduced motion a wheel jumps natively (240 immediately); under
-  mobile/touch emulation `pointer: fine` is false, so the glide never
-  attaches (the emulated momentum scroll observed there is Chrome-native);
-  horizontal `deltaX` over the gallery moves only the track (0 → 540px) with
-  the page stable; keyboard End scrolls natively (CSS smooth) without
-  fighting the glide; wheel while the lightbox is open does nothing; stagger
-  children were caught mid-cascade (later children at opacity 0.998 vs 1) and
-  end at opacity 1; reduced-motion and no-JS keep every staggered child
-  visible; grid delays alternate 0ms/90ms.
+  - **Float-precision fix:** Chrome floors fractional `scrollTo` targets, so
+    the exponential tail stalled below 1px/frame. The component now tracks
+    the ideal float position (`posY`) and issues rounded offsets, with
+    momentum accumulating on the target (not the lagging position). Verified:
+    a 360px wheel input glides 154 → 245 → 301 → 330 → 344 → 352 → **360**.
+- New `ScrollProgress.svelte`: 2px cyan progress line fixed at the very top
+  (above the header), scaleX-driven from scroll/resize on rAF; hidden when a
+  page does not scroll (404); decorative (`aria-hidden`).
+- `Reveal.svelte` rewritten as a **scroll-linked two-way fade** driven by one
+  shared rAF loop: every Reveal's opacity/transform derives from its viewport
+  position — brightens entering from below (26px travel over a 140–320px
+  zone), dims as it leaves above, fully reversible in both directions.
+  - CSS keeps content visible by default: without JavaScript or with
+    reduced motion nothing is ever hidden (verified opacity 1 /
+    `animation: none`).
+  - **Initial-viewport rule:** content already on screen when the page loads
+    (or restored mid-page, detected at mount + via a one-shot scroll check
+    for >400px external jumps) is marked "entered" and never fades in, so
+    the first viewport is never half-dimmed (protects the employer-timeline
+    fix-first hierarchy) and visible text never sits below contrast
+    thresholds. A CSS `view()`-timeline attempt was discarded: two
+    animations fighting over `opacity` resolved inconsistently in Chrome.
+  - The child cascade (stagger, 70ms steps) stays one-shot on first
+    visibility; the projects grid column delays (0ms/90ms) remain.
+- Verified (CDP, headless Chrome): glide progressive with exact landing;
+  fade evidence on a section block: entry 0.221 → 0.687 → 1 while entering,
+  steady 1, exit 0.32 → 0 while leaving (scroll-linked, reversible);
+  reduced motion jumps natively; horizontal `deltaX` over the gallery moves
+  only the track; keyboard/lightbox unaffected; progress bar 0 → 0.52 →
+  (bottom) 1; mobile first-viewport fully opaque at load.
 - Regression: check 0/0, 17 tests, lint exit 0, build + `BASE_PATH=/portfolio`
   build and crawl clean (8 routes + 404, 34 assets, 0 unprefixed); site-wide
   CDP sweep 20/20 combos clean; detector source scan 52 advisory-only
-  findings and 20 URL scans 52 raw findings (same intentional families as
-  before). `measure align`/`optical` not re-run — motion-only changes, no
-  layout deltas.
-- Commit: see `feat: smooth glide scrolling and scroll-story motion`.
+  findings; 20 URL scans → **38 raw findings** (20 warning + 18 advisory,
+  0 error): intentional eyebrow system (hero-eyebrow-chip 10 +
+  kicker-above-heading 10) and intentional advisories (em-dash 8,
+  numbered-section-labels 8, grid background 2) — the 7 transient
+  low-contrast warnings seen with an earlier mid-fade draft are gone after
+  the initial-viewport rule; no undersized-text / line-length / heading /
+  straggler findings. `measure align`/`optical` not re-run (motion-only).
+- Commits: `feat: smooth glide scrolling and scroll-story motion` (a8dca91)
+  and the follow-up checkpoint commit (see git log).

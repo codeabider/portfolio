@@ -343,21 +343,12 @@ section.block:first-of-type {
   top: 0;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.7s var(--ease-out),
-    transform 0.7s var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Staggered reveals: children cascade in after the wrapper is visible.
-   Animation (not transition) so card hover transitions keep their own timing. */
+/* Reveal wrapper: a JS-driven, scroll-linked two-way fade target (Reveal.svelte
+   sets opacity/transform from the element's viewport position on a shared
+   rAF loop — brighten entering from below, dim leaving above, reversible).
+   The wrapper is visible by default: without JavaScript or with reduced
+   motion nothing is ever hidden; only the child cascade below is one-shot.
+   Child animations (not transitions) keep card hover timing untouched. */
 .reveal.stagger > * {
   opacity: 0;
 }

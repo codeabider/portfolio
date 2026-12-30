@@ -11,6 +11,10 @@
 
     let raf = 0;
     let animating = false;
+    // posY is the float-precision animation position (source of truth):
+    // Chrome floors fractional scrollTo targets, so the tail must be tracked
+    // here and issued as rounded offsets or it would stall below 1px/frame.
+    let posY = window.scrollY;
     let targetY = window.scrollY;
     let lastSetY = window.scrollY;
     let last = 0;
@@ -25,19 +29,20 @@
       if (!animating) return;
       const dt = last ? Math.min(64, time - last) : 16.7;
       last = time;
-      const current = window.scrollY;
-      const remaining = targetY - current;
-      // Exponential approach (~110ms time constant): fast start, soft stop.
-      // Snap the last few px so the glide always lands exactly on target.
+      const remaining = targetY - posY;
+      // Exponential approach (~200ms time constant): a clearly floaty glide
+      // that still lands precisely. The last few px snap onto the target so
+      // the tail never stalls below one device pixel per frame.
       if (Math.abs(remaining) < 0.5) {
         animating = false;
         last = 0;
+        posY = targetY;
         window.scrollTo({ top: targetY, behavior: 'instant' });
         return;
       }
-      const next = Math.abs(remaining) < 4 ? targetY : current + remaining * (1 - Math.exp(-dt / 110));
-      lastSetY = next;
-      window.scrollTo({ top: next, behavior: 'instant' });
+      posY = Math.abs(remaining) < 5 ? targetY : posY + remaining * (1 - Math.exp(-dt / 200));
+      lastSetY = Math.round(posY);
+      window.scrollTo({ top: lastSetY, behavior: 'instant' });
       raf = requestAnimationFrame(frame);
     };
 
@@ -57,6 +62,7 @@
         raf = 0;
       }
       targetY = window.scrollY;
+      posY = window.scrollY;
       lastSetY = window.scrollY;
     };
 
@@ -73,7 +79,11 @@
             : event.deltaY;
       if (!dy) return;
       event.preventDefault();
-      if (!animating) targetY = window.scrollY;
+      if (!animating) {
+        posY = window.scrollY;
+        targetY = posY;
+      }
+      // Momentum accumulates on the target, not on the lagging position.
       targetY = clamp(targetY + dy);
       begin();
     };
@@ -83,6 +93,7 @@
       // keyboard, anchor jumps and SvelteKit navigation.
       if (!animating) {
         targetY = window.scrollY;
+        posY = window.scrollY;
         lastSetY = window.scrollY;
       } else if (Math.abs(window.scrollY - lastSetY) > 3) {
         stopHere();

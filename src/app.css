@@ -148,6 +148,9 @@ p {
   color: var(--ink-2);
   text-wrap: pretty;
 }
+li {
+  text-wrap: pretty;
+}
 
 .wrap {
   width: min(var(--max), calc(100% - 2.5rem));
@@ -423,6 +426,13 @@ section.block:first-of-type {
 .snap-gallery > * {
   scroll-snap-align: start;
   flex: 0 0 auto;
+}
+@media (max-width: 720px) {
+  /* Match the 1rem page gutter so cards, hint and buttons share one left edge. */
+  .snap-gallery {
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+  }
 }
 
 @media (max-width: 720px) {

@@ -54,7 +54,7 @@ The differentiator is the combination of enterprise frontend delivery depth and 
 
 - Name: Harshdeep Bilaiya. Role/headline: Senior Frontend Engineer. Public handles: GitHub `codeabider`, site URL `https://codeabider.github.io/portfolio/`, email `hbilaiya2@gmail.com`, location Pune, India, LinkedIn `harshdeep-bilaiya`.
 - Voice: direct, professional, evidence-led; no hype, no beginner framing, no AI-researcher framing; honest about draft status and missing links.
-- The owner's brief pins a premium, modern, dark editorial direction (INSTRUCTIONS.md §4), and the incumbent implementation is the "Ink & signal" identity. Visual-world details belong in DESIGN.md and the code; this file does not define or extend them.
+- The owner's brief pins a premium, modern, dark editorial direction (INSTRUCTIONS.md §4), and the incumbent implementation is the **"Signal City"** identity (2026-12-30 redesign; it replaces the earlier "Ink & signal" build). Visual-world details belong in DESIGN.md and the code; this file does not define or extend them.
 
 ## Evidence on Hand
 

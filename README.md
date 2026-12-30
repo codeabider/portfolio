@@ -1,8 +1,9 @@
 # Portfolio — Harshdeep Bilaiya
 
 A static, prerendered portfolio for a senior frontend engineer who also builds
-practical local-first AI systems. Design: **Ink & signal** — near-black ink-green
-surfaces, warm ivory text, sage muted text, restrained signal-lime accent.
+practical local-first AI systems. Design: **Signal City** — obsidian-blue
+surfaces, electric cyan signal, a sparing magenta spark, huge Space Grotesk
+display type; full system in [DESIGN.md](DESIGN.md).
 
 Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 
@@ -12,7 +13,9 @@ Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 - `@sveltejs/adapter-static` — every route prerendered, `404.html` fallback
 - Content layer: typed TypeScript files in `content/` (one file per project /
   case study, Markdown bodies rendered with `marked`)
-- Self-hosted fonts via `@fontsource-variable/*` (Fraunces, Inter, JetBrains Mono)
+- Self-hosted fonts (no runtime Google Fonts requests): Space Grotesk variable
+  in `static/fonts/`, Inter Variable and JetBrains Mono Variable via
+  `@fontsource-variable/*`
 - Vitest content-integrity tests, `svelte-check`, ESLint
 
 ## Quick start
@@ -39,11 +42,14 @@ src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
-  lib/components/       # Seo, Reveal, SignalField, ProjectCard, Lightbox, …
+  lib/components/       # Seo, Reveal, SignalField, AutoGallery, Parallax,
+                        # CursorRing, ProjectCard, Lightbox, ArchitectureDiagram,
+                        # CopyEmail, …
   routes/               # /, /projects, /projects/[slug], /experience,
                         # /experience/[slug], /about, /contact, +error
 static/
   favicon.svg  og-image.png  .nojekyll  robots.txt
+  fonts/                    # Space Grotesk variable (latin + latin-ext)
   images/projects/<slug>/   # screenshots / original SVG illustrations
 .github/workflows/deploy.yml  # GitHub Pages (check → test → lint → build → deploy)
 ```

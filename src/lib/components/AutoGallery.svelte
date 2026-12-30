@@ -146,6 +146,11 @@
     color: var(--muted);
     margin: 0.25rem 1.25rem 0;
   }
+  @media (max-width: 720px) {
+    .gallery-hint {
+      margin-inline: 1rem;
+    }
+  }
   @media (scripting: none) {
     .gallery-controls {
       display: none;

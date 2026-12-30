@@ -120,7 +120,7 @@ case studies and projects, and deploy to GitHub Pages at
 
 ## Milestones & acceptance criteria
 
-### M1 — Scaffold, content layer, docs
+### M1 — Scaffold, content layer, docs ✅ (2026-12-30, commit 5f9c5c6)
 - SvelteKit + TS + adapter-static scaffold, design tokens, fonts, favicon,
   base-path helper, 404, SEO component.
 - Typed content (`content/profile.ts`, 8 projects, 4 experience roles + 4 case
@@ -129,7 +129,7 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: `npm run dev`, `npm run check`, `npm run test`, `npm run lint`,
   `npm run build` work; `BASE_PATH=/portfolio npm run build` emits all routes.
 
-### M2 — Pages & components
+### M2 — Pages & components ✅ (2026-12-30)
 - Layout/header/footer, home, project gallery + filters, project details,
   experience + case studies, about/skills, contact, 404.
 - Components: hero signal canvas, reveal, project card, gallery/lightbox,
@@ -138,7 +138,7 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: all routes render; navigation works; filters/lightbox keyboard
   accessible; content matches brief.
 
-### M3 — Assets & visual polish
+### M3 — Assets & visual polish ✅ (2026-12-30)
 - Real screenshots (headless Chrome) for deployed projects; original abstract
   SVG illustrations for local AI projects; OG image; favicon; image `srcset`
   for screenshots where produced.
@@ -146,7 +146,7 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: screenshots/illustrations labelled correctly; zero horizontal
   overflow; no console errors; AA contrast.
 
-### M4 — Verification & docs
+### M4 — Verification & docs ✅ (2026-12-30, see PROGRESS.md)
 - Vitest content tests; svelte-check; lint; production build with and without
   `BASE_PATH`; local static serve of `build/` under `/portfolio/` verifying
   direct URLs and 404 fallback; visual screenshots of final site (desktop +

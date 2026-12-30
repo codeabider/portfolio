@@ -11,7 +11,7 @@
 - Local project docs (documents with project state) live in repo root; the
   site's own docs are README.md, CONTENT_GUIDE.md, DEPLOYMENT.md, MISSING_INFO.md.
 
-## Directory map (planned)
+## Directory map (implemented)
 - `content/profile.ts` — profile, positioning, strengths, skills, highlights,
   writing/talks, education, contact.
 - `content/projects/<slug>.ts` — one file per project (typed metadata +
@@ -20,8 +20,10 @@
   `needsReview` flag).
 - `static/images/projects/<slug>/` — screenshots / original illustrations.
 - `static/` — favicon, og-image, `.nojekyll`.
-- `src/lib/` — types, content loader, components, styles.
-- `src/routes/` — prerendered SvelteKit routes.
+- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, SignalField canvas, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
+- `src/routes/` — prerendered SvelteKit routes: `/`, `/projects`, `/projects/[slug]`, `/experience`, `/experience/[slug]`, `/about`, `/contact`, `+error` (fallback `404.html`).
+- `tests/content.test.ts` — Vitest content-integrity suite (run via `npm run test`).
+- `static/images/projects/<slug>/` — birthday-card real screenshot (+720px srcset variant); all other projects use hand-authored SVG illustrations labelled "Illustrative preview" (workout-tracker and thank-you-note-threejs live UIs gate behind sign-in/name input, so screenshots were not representative).
 - `.github/workflows/deploy.yml` — GitHub Pages deployment.
 
 ## Key decisions
@@ -48,3 +50,6 @@
 - `resume/` must never be committed or copied into `build/`.
 - Use `withBase`/`$app/paths` for all asset URLs so `/portfolio` deployments work.
 - Do not push or deploy externally.
+- Headless Chrome enforces a 500px minimum window width; use CDP `Emulation.setDeviceMetricsOverride` for true 390px checks.
+- `Reveal` has a 900ms in-viewport fallback so content can never stay at opacity 0 if IntersectionObserver callbacks are delayed.
+- ESLint: `svelte/no-navigation-without-resolve`, `svelte/no-at-html-tags`, `svelte/require-each-key` are intentionally off (withBase links, trusted local Markdown, small stable arrays).

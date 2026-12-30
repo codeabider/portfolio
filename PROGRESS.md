@@ -1,7 +1,7 @@
 # Progress
 
 ## Current milestone
-M1 — Scaffold, content layer, docs (starting).
+Complete (M1–M4 implemented and verified 2026-12-30). Awaiting independent review; no push/deploy made.
 
 ## Log
 - 2026-12-30 — Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
@@ -10,11 +10,26 @@ M1 — Scaffold, content layer, docs (starting).
   GitHub profile (`codeabider`). Architecture and content plan recorded in
   `PLAN.md`.
 
-## Verification
-- None yet (no implementation).
+## Verification (2026-12-30)
+- `npm run check` — 0 errors, 0 warnings.
+- `npm run test` — 12 passed (content integrity: 8 projects, unique slugs, required fields, valid categories, related slugs exist, gallery files exist, illustrations labelled, honest links, 4 case studies newest-first all needsReview, profile links, no phone/TODO/lorem/PDF, og-image 1200×630).
+- `npm run lint` — exit 0.
+- `npm run build` and `BASE_PATH=/portfolio npm run build` — both succeed; 17 prerendered `index.html` routes + `404.html`.
+- BASE_PATH build: no unprefixed `href="/projects|experience|about|contact|favicon"` or `src` in HTML; all `/portfolio/`-prefixed; canonical/OG absolute.
+- Served `build/` under `/portfolio/`: all 8 checked URLs 200; unknown path → HTTP 404 with the Svelte `404.html` fallback (client-rendered).
+- CDP interaction checks: `?category=RAG` filter → aria-pressed=true, 2 cards, URL synced; lightbox opens, focus lands on close button, Esc closes.
+- Headless screenshots (1440×900 + 390×844 via device emulation): home, projects, project detail, experience, case study, about, contact, 404. Fixed: "All 16" count bug (now 8), Reveal opacity fallback. 390px: scrollWidth == innerWidth, hamburger present.
+- `build/` contains no PDF/resume files; `resume/` remains gitignored and untracked.
+- Assets: 1 real screenshot (birthday-card, `?for=Alex` scene, +720px variant); 7 original SVG illustrations (local AI projects + workout-tracker/thank-you, whose live UIs gate behind sign-in/name input).
 
 ## Blockers
-- None.
+- None (owner review of case studies and optional asset upgrades tracked in MISSING_INFO.md).
+
+## Log (continued)
+- 2026-12-30 — M1 committed: `5f9c5c6 feat: scaffold SvelteKit portfolio with typed content layer`.
+- 2026-12-30 — M2–M4 committed: `25ce54d feat: complete all routes, assets, docs and GitHub Pages workflow` (includes check/test/lint/build fixes and the "All 8" + Reveal-fallback fixes).
+- 2026-12-30 — Final verification as recorded above. git status clean at end of session.
 
 ## Next steps
-- Implementer builds M1–M3 per `PLAN.md` and the orchestrator brief.
+- Independent review; fix any critical/high findings; final local commits.
+- Owner: review case studies (clear `needsReview`), optionally supply article URLs / local-project demos, then push + enable Pages.

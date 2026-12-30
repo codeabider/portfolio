@@ -86,3 +86,10 @@ Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medi
 - Added `TESTING.md` assembled from recorded M1–M4 evidence (automated checks, browser scenarios, remediation history; B10 bfcache remains not verified) to complete the five project docs.
 - Docs-only session: no UI, content, dependency, test, or build changes; verification was not re-run. Commit `f88a885`.
 - `DESIGN.md` was intentionally not created; recording or replacing the visual world belongs to `document`/`new-work`.
+
+## Impeccable critique — handoff target (2026-12-30)
+- Dual-pass critique of the whole portfolio (independent design review + independent detector/browser evidence), docs-only: no site code, content, tests, or build changed. Committed report/evidence/handoff target in `CRITIQUE.md` (`f5adc11`); Impeccable archive at `.impeccable/critique/2026-12-30T14-05-26Z__src-routes.md` (gitignored runtime state).
+- Result: design health 28/40, acceptable (one Fix-first issue caps the band); 24 findings — 1 Fix first (home order buries employer credibility; first employer ~4.8 desktop / ~7.9 mobile screens down), 11 Worth fixing, 12 Polish. New from detector: 10.88px functional labels on 5 pages (58 instances) and long lines on 4 more page types (17 instances); heading skip/stragglers matched review.
+- Detector/browser evidence: source scan 0 findings on 19 files (regex-only caveat); 14 URL scans (7 valid pages × 2 viewports) → 167 raw findings across 10 rules; 404 URL scans refused by detector; overlay succeeded on 5 pages; 16 align + 16 optical runs → 0 confirmed misses (9 align hits all false positives after 1x crop inspection); 16 screenshots; 0 console errors/warnings, 0 failed requests, 0 horizontal overflow.
+- Process notes: design-review subagent's report was recovered from the child session transcript after its handoff failed; subagent then stopped at owner request. Preview dev server (:4173) and live-server (:8400) stopped. Verification checks were not re-run (docs-only).
+- Next: fixes deferred to a fresh session/model; start from `CRITIQUE.md` + `PRODUCT.md` and see `MODEL_HANDOFF.md`.

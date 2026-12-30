@@ -8,9 +8,14 @@
   `TESTING.md` (recorded M1–M4 evidence) and `.impeccable/config.json`
   (`buildPath: "code"`), commit `f88a885`; followed by docs updates. No UI,
   content, dependency, test, or build changes. No `DESIGN.md` yet.
+- 2026-12-30 impeccable critique (docs-only, no code/content edits):
+  `CRITIQUE.md` committed at `f5adc11`; local archive
+  `.impeccable/critique/2026-12-30T14-05-26Z__src-routes.md` (gitignored).
+  Design health 28/40 (acceptable; Fix-first cap), 24 findings (1 Fix first,
+  11 Worth fixing, 12 Polish). Full detector/browser evidence in `CRITIQUE.md`.
 - Commits: `5f9c5c6` scaffold, `25ce54d` routes/assets/docs, `9851610` docs,
   `70a61f4`/`e190b43`/`a2a285e` remediation cycle 1, `a30c58a`/`331ccb1`
-  remediation cycle 2.
+  remediation cycle 2, `f88a885` PRODUCT/TESTING/config, `f5adc11` critique.
 - Final verification (orchestrator, 2026-12-30): check 0/0, test 16 passed,
   lint exit 0, build + BASE_PATH build OK, 17 routes + 404.html, link crawl 0
   broken, no PDF/phone in `build/`. CDP real-time probes (filter history,
@@ -20,10 +25,26 @@
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-Impeccable `init` complete — `PRODUCT.md` captured from repo evidence + owner
-interview; no open implementation task.
+No open implementation task in this session. Impeccable `init` and critique are
+saved; **critique fixes are not started**.
 
-## Next task
+## Next task (fresh-session target)
+Read `PRODUCT.md`, then `CRITIQUE.md` (full report, reference block, and
+evidence summary; local archive also at
+`.impeccable/critique/2026-12-30T14-05-26Z__src-routes.md`).
+1. **Fix first:** home page order buries employer credibility — restructure to
+   hero → proof/experience timeline → rebalanced featured work → one AI section
+   → contact; add "frontend-first, AI applied" to hero sub-copy.
+2. Then work through the 11 **Worth fixing** findings and 12 **Polish** items in
+   `CRITIQUE.md` (Experience badge/bullet CSS, overlay badges, footer hosting
+   claim, projects lead copy, case-study sidebar duplicates, home length/long
+   lines, mobile lightbox enlargement, no-JS mobile nav, 10.88px labels, etc.).
+3. Preserve `PRODUCT.md` constraints (evidence-only content, privacy, honest
+   local links, case-study `needsReview` flags, no push/deploy). This is a
+   refinement of the incumbent "Ink & signal" identity, not a redesign.
+4. Re-verify: check, test, lint, both builds; rendered pages at 390×844 and
+   1440×900; lightbox/no-JS nav/heading outline/reduced-motion/overflow.
+   Run `/impeccable critique` afterward to compare scores.
 - Optional design-doc step: run `/impeccable document` to record the incumbent
   "Ink & signal" system in `DESIGN.md` (init intentionally did not create it).
 - Owner review: clear `needsReview` on approved case studies, optionally add

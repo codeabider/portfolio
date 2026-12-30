@@ -93,3 +93,35 @@ Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medi
 - Detector/browser evidence: source scan 0 findings on 19 files (regex-only caveat); 14 URL scans (7 valid pages × 2 viewports) → 167 raw findings across 10 rules; 404 URL scans refused by detector; overlay succeeded on 5 pages; 16 align + 16 optical runs → 0 confirmed misses (9 align hits all false positives after 1x crop inspection); 16 screenshots; 0 console errors/warnings, 0 failed requests, 0 horizontal overflow.
 - Process notes: design-review subagent's report was recovered from the child session transcript after its handoff failed; subagent then stopped at owner request. Preview dev server (:4173) and live-server (:8400) stopped. Verification checks were not re-run (docs-only).
 - Next: fixes deferred to a fresh session/model; start from `CRITIQUE.md` + `PRODUCT.md` and see `MODEL_HANDOFF.md`.
+
+## Redesign M1 — Foundation + shell (2026-12-30)
+- Replaced "Ink & signal" with "Signal City": obsidian-blue surfaces,
+  electric cyan `#2fe6ff` + magenta spark `#ff4fd8`, Space Grotesk display
+  (self-hosted variable, fetched via impeccable font-fetch, served from
+  `static/fonts/` via `%sveltekit.assets%` so BASE_PATH resolves at any
+  depth), Inter body, JetBrains Mono for data only. Favicon recolored.
+- Global system in `src/app.css`: no visual scrollbars anywhere (wheel/touch/
+  keyboard preserved), cyan `::selection`/focus ring/caret, 64ch measure,
+  balanced headings / pretty paragraphs, motion + parallax tokens, `.grid-bg`,
+  `.glow`, `.drift`, `.snap-gallery`, badges/tags 13px (14px mobile).
+- New components: `Parallax.svelte` (IntersectionObserver + rAF, transform
+  only, ≤18px, reduced-motion no-op) and `CursorRing.svelte` (fine pointer +
+  non-reduced-motion only, native cursor kept).
+- Header/footer rebuilt: glass 68px header, SVG menu icon, always-rendered
+  mobile nav shown via `.menu-open` and via `@media (scripting: none)`
+  (button hidden) — no-JS 390px navigation works. Footer hosting claim
+  removed: "Built with SvelteKit · static site."
+- Created `DESIGN.md` from the built tokens; updated `PLAN.md` design
+  direction + redesign M1–M5.
+- Verification: check 0/0, test 16 passed, lint exit 0, `npm run build` and
+  `BASE_PATH=/portfolio npm run build` succeed; fonts resolve under
+  `/portfolio/` at root and nested depths. `impeccable shot` home at
+  1440×900 and 390×844 inspected — new world renders, mobile wraps cleanly
+  (earlier plain `--window-size` capture used a wrong server root and was
+  discarded). No-JS dump-dom against the `/portfolio/` build contains
+  `#mobile-nav` with all 4 links and no hosting claim. Source detect: only
+  advisories (grid backdrop is intentional blueprint surface; 4px focus
+  radius) — no critical/high/medium. URL detect on home: eyebrow/kicker hits
+  are the explicitly-ignored intentional advisories; hero lead line-length
+  fixed by tightening the measure to 64ch.
+- Next: M2 home redesign.

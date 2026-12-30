@@ -32,25 +32,54 @@ case studies and projects, and deploy to GitHub Pages at
   `actions/deploy-pages`). Nothing is pushed or deployed externally without the
   owner's explicit instruction.
 
-## Design direction
+## Design direction (redesign 2026-12-30 — replaces "Ink & signal")
 
-- **Identity:** "Ink & signal" — deep ink-green/near-black surfaces, warm ivory
-  text, sage muted text, a restrained signal-lime accent with a small copper
-  secondary. Hairline borders, subtle grain, layered cards. No heavy glow
-  gradients, no giant text walls, no template look.
-- **Type:** editorial serif display (Fraunces variable), clean sans body
-  (Inter variable), mono metadata/labels (JetBrains Mono variable).
-- **Hero:** large editorial name + concise positioning ("Senior frontend
-  engineer building polished interfaces and practical local AI systems"),
-  primary CTA to projects, secondary to experience, and an understated
-  canvas-based node/constellation "signal field" (paused for
-  `prefers-reduced-motion`, offscreen, or hidden tab; static fallback).
-- **Motion:** subtle IntersectionObserver scroll reveals, refined hover
-  states, optional lightbox transitions. No scroll hijacking.
+- **Identity:** "Signal City" — Apple product-site polish × cyberpunk.
+  Obsidian-blue surfaces (`#05070d`–`#18263f`), electric cyan signal
+  (`#2fe6ff`), sparing magenta spark (`#ff4fd8`), amber only for draft/caution.
+  Huge expressive type, generous space, sharp detail, confident motion.
+  Full system in `DESIGN.md`. The former ink-green/ivory/lime/Fraunces look
+  is deliberately not preserved.
+- **Type:** Space Grotesk (self-hosted variable, `static/fonts/`) display,
+  Inter Variable body, JetBrains Mono only for data/labels/numerals.
+  Body measure 62–70ch, balanced headings, pretty paragraph wraps.
+- **Hero:** huge name, "Frontend-first, AI applied" positioning, primary CTA
+  to projects, secondary to experience, canvas node/constellation signal
+  field (cyan/magenta, paused for `prefers-reduced-motion`, offscreen or
+  hidden tab; static fallback). First employer appears within the first two
+  viewport heights.
+- **Motion:** Apple-style scroll storytelling — sticky proof framing,
+  horizontal snap galleries with accessible auto-scroll, subtle GPU
+  transform-only parallax (`Parallax` component, ≤18px, disabled for
+  reduced motion), IntersectionObserver reveals. No scroll hijacking.
+- **Shell details:** no visual scrollbars anywhere (scrolling still works),
+  cyan `::selection`, focus-visible ring, caret color, custom cursor ring
+  on fine pointers only (native cursor kept), ≥13px functional labels.
 - **Responsive:** 390 / 768 / 1024 / 1440 px layouts, no horizontal overflow.
 - **Accessibility:** semantic landmarks, skip link, visible focus, keyboard
   operable menu/filters/lightbox, alt text, AA contrast, reduced-motion
-  support, unique title/description/OG metadata per page.
+  support, unique title/description/OG metadata per page, no-JS navigation.
+
+### Redesign milestones (2026-12-30, fixing all 24 CRITIQUE.md findings)
+
+- **M1 — Foundation + shell** (in progress): new tokens, hidden scrollbars,
+  header/nav/footer, no-JS mobile nav, truthful footer, ≥12px labels,
+  `DESIGN.md` generated. Acceptance: check/test/lint green; 390×844 and
+  1440×900 screenshots; no overflow; keyboard/no-JS/reduced-motion verified.
+- **M2 — Home:** hero → proof/timeline (02) → featured snap gallery
+  (2 frontend-forward + 2 applied-AI) → one "AI, applied" section linking
+  only non-featured work → contact band. No repeated meta/strengths/AI rows.
+- **M3 — Projects gallery + detail + lightbox:** metadata strips instead of
+  overlay badges, honest status labels, truthful lead, 3–4 filters or mobile
+  select with "Showing X of 8", one focusable link per card, heading fix,
+  enlarging lightbox with ≥44px controls, single-image chrome hidden.
+- **M4 — Experience + case studies + About + Contact + 404:** badge pill fix,
+  bullet timeline reset, de-duplicated case-study sidebar, About intro /
+  writing honesty / next-step band, cause-neutral single-live-region
+  CopyEmail, 1440px wrap fix.
+- **M5 — Site-wide QA + docs:** full check/test/lint/prettier/build +
+  BASE_PATH build, all 8 pages at both viewports, detector scans both
+  viewports, `measure align`/`optical`, docs updated, clean tree.
 
 ## Information architecture
 

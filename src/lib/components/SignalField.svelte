@@ -64,7 +64,7 @@
           const dy = points[i].y - points[j].y;
           const d = Math.hypot(dx, dy);
           if (d < 130) {
-            ctx.strokeStyle = `rgba(216,243,107,${(1 - d / 130) * 0.16})`;
+            ctx.strokeStyle = `rgba(47,230,255,${(1 - d / 130) * 0.18})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(points[i].x, points[i].y);
@@ -77,7 +77,7 @@
       if (points.length >= 4) {
         const pulse = reduced ? 0.5 : (Date.now() / 9000) % 1;
         const chain = [points[0], points[2], points[9] ?? points[3], points[5] ?? points[1]];
-        ctx.strokeStyle = `rgba(216,243,107,${0.35 + 0.3 * Math.sin(pulse * Math.PI)})`;
+        ctx.strokeStyle = `rgba(255,79,216,${0.3 + 0.25 * Math.sin(pulse * Math.PI)})`;
         ctx.setLineDash([4, 6]);
         ctx.lineDashOffset = -pulse * 60;
         ctx.beginPath();
@@ -88,7 +88,7 @@
       points.forEach((p) => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.accent ? '#d8f36b' : 'rgba(242,238,225,0.55)';
+        ctx.fillStyle = p.accent ? '#2fe6ff' : 'rgba(244,247,255,0.55)';
         ctx.fill();
       });
     };

@@ -25,8 +25,14 @@
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-No open implementation task in this session. Impeccable `init` and critique are
-saved; **critique fixes are not started**.
+Redesign in progress, solo (no delegation). **M1 Foundation + shell committed**
+(see PROGRESS.md log). Next: **M2 Home redesign** — hero → proof/timeline 02 →
+featured snap gallery (2 frontend-forward + 2 applied-AI) → one "AI, applied"
+section linking only non-featured work → contact band; first employer within
+first two viewport heights; remove meta/strengths/repeated AI rows; auto-scroll
++ parallax; update featured test if flags change. Then M3 projects/detail/
+lightbox, M4 experience/case/About/contact/404, M5 site-wide QA + docs.
+Do not push/deploy.
 
 ## Next task (fresh-session target)
 Read `PRODUCT.md`, then `CRITIQUE.md` (full report, reference block, and

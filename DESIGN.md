@@ -111,7 +111,10 @@ JetBrains Mono only for data, labels, numerals and code. Headings use
   ramp; all verified ≥ 5.7:1 against every surface token (muted-dim only on
   surfaces, never on accent).
 - **Signal cyan `#2fe6ff`** — primary actions, current nav, focus rings, selection,
-  data accents. Text on cyan is always `--accent-ink` `#03212b`.
+  data accents, and the one accent badge meaning "live" (on project detail
+  headers). Provenance/kind labels (`Screenshot`, project kind) and the
+  `Local-only` note stay neutral outline badges. Text on cyan is always
+  `--accent-ink` `#03212b`.
 - **Spark magenta `#ff4fd8`** — punctuation only: monogram dot, one pulse path in
   the hero canvas, a few section glows. Never a body-text color on light.
 - **Caution amber `#ffb454`** — draft / review notices only.
@@ -123,8 +126,9 @@ JetBrains Mono only for data, labels, numerals and code. Headings use
 Display: Space Grotesk 700, `clamp(2.9rem, 7.5vw, 5.5rem)`, letter-spacing
 −0.03em, line-height 1.02, balanced wraps. Headlines: same family,
 `clamp(2rem, 4.5vw, 3.4rem)`. Body: Inter Variable 1.0625rem / 1.65, measure
-capped at 64ch (`--measure`) for prose, lists and leads. Labels/badges/tags/eyebrows: JetBrains Mono,
-uppercase, tracked — minimum 13px (14px at ≤720px). Numerals in timelines and
+capped at 64ch (`--measure`) for prose, lists and leads. Labels, badges and
+eyebrows: JetBrains Mono, uppercase, tracked; tags and metadata strips stay
+mono in mixed case — minimum 13px (14px at ≤720px). Numerals in timelines and
 flow steps are mono data, intentionally.
 
 ## Layout
@@ -132,8 +136,10 @@ flow steps are mono data, intentionally.
 - Max content 1120px, wide galleries 1280px; generous vertical rhythm
   (sections 6rem desktop / 2.5rem mobile, more space above headings than below).
 - Apple-style storytelling: sticky proof framing on the home timeline,
-  horizontal `scroll-snap` galleries with auto-scroll controls, parallax drift
-  via transform-only `--drift-y` (≤18px).
+  horizontal `scroll-snap` galleries with a labelled `Auto-scroll` toggle
+  (auto-start only on fine pointers and wide screens; touch/narrow starts
+  still; any manual scroll/drag turns it off; reduced motion keeps it off),
+  parallax drift via transform-only `--drift-y` (≤18px).
 - No visual scrollbars anywhere (`scrollbar-width: none`, `::-webkit-scrollbar`
   hidden) — wheel, touch and keyboard scrolling are untouched.
 - Fine circuit-grid backdrop (`.grid-bg`) and blurred radial glows on display
@@ -162,16 +168,19 @@ Pills (999px) for buttons, badges, tags, chips. Cards 18px, inner controls
 - **Cards:** gradient surface, full border; project cards use a metadata strip
   (categories, timeframe) above the title and a status strip (status, kind,
   local-only note) below the tags — never overlay badges on images. Only real
-  screenshots get an HTML `Screenshot` badge; illustrations carry their
+  screenshots get a neutral HTML `Screenshot` badge; illustrations carry their
   baked-in "Illustrative preview" caption and the page caption below the
   image. One stretched title link per card; demo/repo links stay clickable
   above it; the focus ring is drawn on the card.
 - **Badges/tags:** mono pills, 13px desktop / 14px mobile, `white-space: nowrap`,
   `align-self: flex-start`. Draft uses amber; a neutral badge is used for
   "Local-only · no public repo".
-- **Lightbox:** viewport-filling dialog on phones (full-bleed 100dvh, image
-  `object-fit: contain`), ≥44px circular SVG controls, counter/arrows only
-  for multi-image galleries, caption below the image carries the kind label,
+- **Lightbox:** full-bleed dialog on phones (image spans the full viewport
+  width and the dialog hugs the content, no empty letterbox bands; in
+  landscape the image shrinks inside its box with `object-fit: contain`);
+  on desktop the dialog widens up to 1400px so it is larger than the 1120px
+  inline preview; ≥44px circular SVG controls, counter/arrows only for
+  multi-image galleries, caption below the image carries the kind label,
   focus trap + inert background + scroll lock.
 - **Gallery / illustrations:** original SVG previews use the Signal City
   palette (obsidian panels, ink text, cyan signal, amber caution); no lime,

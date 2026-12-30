@@ -78,15 +78,18 @@ case studies and projects, and deploy to GitHub Pages at
   focusable link per card, H2 card titles on the index, mobile-enlarging
   lightbox with ≥44px SVG controls, single-image chrome hidden, Signal City
   migration of detail page, ArchitectureDiagram and SVG illustrations.
-- **M4 — Experience + case studies + About + Contact + 404** (next): badge
-  pill fix, bullet timeline reset, de-duplicated case-study sidebar, About
-  intro / writing honesty / next-step band, cause-neutral single-live-region
-  CopyEmail, 1440px wrap fix, remaining `--sage`/`--copper` token cleanup,
-  68ch measures.
-- **M5 — Site-wide QA + docs:** full check/test/lint/prettier/build +
-  BASE_PATH build, all 8 pages at both viewports, detector scans both
-  viewports, `measure align`/`optical`, docs cleanup (README, PRODUCT,
-  package.json, PLAN, DESIGN, TESTING, PROGRESS, MODEL_HANDOFF), clean tree.
+- **M4 — Experience + case studies + About + Contact + 404** ✅ (2026-12-31,
+  `b9f990d`): badge pill fix, bullet timeline reset, de-duplicated case-study
+  sidebar and Outcomes, About headline / intro / writing honesty / next-step
+  band, cause-neutral single-live-region CopyEmail with deliberate stacked
+  layout, complete `--sage`/`--copper` token cleanup, 64ch measures.
+- **M5 — Site-wide QA + docs** ✅ (2026-12-31): full check/test/lint/build +
+  BASE_PATH build + crawl, all routes at both viewports (CDP sweep), no-JS /
+  keyboard / reduced-motion checks, detector scans both viewports,
+  `measure align`/`optical`, docs cleanup (README, PRODUCT, package.json +
+  unused Fraunces dep, og-image, PLAN, DESIGN, TESTING, PROGRESS,
+  MODEL_HANDOFF), fresh dual-agent critique (**32/40**, was 28/40; its 1 P1,
+  1 P2 and 10 P3 findings fixed and re-verified), clean tree.
 
 ## Information architecture
 

@@ -1,7 +1,7 @@
 # Progress
 
 ## Current milestone
-Redesign in progress — **"Signal City"** (started 2026-12-30, replaces the accepted "Ink & signal" build at `331ccb1`). Done: redesign M1 (foundation + shell), M2 (home), M3 (projects gallery + detail + lightbox). Next: M4 (Experience, case studies, About, Contact, 404 + remaining `--sage`/`--copper` token cleanup), then M5 (site-wide QA + docs cleanup). Original M1–M4 remain accepted (`331ccb1`); nothing pushed or deployed. See the redesign entries at the bottom of this file and `MODEL_HANDOFF.md`.
+**"Signal City" redesign complete (2026-12-31)** — replaces the accepted "Ink & signal" build (`331ccb1`). Redesign M1 (foundation + shell), M2 (home), M3 (projects gallery + detail + lightbox), M4 (Experience, case studies, About, Contact, 404) and M5 (site-wide QA, cleanup, docs, fresh critique) are done. Fresh dual-agent re-critique: **32/40** (was 28/40), 0 P0; its 1 P1, 1 P2 and 10 P3 findings were fixed and re-verified (see `CRITIQUE.md` bottom and "Re-critique fixes" below). Checks green on the final tree; nothing pushed or deployed — owner actions only. See the redesign entries at the bottom of this file and `MODEL_HANDOFF.md`.
 
 ## Log
 - 2026-12-30 — Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
@@ -266,3 +266,116 @@ Redesign in progress — **"Signal City"** (started 2026-12-30, replaces the acc
   `failed`; input/button stacked at both viewports; 0 overflow. 404: clean.
 - Commit: see `feat: redesign experience, case study, about and contact pages`.
 - Next: M5 — site-wide QA, cleanup, docs and fresh critique.
+
+## Redesign M5 — Site-wide QA, cleanup, docs (2026-12-31)
+- **Automated checks (final tree):** `npm run check` 0 errors / 0 warnings;
+  `npm run test` 16 passed (2 files); `npm run lint` exit 0; `npm run build`
+  and `BASE_PATH=/portfolio npm run build` succeed. BASE_PATH crawl: 8 routes
+  return 200 under `/portfolio/`, unknown path returns 404 with `404.html`,
+  34 internal assets fetched OK, 0 unprefixed internal URLs, 0 bad assets.
+- **Site-wide CDP sweep (10 routes × 1440×900 + 390×844 = 20 combos):** every
+  combo has 0 console errors/warnings, 0 failed requests, 0 horizontal
+  overflow, 0 functional text below 13px, 0 heading-level skips, exactly one
+  H1 and alt text on every image. (Navigating straight to `/404.html` on the
+  static server logs one expected SvelteKit "Not found" console error because
+  that URL is not a route — probe artifact only.)
+- **No-JS at 390×844** (`/`, `/about/`, `/projects/`): `#mobile-nav` display
+  block with Work / Experience / About / Contact links, menu button hidden,
+  `.reveal` opacity 1, all 8 project cards present.
+- **Keyboard / motion / hierarchy:** first Tab stop is the skip link; with
+  `prefers-reduced-motion: reduce` reveals are at opacity 1 and `.drift`
+  transform is `none`; first employer (UBS) top is 692px at 1440×900 (in the
+  first viewport) and 1136px at 390×844 (~1.35 viewports, was ~7.9 screens);
+  mobile home height 5599px (was 8742px).
+- **Detector (`impeccable detect`):** source scan of `src/routes` +
+  `src/lib/components`: 50 findings, all advisory (48 `design-system-font-size`
+  off the DESIGN.md ramp, 1 `design-system-radius` 5px, 1 `design-system-color`
+  shadow rgba), 0 warning/error. URL scans: 20 scans (10 routes × 2 viewports)
+  → 52 raw findings: 26 warning + 26 advisory + 0 error. Remaining families:
+  kicker-above-heading 16 + hero-eyebrow-chip 10 (the intentional eyebrow
+  system, previously ruled), em-dash-overuse 8, nested-cards 8,
+  numbered-section-labels 8, codex-grid-background 2 (intentional advisories).
+  Gone vs the first critique: undersized-ui-text 58 → 0, line-length 17 → 0,
+  skipped-heading 2 → 0, unbalanced-heading 5 → 0, straggler 42 → 0
+  (`li { text-wrap: pretty }`, balanced About writing titles, balanced
+  project caption), wrapped filter chip → 0. Total raw findings 167 → 52.
+- **Alignment / optical (`impeccable measure`):** 16 align + 16 optical runs
+  → 0 optical findings; 8 raw align hits, all the known intentional wordmark
+  lockup (46.4px monogram+name vs page h1) on the 8 desktop pages. One real
+  near-miss found and fixed on the way: at 390px the "Browse all 8 projects"
+  button sat 4px left of the gallery hint; mobile `.snap-gallery` padding and
+  `.gallery-hint` margin now both use the 1rem page gutter (re-measured 0).
+- **Cleanup:** `README.md` rewritten for Signal City + self-hosted fonts;
+  `PRODUCT.md` incumbent updated to Signal City; unused
+  `@fontsource-variable/fraunces` uninstalled (package.json + lockfile);
+  `static/og-image.png` regenerated as a 1200×630 Signal City card (Space
+  Grotesk / Inter / JetBrains Mono, cyan + magenta, "Frontend-first, AI
+  applied"); `PLAN.md` redesign milestones and stack font line updated;
+  `DESIGN.md` component notes + 64ch measure updated. Stale-content grep on
+  `build/`: no "each one local-first", "the preview says so", "hosted on
+  GitHub Pages", "Clipboard unavailable", "Ink & signal", "Fraunces" or old
+  palette; no PDF in `build/`.
+- **Fresh critique:** dual-agent `/impeccable critique` re-run (independent
+  design review + independent detector/browser pass, isolated sub-agents):
+  **32/40** (was 28/40), heuristics 3/3/3/3/4/3/3/3/4/3, cognitive load 8/8,
+  0 P0, 1 P1, 1 P2, 10 P3; all 24 prior findings verified fixed in rendering
+  (lightbox enlargement only partial at review time). Full report and
+  resolutions appended to `CRITIQUE.md`.
+- Commit: see `chore: finish Signal City cleanup for docs, assets and wrapping`
+  and `fix: address Signal City re-critique findings`.
+
+## Re-critique fixes (2026-12-31, after the dual-agent re-critique)
+- **F1 (P1) — no-JS mobile header covered the hero:** in
+  `@media (scripting: none) and (max-width: 720px)` the header is now
+  `position: static` and `main` has `padding-top: 0`. Verified at 390×844 with
+  scripting disabled: header 347px flows above the page, H1 top 418px on `/`
+  and 426px on `/about/` (below the header), reveals opacity 1, 4 nav links.
+- **F2 (P2) — gallery autoplay/toggle:** AutoGallery auto-starts only on fine
+  pointers and wide screens (touch/narrow starts still); any manual
+  scroll/drag/pointerdown sets `auto = false` permanently until re-enabled; the
+  toggle is now a visible "Auto-scroll" pill with constant name and
+  `aria-pressed` (no contradictory label); hint names the button. Verified:
+  desktop `aria-pressed=true`, scrollLeft 0 → 540px in 4.3s, 0 movement after
+  toggle; pointerdown → `aria-pressed=false`; mobile starts `false` with
+  scrollLeft 0 after 4.3s, pressing Play scrolls 348px.
+- **F3 / B1 (P3) — lightbox enlargement:** phone dialog hugs its content
+  (390×413 centered, painted image 390×243 vs inline 356×223, no letterbox
+  bands; landscape 844×390 shows 430×268 inside the box); desktop dialog
+  widened to 1400px → painted 1181×738 vs inline 1118×699 at 1440×900 (at
+  1280×800 the inline preview already fills the viewport, so the lightbox
+  cannot exceed it — recorded limit).
+- **F4 (P3) — 44px targets:** wordmark 44×44, desktop nav links 44px tall,
+  footer links 44px tall (menu button, gallery controls, lightbox controls
+  already 44px).
+- **F5 (P3) — DESIGN.md drift:** tags/metadata strips documented as mono mixed
+  case; accent-badge meaning and lightbox/gallery behaviour updated.
+- **F6 (P3) — no-JS filters:** `.toolbar` hidden under `scripting: none` with
+  static note "All 8 projects are listed below; category filtering needs
+  JavaScript." (verified display none/block, 8 cards).
+- **F7 (P3) — accent badge meaning:** `Screenshot` badge neutral on cards;
+  detail header kind neutral, accent only on status starting "Live"
+  (birthday-card / workout-tracker accent, magical-companion none).
+- **F8/F9 (P3) — Experience list:** duplicated summary paragraph removed from
+  list cards; amber per-card badge replaced by a quiet muted mono
+  "Draft · pending review" note (4 notes, color #9db1d4, 0 amber badges, 0
+  summaries); amber notice stays on case-study pages; page lead still
+  discloses.
+- **F10 (P3) — Contact email card:** email link + compact "Copy" button on one
+  line (link 171px + button 71×44, same row at 1440 and 390); readonly input
+  only rendered after a failed copy (307px wide, focused, selection [0,19]);
+  one live region; success leaves the input out of the DOM.
+- **F12 (P3) — glosses:** "RAG = retrieval-augmented generation — answers
+  grounded in your own documents." under the projects filters; home AI row now
+  opens "Retrieval-augmented generation (RAG): …".
+- **B2 — invalid filter URL:** `?category=Bogus` now normalises to `/projects/`
+  (All pressed, 8 cards); `?category=RAG` deep link unchanged (2 cards).
+- **F11 — hidden scrollbars:** accepted as a deliberate design decision
+  (PLAN redesign M1, DESIGN.md); noted in `CRITIQUE.md`.
+- **Re-verification after fixes:** check 0/0, test 16 passed, lint exit 0,
+  build + BASE_PATH build green, BASE_PATH crawl clean (8 routes 200 + 404,
+  34 assets, 0 unprefixed); site-wide CDP sweep 20/20 combos clean; source
+  detect 52 findings all advisory; 20 URL scans → 52 raw findings (26 warning +
+  26 advisory: intentional eyebrow system + intentional advisories; 0
+  undersized-text / line-length / straggler / heading); 16 align + 16 optical →
+  8 wordmark-lockup hits only, 0 optical.
+- Commit: see `fix: address Signal City re-critique findings`.

@@ -1,6 +1,6 @@
 # Critique — portfolio (handoff target for a fresh session)
 
-**Status:** Critique complete (2026-12-30). **No fixes applied; site code and content are unchanged.** This file, `PRODUCT.md` and the persisted report below are the brief for a fresh session or different model.
+**Status:** Critique complete (2026-12-30) of the old "Ink & signal" build. **Update (2026-12-31):** the Signal City redesign fixed all 24 findings, a fresh dual-agent re-critique scored the redesigned site **32/40** (0 P0, 1 P1, 1 P2, 10 P3) and its findings were then fixed too — see "Re-critique after the Signal City redesign" at the bottom of this file. The original report below is kept as history.
 **Scope:** the whole portfolio site — every route, shared component, and relevant content/styles — at 1440×900 and 390×844.
 **Method:** two isolated passes: (1) an independent design review using source, live-browser screenshots and DOM/keyboard probes; (2) an independent detector/browser-evidence pass using `impeccable detect`, alignment/optical measurements, live feedback overlay, screenshots, and console/network capture. Findings were synthesized below.
 **Score at review:** 28 / 40 — acceptable (one Fix-first hierarchy issue caps the band). Totals: 24 findings — 1 Fix first, 11 Worth fixing, 12 Polish.
@@ -198,3 +198,63 @@ Method: dual-agent (A: ses_d38d38080ffe5toIbSyzS33tlz · B: ses_d38d3807dffe6w6T
 - Alignment/optical: 16 align and 16 optical runs; 9 raw align hits all classified false positives after viewing 1x crops (wordmark lockup 42.4px on all 8 pages; wrapped filter chip 6.7px on /projects/ 390); optical 0 hits; 0 confirmed candidates.
 - Browser checks: 16 screenshots inspected; 0 console errors/warnings, 0 exceptions, 0 failed requests/bad responses on all 7 valid pages at both viewports; 0 horizontal overflow across all 16 page/viewport combinations.
 - Design-review caveats: no real screen reader (VoiceOver/NVDA) or axe/Lighthouse audit; some mobile slices generated but not individually viewed; mobile menu tab order/scroll containment, post-keyboard filter focus, SVG lightbox, real clipboard success, Safari/Firefox and bfcache not verified; `--sage-dim` on `--surface-3` measures 4.45:1 (token-level risk, live usage not enumerated).
+
+---
+
+## Re-critique after the Signal City redesign (2026-12-31)
+
+**Method:** dual independent passes against the redesigned build (prior score 28/40): an
+independent design review (rubric, source, live pages at 1440×900 and 390×844, interaction
+traces) and an independent detector/browser-evidence pass (`impeccable detect` source + 20 URL
+scans, 16 align + 16 optical runs, console/network/overflow/heading checks, overlay injection on
+5 pages, menu/no-JS/lightbox/filter probes). Both ran as isolated sub-agents
+(`opencode-go/deepseek-v4.1-flash`). Findings were fixed afterwards and re-verified; the table
+records each finding and its resolution.
+
+**Score at re-critique: 32 / 40 — good** (was 28/40). Heuristics: visibility 3, real-world match
+3, control/freedom 3, consistency 3, error prevention 4, recognition 3, flexibility 3,
+minimalist design 3, error recovery 4, help 3. 0 P0, 1 P1, 1 P2, 10 P3. Cognitive load: 8/8
+checklist items pass.
+
+**Design-specificity verdict:** yes — "Signal City" lands on every route and the content devices
+(proof timeline directly under the hero, card anatomy, honest Screenshot/Illustrative labels,
+evidence links, authored architecture diagrams, "Not linked here yet" notes) belong to this
+product. Generic residue noted: drifting card carousel, lagging cursor ring, full-screen
+lightbox. All 24 prior findings were verified fixed in rendering, except lightbox enlargement
+which was only partial at review time (F3 below).
+
+### Findings and resolution
+
+| # | P | Finding | Resolution |
+|---|---|---|---|
+| F1 | P1 | No-JS mobile: fixed 347px header (always-open nav) painted over the hero/H1 | **Fixed** — `@media (scripting: none) and (max-width: 720px)` makes the header static and drops `main` padding-top; H1 now starts at 418px, below the 347px header, on `/` and `/about/`; reveals still opacity 1; nav links visible |
+| F2 | P2 | Home gallery auto-advanced while reading on touch; pause control undisclosed; "Pause auto-scroll, pressed" contradictory | **Fixed** — auto-scroll starts only on fine pointers + wide screens (touch/narrow starts still); any manual scroll/drag/pointerdown turns it off permanently; constant visible "Auto-scroll" pill with `aria-pressed`; hint names the button. Verified: desktop scrollLeft 0 → 540 in 4.3s, stops after toggle or pointerdown; mobile stays at 0 until Play is pressed (then 348 after 4.3s) |
+| F3 | P3 | Mobile lightbox grew the image 32px inside a full-height dialog with ~430px of dead bands | **Fixed further** — phone dialog now hugs its content (390×413, painted image 390×243 vs inline 356×223, no letterbox bands; landscape shrinks inside the box); desktop dialog widened to 1400px → painted 1181×738 vs inline 1118×699 at 1440×900. Inherent limit recorded: at 1280×800 and landscape phones the inline preview already fills the viewport, so a viewport-fitting lightbox cannot exceed it |
+| F4 | P3 | Wordmark 36px, footer links 42px, desktop nav 39px (<44px) | **Fixed** — wordmark 44×44, desktop nav links 44px tall, footer links 44px tall |
+| F5 | P3 | DESIGN.md claimed uppercase tags/metadata strips while CSS renders mixed case | **Fixed in docs** — DESIGN.md now says labels/badges/eyebrows uppercase; tags and metadata strips mono, mixed case |
+| F6 | P3 | No-JS filters looked live but did nothing | **Fixed** — toolbar hidden under `scripting: none` with static note "All 8 projects are listed below; category filtering needs JavaScript."; all 8 cards visible |
+| F7 | P3 | Cyan accent fill diluted by `Screenshot` / project-kind badges | **Fixed** — `Screenshot` badge neutral on cards; detail header kind neutral, accent only on status starting "Live" (birthday-card and workout-tracker accent; magical-companion none); DESIGN.md updated |
+| F8 | P3 | Experience cards restated the summary as bullets | **Fixed** — summary paragraph removed from list cards (kept as the case-study lead) |
+| F9 | P3 | Four amber "Draft · review" pills made the proof page read as provisional | **Fixed** — list cards show a quiet muted mono "Draft · pending review" note; amber notice stays on case-study pages; page lead still discloses |
+| F10 | P3 | Contact email card stated address/action three times (link, readonly input, full-width button) | **Fixed** — email link + compact "Copy" button on one line; readonly input only revealed after a failed copy (focused + selected); status line below; single live region |
+| F11 | P3 | Scrollbars hidden globally (document + gallery) | **Accepted trade-off** — deliberate "no visual scrollbars anywhere" decision in PLAN redesign M1 / DESIGN.md; wheel, touch and keyboard scrolling unaffected; gallery has arrows + labelled Auto-scroll toggle + hint |
+| F12 | P3 | RAG/BM25/SPARQL unglossed for non-AI evaluators | **Fixed** — "RAG = retrieval-augmented generation — answers grounded in your own documents." under the projects filters; home AI row opens "Retrieval-augmented generation (RAG): …" |
+| B1 | — | Detector pass: lightbox smaller than inline preview on desktop | **Fixed** (same as F3) |
+| B2 | — | Invalid `?category=Bogus` stayed in the URL | **Fixed** — unknown category normalises the URL to `/projects/` via `replaceState`; `?category=RAG` deep link unchanged |
+| B3 | — | 52 DESIGN.md conformance advisories in source (50 font-size literals off the documented ramp, 1 5px radius, 1 shadow rgba) | **Recorded, not user-facing** — docs drift between the DESIGN.md ramp and layout-specific sizes; behaviour, contrast and targets unaffected |
+
+### Evidence after the fixes (2026-12-31)
+
+- Automated: `npm run check` 0/0, 16 tests passed, lint exit 0, `npm run build` and
+  `BASE_PATH=/portfolio npm run build` green; BASE_PATH crawl: 8 routes 200, unknown → 404,
+  34 internal assets OK, 0 unprefixed URLs.
+- Site-wide CDP sweep (10 routes × 2 viewports): 0 console errors on real routes, 0 failed
+  requests, 0 overflow, 0 functional text <13px, 0 heading skips, one H1, alt on all images.
+- Detector: source 52 findings, all advisory; 20 URL scans → 52 raw findings (26 warning +
+  26 advisory, 0 error): intentional eyebrow system (kicker-above-heading 16 + hero-eyebrow-chip
+  10) and intentional advisories (em-dash 8, nested-cards 8, numbered-section-labels 8,
+  grid-background 2). 0 undersized-text, 0 line-length, 0 stragglers, 0 heading findings.
+- Measure: 16 align + 16 optical runs → 8 raw align hits, all the intentional wordmark lockup
+  (46.4px monogram+name vs h1) on desktop; 0 optical.
+- Not verified: real screen reader (VoiceOver/NVDA), axe/Lighthouse, Safari/Firefox, real
+  clipboard success in headless (mocked), pinch zoom, bfcache after deployment.

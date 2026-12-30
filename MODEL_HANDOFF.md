@@ -6,38 +6,44 @@
 - Original build (M1–M4) accepted at `331ccb1` (check 0/0, 16 tests, lint 0,
   both builds, link crawl, CDP probes). `CRITIQUE.md` (28/40, 24 findings) is
   the redesign brief.
-- **"Signal City" redesign in progress (started 2026-12-30):**
+- **"Signal City" redesign complete (2026-12-30 → 2026-12-31):**
   - M1 foundation + shell — `c710278` (+ `a97e428` CursorRing fix).
   - M2 home (`+page.svelte`, `AutoGallery`, featured order) — `bacecc5`.
-  - M3 projects gallery + detail + lightbox — `72393ca` (`feat: redesign
-    projects gallery, detail page and lightbox`): finished the previously
-    uncommitted `ProjectCard.svelte` work, 4-filter projects index, migrated
-    detail page, full-viewport mobile lightbox with single/multi-image chrome,
-    recolored SVG illustrations and `ArchitectureDiagram`.
-  - M4 experience, case studies, About, Contact, 404 — the commit after
-    `72393ca` (`feat: redesign experience, case study, about and contact
-    pages`): token cleanup, badge pill + bullet reset + 64ch measures on
-    Experience, de-duplicated case-study sidebar/Outcomes, About headline /
-    intro / honest Writing notes / next-step band, cause-neutral single-live-
-    region CopyEmail with deliberate stacked layout, 404 verified.
-- **M5 site-wide QA + cleanup in progress** (same session): site-wide probes
-  (20 route×viewport combos), no-JS/reduced-motion/skip-link checks, detector
-  scans, align/optical, BASE_PATH crawl, README/PRODUCT/og-image/fraunces
-  cleanup, fresh dual-agent critique. See `PROGRESS.md` "Redesign M5".
-- Stale leftovers resolved in M5: `README.md` (now Signal City + self-hosted
-  Space Grotesk), `PRODUCT.md` (incumbent = Signal City), unused
-  `@fontsource-variable/fraunces` removed from `package.json` + lockfile,
-  `static/og-image.png` regenerated in Signal City, `PLAN.md` stack/font line.
+  - M3 projects gallery + detail + lightbox — `72393ca`.
+  - M4 experience, case studies, About, Contact, 404 — `b9f990d`.
+  - M5 cleanup (README/PRODUCT/og-image/fraunces/64ch measure/mobile gutter) —
+    `2492532`.
+  - **Re-critique fixes + docs** — the final commits after `2492532`
+    (`fix: address Signal City re-critique findings`, `docs: record ...`):
+    no-JS mobile header static, AutoGallery auto-scroll only on fine pointers
+    with labelled "Auto-scroll" toggle, wider desktop + content-hugging mobile
+    lightbox, 44px wordmark/nav/footer targets, no-JS filter fallback, accent
+    badge = Live only, Experience list de-duplicated + quiet draft note,
+    Contact email row with Copy button and input only on failure, RAG gloss,
+    invalid `?category` URL normalisation, DESIGN.md drift fixes.
+- **Fresh dual-agent critique: 32/40 (was 28/40)**, heuristics
+  3/3/3/3/4/3/3/3/4/3, cognitive load 8/8, 0 P0 / 1 P1 / 1 P2 / 10 P3; all
+  fixed or explicitly accepted (hidden scrollbars) and re-verified. Full
+  report + resolution table in `CRITIQUE.md` (bottom).
+- Final checks: check 0/0, 16 tests, lint 0, `npm run build` and
+  `BASE_PATH=/portfolio npm run build` green (BASE_PATH crawl: 8 routes 200 +
+  404, 34 assets OK, 0 unprefixed); site-wide CDP sweep 20/20 route×viewport
+  combos clean; detector URL scans 52 raw findings (26 warning + 26 advisory,
+  all the intentional eyebrow system / intentional advisories); source scan 52
+  advisory-only docs-drift findings; measure 16 align (8 wordmark-lockup hits
+  only) + 16 optical (0).
+- `git status` clean; nothing pushed or deployed (no remote).
 
 ## Current task
-M5 finishing touches only: fold the fresh re-critique findings (if any) into
-the backlog, keep docs truthful, keep the tree clean. Do not push/deploy.
-Keep `PRODUCT.md` constraints (evidence-only content, privacy, honest local
-links, case-study `needsReview` flags, no push/deploy).
+None — redesign M1–M5 and the re-critique fixes are complete and committed.
+Do not push/deploy. Keep `PRODUCT.md` constraints (evidence-only content,
+privacy, honest local links, case-study `needsReview` flags, no push/deploy).
 
 ## Next task (fresh-session target)
-- If the fresh critique surfaced any real defects, fix them on top of the
-  current HEAD and re-record evidence in `PROGRESS.md` / `TESTING.md`.
+- Optional polish only (all P3/advisory): reconcile the DESIGN.md type ramp
+  with the layout-specific font sizes so the 50 source `design-system-*`
+  advisories clear; consider a gallery position cue if hidden scrollbars are
+  ever revisited.
 - Owner-only items remain in `MISSING_INFO.md` (case-study approvals, contact
   posture, article/talk links, optional local-project demos, push + Pages).
 

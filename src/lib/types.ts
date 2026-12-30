@@ -13,6 +13,8 @@ export interface GalleryItem {
   src: string;
   /** Optional smaller variant for srcset, e.g. /images/projects/<slug>/preview-720.jpg */
   srcSmall?: string;
+  /** Pixel width of srcSmall (default 720) — used for the srcset descriptor. */
+  srcSmallWidth?: number;
   width: number;
   height: number;
   kind: MediaKind;

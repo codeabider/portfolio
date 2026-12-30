@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { goto } from '$app/navigation';
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
@@ -10,20 +11,24 @@
   const counts = categoryCounts();
   const filters: Filter[] = ['All', ...counts.map((c) => c.category)];
 
-  let active: Filter = $state('All');
+  // URL is the single source of truth: derive the active filter reactively
+  // from the SvelteKit page store so Back/Forward and header navigation
+  // always show the filter the URL says.
+  const active: Filter = $derived(
+    (() => {
+      const param = page.url.searchParams.get('category');
+      return param && filters.includes(param as Filter) ? (param as Filter) : 'All';
+    })()
+  );
 
-  function applyFilter(next: Filter) {
-    active = next;
-    const url = new URL(window.location.href);
+  async function applyFilter(next: Filter) {
+    const url = new URL(page.url);
     if (next === 'All') url.searchParams.delete('category');
     else url.searchParams.set('category', next);
-    window.history.replaceState({}, '', url);
+    // SvelteKit navigation (not native history.replaceState) so history
+    // state stays intact; keep scroll position and focus while toggling.
+    await goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   }
-
-  onMount(() => {
-    const param = new URLSearchParams(window.location.search).get('category');
-    if (param && filters.includes(param as Filter)) active = param as Filter;
-  });
 
   const visible = $derived(projectsByCategory(active));
 </script>

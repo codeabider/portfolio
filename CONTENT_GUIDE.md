@@ -54,8 +54,10 @@ steps, written in the order a request/feature actually travels.
 ```
 
 - **Screenshot**: a real capture of the app. Caption states where/when it was
-  captured. Recommended size ~1440×900, plus a 720px-wide `srcSmall` variant.
-  Keep files < 400 KB (JPEG via `sips -s format jpeg` on macOS).
+  captured. Recommended size ~1440×900, plus a 720–800px-wide `srcSmall`
+  variant. If the variant is not 720px wide, set `srcSmallWidth` to its actual
+  pixel width so the `srcset` descriptor is correct. Keep files < 400 KB
+  (JPEG via `sips -s format jpeg` on macOS).
 - **Illustration**: an original, hand-authored SVG (`illustration.svg`,
   viewBox `0 0 1200 750`) in the site palette. `alt` and `caption` must say it
   is an original illustrative preview, **not** an application screenshot. Cards
@@ -75,7 +77,9 @@ challenges, approach, collaboration, outcomes, lessons), optional
 **`needsReview: true`** shows a “Draft case study — pending owner review
 before publication” notice on the case-study page and a “Draft · review” pill
 on `/experience/`. To clear it: review the wording, then set
-`needsReview: false` in that file and rebuild. Never include proprietary code,
+`needsReview: false` in that file and rebuild. Content tests only require
+`needsReview` to be a boolean, so clearing flags never breaks `npm run test`
+or the deploy workflow. Never include proprietary code,
 internal screenshots, or confidential employer material — keep case studies
 grounded in resume statements only.
 
@@ -100,6 +104,10 @@ canonical/OG URLs.
 Inspect the capture before publishing. If the first scene is a plain gate or
 sign-in wall, prefer an illustrative preview labelled as such over a
 misleading capture.
+
+Markdown bodies may link to root-relative paths (`/projects/...`, `/images/...`);
+`renderMarkdown` prefixes them with the configured base path automatically, so
+body links and images work under `BASE_PATH`. External URLs are left untouched.
 
 ## Verify before publishing
 

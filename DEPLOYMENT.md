@@ -37,6 +37,10 @@ BASE_PATH=/portfolio npm run build
 Check that every `href`/`src` in the built HTML is `/portfolio/`-prefixed and
 that canonical/OG URLs use `https://codeabider.github.io/portfolio`.
 
+Note: `static/robots.txt` is deployed at `/portfolio/robots.txt`; crawlers
+only honour `robots.txt` at the domain root, so on this project subpath it is
+effectively informational — harmless, but do not rely on it for SEO control.
+
 ## Custom domain (optional, later)
 
 1. Add a `CNAME` file in `static/` with your domain (e.g. `harshdeep.dev`).

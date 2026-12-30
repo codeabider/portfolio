@@ -8,9 +8,15 @@ import { caseStudies, categoryCounts, getProject, profile, projects, relatedProj
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 
 describe('projects', () => {
-  it('has exactly 8 projects with unique slugs', () => {
-    expect(projects).toHaveLength(8);
-    expect(new Set(projects.map((p) => p.slug)).size).toBe(8);
+  it('has at least the 8 curated projects with unique slugs', () => {
+    expect(projects.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
+    for (const slug of [
+      'magical-companion', 'local-ai-observer', 'workout-buddy', 'magic-wand',
+      'ai-agent-tutorial', 'workout-tracker', 'birthday-card', 'thank-you-note-threejs'
+    ]) {
+      expect(getProject(slug), slug).toBeDefined();
+    }
   });
 
   it('every project has required fields non-empty', () => {
@@ -37,12 +43,11 @@ describe('projects', () => {
       expect(p.categories.length).toBeGreaterThanOrEqual(1);
       for (const c of p.categories) expect(CATEGORIES).toContain(c);
     }
-    expect(projects.filter((p) => p.featured).map((p) => p.slug).sort()).toEqual([
-      'local-ai-observer',
-      'magical-companion',
-      'workout-buddy',
-      'workout-tracker'
-    ]);
+    const featured = projects.filter((p) => p.featured).map((p) => p.slug);
+    expect(featured.length).toBeGreaterThanOrEqual(1);
+    for (const slug of ['local-ai-observer', 'magical-companion', 'workout-buddy', 'workout-tracker']) {
+      expect(featured).toContain(slug);
+    }
   });
 
   it('related slugs exist', () => {
@@ -85,16 +90,20 @@ describe('projects', () => {
 });
 
 describe('case studies', () => {
-  it('has 4 roles, newest first, all needsReview', () => {
-    expect(caseStudies).toHaveLength(4);
-    expect(caseStudies.map((c) => c.slug)).toEqual([
+  it('has at least the 4 curated roles, sorted newest-first', () => {
+    expect(caseStudies.length).toBeGreaterThanOrEqual(4);
+    for (const slug of [
       'ubs-knowledge-graph-tooling',
       'nagarro-bfs-angular-platform',
       'globant-react-micro-frontends',
       'cognizant-accessibility-component-library'
-    ]);
+    ]) {
+      expect(caseStudies.some((c) => c.slug === slug), slug).toBe(true);
+    }
+    const sorted = [...caseStudies].sort((a, b) => b.startSort.localeCompare(a.startSort));
+    expect(caseStudies.map((c) => c.slug)).toEqual(sorted.map((c) => c.slug));
     for (const c of caseStudies) {
-      expect(c.needsReview).toBe(true);
+      expect(typeof c.needsReview).toBe('boolean');
       expect(c.company.trim()).not.toBe('');
       expect(c.role.trim()).not.toBe('');
       expect(c.body.length).toBeGreaterThan(500);

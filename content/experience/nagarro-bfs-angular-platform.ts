@@ -26,7 +26,7 @@ A large South African banking & financial services client (anonymised) needed a 
 ## Responsibilities & ownership
 
 - Led a small squad, working hands-on on user-facing features with explicit focus on performance, accessibility and UX.
-- Owned the Angular 13 → 18 migration, including build/tooling practices that reduced bundle size by ~10%.
+- Migrated the application from Angular 13 to Angular 18, modernising the codebase and reducing bundle size by ~10% through improved build/tooling practices.
 - Built and maintained a Node.js / Express mock server that simulated APIs, decoupling frontend development from backend readiness.
 - Ran Angular training for 15+ engineers as part of a reskilling initiative.
 

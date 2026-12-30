@@ -22,7 +22,7 @@ The work sits in two connected areas: a SvelteKit server-rendered application us
 
 ## Responsibilities & ownership
 
-- Led the Svelte 3 → Svelte 5 upgrade of the SvelteKit SSR application, choosing the migration order and component patterns so the codebase became more maintainable and performant, and developer experience improved.
+- Upgraded the SvelteKit SSR application from Svelte 3 to Svelte 5, applying modern component patterns and improving maintainability, performance and developer experience.
 - Built the SPARQL-backed query and SvelteFlow visualisation capabilities, translating graph relationships into interactive diagrams non-specialists can navigate.
 - Contributed human-facing tools for AI-enablement work: interfaces for exploring, validating and understanding structured enterprise data before it feeds analytics and AI pipelines.
 

@@ -15,11 +15,30 @@
 
   const current = $derived(index === null ? undefined : items[index]);
 
+  function enabledFocusables(): HTMLElement[] {
+    if (!dialog) return [];
+    return [...dialog.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input, select, textarea, [tabindex]')]
+      .filter((el) => !el.hasAttribute('disabled') && el.tabIndex >= 0 && el.getClientRects().length > 0);
+  }
+
   $effect(() => {
     if (index !== null) {
-      previousFocus = document.activeElement as HTMLElement | null;
-      const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-close]');
-      closeBtn?.focus();
+      // Only remember the trigger on the initial open; arrow-key navigation
+      // re-runs this effect with focus already inside the dialog.
+      if (!previousFocus) previousFocus = document.activeElement as HTMLElement | null;
+      // Lock background: inert header/main/footer and prevent body scroll.
+      for (const selector of ['header', 'main', 'footer']) {
+        document.querySelector(selector)?.setAttribute('inert', '');
+      }
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      dialog?.querySelector<HTMLButtonElement>('[data-close]')?.focus();
+      return () => {
+        for (const selector of ['header', 'main', 'footer']) {
+          document.querySelector(selector)?.removeAttribute('inert');
+        }
+        document.body.style.overflow = previousOverflow;
+      };
     } else if (previousFocus) {
       previousFocus.focus();
       previousFocus = null;
@@ -36,16 +55,23 @@
         onNavigate((index + 1) % items.length);
       } else if (event.key === 'ArrowLeft') {
         onNavigate((index - 1 + items.length) % items.length);
-      } else if (event.key === 'Tab' && dialog) {
-        // Simple focus trap: only close button + nav buttons.
-        const focusables = [...dialog.querySelectorAll<HTMLElement>('button')];
-        if (!focusables.length) return;
+      } else if (event.key === 'Tab') {
+        const focusables = enabledFocusables();
+        if (!focusables.length) {
+          event.preventDefault();
+          return;
+        }
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        const activeElement = document.activeElement as HTMLElement | null;
+        if (!activeElement || !dialog?.contains(activeElement)) {
+          // Focus escaped the dialog: pull it back inside.
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        } else if (event.shiftKey && activeElement === first) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && activeElement === last) {
           event.preventDefault();
           first.focus();
         }

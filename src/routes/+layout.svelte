@@ -9,6 +9,11 @@
   let menuOpen = $state(false);
   let menuButton: HTMLButtonElement | undefined = $state();
 
+  function isCurrent(href: string): boolean {
+    const pathname = $page.url.pathname;
+    return pathname === href || (href !== `${base}/` && pathname.startsWith(href));
+  }
+
   const nav = [
     { label: 'Work', href: `${base}/projects/` },
     { label: 'Experience', href: `${base}/experience/` },
@@ -43,7 +48,7 @@
     </a>
     <nav class="desktop-nav" aria-label="Primary">
       {#each nav as item}
-        <a href={item.href} aria-current={$page.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
       {/each}
     </nav>
     <button
@@ -61,7 +66,7 @@
   {#if menuOpen}
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
       {#each nav as item}
-        <a href={item.href} onclick={() => closeMenu(false)} aria-current={$page.url.pathname === item.href ? 'page' : undefined}>
+        <a href={item.href} onclick={() => closeMenu(false)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
           {item.label}
         </a>
       {/each}

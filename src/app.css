@@ -316,6 +316,14 @@ section.block:first-of-type {
   }
 }
 
+/* Without JavaScript the reveal animation never runs; keep content visible. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

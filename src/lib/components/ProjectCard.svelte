@@ -13,7 +13,7 @@
     {#if preview}
       <img
         src={withBase(preview.src)}
-        srcset={preview.srcSmall ? `${withBase(preview.srcSmall)} 720w, ${withBase(preview.src)} ${preview.width}w` : undefined}
+        srcset={preview.srcSmall ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w` : undefined}
         sizes="(max-width: 720px) 100vw, 480px"
         width={preview.width}
         height={preview.height}

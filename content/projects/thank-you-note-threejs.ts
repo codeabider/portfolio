@@ -29,7 +29,7 @@ export default {
       caption: 'Illustrative preview — original artwork for this portfolio. The live site generates the 3D text only after typing a name, so the scene is shown as an illustration rather than a screenshot.'
     }
   ],
-  body: `A small interactive Three.js experiment from 2022: type a name and the button enables, generating a personalised 3D "Thank you, <name>!" using TextGeometry with a two-material lime/white face. The text rotates slowly in a WebGL scene and can be orbited with OrbitControls. Built with Parcel and deployed as a static site on GitHub Pages.
+  body: `A small interactive Three.js experiment from 2022: type a name and the button enables, generating a personalised 3D "Thank you, \`<name>\`!" using TextGeometry with a two-material lime/white face. The text rotates slowly in a WebGL scene and can be orbited with OrbitControls. Built with Parcel and deployed as a static site on GitHub Pages.
 
 It is kept as an honest record of early Three.js exploration — the same 3D curiosity that later fed the 360° car visualiser work at Globant and the wand scene in Magical Companion.`,
   features: [

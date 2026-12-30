@@ -12,6 +12,13 @@
   let { data }: { data: PageData } = $props();
   const project = $derived(data.project);
   let lightboxIndex: number | null = $state(null);
+
+  // Client-side navigation between slugs reuses this component; reset
+  // transient UI state so a stale lightbox index never leaks across pages.
+  $effect(() => {
+    void project.slug;
+    lightboxIndex = null;
+  });
   const related = $derived(relatedProjects(project));
   const bodyHtml = $derived(renderMarkdown(project.body));
 </script>
@@ -52,7 +59,7 @@
       <button type="button" class="main-preview" onclick={() => (lightboxIndex = 0)} aria-label="Open preview gallery (image 1 of {project.gallery.length})">
         <img
           src={withBase(project.gallery[0].src)}
-          srcset={project.gallery[0].srcSmall ? `${withBase(project.gallery[0].srcSmall)} 720w, ${withBase(project.gallery[0].src)} ${project.gallery[0].width}w` : undefined}
+          srcset={project.gallery[0].srcSmall ? `${withBase(project.gallery[0].srcSmall)} ${project.gallery[0].srcSmallWidth ?? 720}w, ${withBase(project.gallery[0].src)} ${project.gallery[0].width}w` : undefined}
           sizes="(max-width: 720px) 100vw, 900px"
           width={project.gallery[0].width}
           height={project.gallery[0].height}
@@ -66,7 +73,8 @@
       {#if project.gallery.length > 1}
         <div class="thumbs">
           {#each project.gallery as item, i}
-            <button type="button" class="thumb" onclick={() => (lightboxIndex = i)} aria-label={`View preview ${i + 1} (${item.kind})`} aria-pressed={false}>
+            <button type="button" class="thumb" onclick={() => (lightboxIndex = i)} aria-label={`View preview ${i + 1} (${item.kind})`}>
+
               <img src={withBase(item.src)} width={item.width} height={item.height} alt="" loading="lazy" />
             </button>
           {/each}

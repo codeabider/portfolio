@@ -25,6 +25,19 @@ Complete (M1–M4 implemented and verified 2026-12-30). Awaiting independent rev
 ## Blockers
 - None (owner review of case studies and optional asset upgrades tracked in MISSING_INFO.md).
 
+## Remediation cycle 1 (2026-12-30)
+- [High] Projects filter: SvelteKit `goto(replaceState)` + URL-derived reactive
+  filter (no native history.replaceState, no onMount seed). Lightbox: enabled-only
+  focus trap, background `inert`, body scroll lock with restore, trigger focus
+  return. Content tests made generic (counts ≥, current slugs present,
+  `typeof needsReview === 'boolean'`) so adding projects / clearing review
+  flags no longer breaks tests or deploys. Also: escaped `<name>` in Markdown,
+  canonical derived from `profile.siteUrl`, section-prefix `aria-current`,
+  lightbox reset on slug change, removed meaningless `aria-pressed`, softened
+  overclaiming case-study verbs, `@media (scripting: none)` reveal fallback,
+  markdown base-path prefixing + `srcSmallWidth`.
+- Commit: see `git log` (remediation cycle 1). Verification below.
+
 ## Log (continued)
 - 2026-12-30 — M1 committed: `5f9c5c6 feat: scaffold SvelteKit portfolio with typed content layer`.
 - 2026-12-30 — M2–M4 committed: `25ce54d feat: complete all routes, assets, docs and GitHub Pages workflow` (includes check/test/lint/build fixes and the "All 8" + Reveal-fallback fixes).

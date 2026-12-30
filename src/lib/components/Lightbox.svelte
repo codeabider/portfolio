@@ -40,6 +40,7 @@
       };
       setInert(document.querySelector('header'));
       setInert(document.querySelector('footer'));
+      setInert(document.querySelector('.skip-link'));
       const main = document.querySelector('main');
       const backdrop = document.querySelector('.backdrop');
       if (main) {

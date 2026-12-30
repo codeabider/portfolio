@@ -5,12 +5,17 @@ import { base } from '$app/paths';
 // required. Rendering is synchronous during prerendering.
 marked.setOptions({ breaks: false, gfm: true });
 
-/** Prefix root-relative href/src (not protocol-relative //) with the base path. */
-export function prefixBase(html: string): string {
-  if (!base) return html;
+/**
+ * Prefix root-relative href/src (not protocol-relative //) with the base
+ * path. Takes an explicit base for testability; defaults to `$app/paths`
+ * base. Scope note: marked-generated output is lowercase, double-quoted —
+ * raw-HTML single-quoted/uppercase attributes are out of scope.
+ */
+export function prefixBase(html: string, basePath: string = base): string {
+  if (!basePath) return html;
   return html.replace(
-    /\b(href|src)="(\/[^/][^"]*)"/g,
-    (_match, attr: string, url: string) => `${attr}="${base}${url}"`
+    /\b(href|src)="(\/(?!\/)[^"]*)"/g,
+    (_match, attr: string, url: string) => `${attr}="${basePath}${url}"`
   );
 }
 

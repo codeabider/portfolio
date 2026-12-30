@@ -44,8 +44,10 @@ describe('projects', () => {
       for (const c of p.categories) expect(CATEGORIES).toContain(c);
     }
     const featured = projects.filter((p) => p.featured).map((p) => p.slug);
-    expect(featured.length).toBeGreaterThanOrEqual(1);
-    for (const slug of ['local-ai-observer', 'magical-companion', 'workout-buddy', 'workout-tracker']) {
+    // Home featured gallery: 2 frontend-forward (workout-tracker, birthday-card)
+    // + 2 applied-AI (magical-companion, local-ai-observer).
+    expect(featured).toHaveLength(4);
+    for (const slug of ['local-ai-observer', 'magical-companion', 'workout-tracker', 'birthday-card']) {
       expect(featured).toContain(slug);
     }
   });

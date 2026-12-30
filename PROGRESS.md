@@ -125,3 +125,26 @@ Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medi
   are the explicitly-ignored intentional advisories; hero lead line-length
   fixed by tightening the measure to 64ch.
 - Next: M2 home redesign.
+
+## Redesign M2 — Home (2026-12-30)
+- New order: hero (compact, "Frontend-first, AI applied" positioning tag,
+  no duplicated meta strip) → 02 proof/timeline (sticky intro on desktop,
+  first employer UBS visible in the first viewport on desktop) → 03 featured
+  snap gallery → 04 AI, applied (only non-featured: ai-agent-tutorial,
+  workout-buddy, magic-wand) → 05 contact band. Strengths section removed.
+- Featured rebalanced: workout-tracker + birthday-card (frontend-forward)
+  and magical-companion + local-ai-observer (applied AI), in that order.
+  Test updated to assert exactly those 4 featured.
+- New `AutoGallery` component: scroll-snap track, prev/next + play/pause
+  controls (44px), auto-advance pauses on hover/focus/pointer, when
+  offscreen or tab hidden; stops for prefers-reduced-motion and is
+  hidden under scripting:none. `Parallax` glows in hero/proof/contact.
+- Verification: check 0/0, test 16 passed, lint exit 0, BASE_PATH build
+  green. `impeccable shot` 1440×900 + 390×844: hero, first employer,
+  gallery controls and first card render correctly; mobile wraps cleanly.
+  URL detect 1440×900: 11 findings, all intentional advisories
+  (eyebrow/kicker, numbered sections, em-dashes, grid backdrop) — no
+  undersized text, line-length or straggler hits. Note: full-page
+  capture shows Reveal-hidden below-fold text (capture artifact; reveals
+  fire on scroll / tall viewport, as in the tall-viewport capture).
+- Next: M3 projects gallery + detail + lightbox.

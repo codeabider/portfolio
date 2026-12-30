@@ -25,7 +25,7 @@
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-Redesign in progress, solo (no delegation). **M1 Foundation + shell committed**
+Redesign in progress, solo (no delegation). **M1 Foundation + shell + M2 Home committed**
 (see PROGRESS.md log). Next: **M2 Home redesign** — hero → proof/timeline 02 →
 featured snap gallery (2 frontend-forward + 2 applied-AI) → one "AI, applied"
 section linking only non-featured work → contact band; first employer within

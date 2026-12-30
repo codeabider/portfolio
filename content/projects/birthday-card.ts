@@ -10,7 +10,7 @@ export default {
   status: 'Live · interactive experience',
   timeframe: 'Dec 2026',
   role: 'Sole developer',
-  featured: false,
+  featured: true,
   categories: ['Frontend', 'Experiments'],
   repoUrl: 'https://github.com/codeabider/birthday-card',
   demoUrl: 'https://codeabider.github.io/birthday-card/',

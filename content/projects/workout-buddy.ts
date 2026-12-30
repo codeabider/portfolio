@@ -10,7 +10,7 @@ export default {
   status: 'Local app · pose engine unit-tested',
   timeframe: 'Dec 2026',
   role: 'Sole developer',
-  featured: true,
+  featured: false,
   categories: ['AI Agents', 'Frontend'],
   repoUrl: null,
   demoUrl: null,

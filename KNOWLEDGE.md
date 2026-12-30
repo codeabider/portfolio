@@ -51,5 +51,8 @@
 - Use `withBase`/`$app/paths` for all asset URLs so `/portfolio` deployments work.
 - Do not push or deploy externally.
 - Headless Chrome enforces a 500px minimum window width; use CDP `Emulation.setDeviceMetricsOverride` for true 390px checks.
-- `Reveal` has a 900ms in-viewport fallback so content can never stay at opacity 0 if IntersectionObserver callbacks are delayed.
+- `Reveal` has a 900ms in-viewport fallback so content can never stay at opacity 0 if IntersectionObserver callbacks are delayed; `@media (scripting: none)` keeps `.reveal` visible without JS.
+- Lightbox renders inside `<main>` (project page): when open it sets `inert` on header/footer/`.skip-link` and on `main`'s children except `.backdrop`, and locks body scroll. Keep that structure if refactoring the modal.
+- `renderMarkdown` runs `prefixBase(html, basePath = base)` to prefix root-relative `href`/`src` with `BASE_PATH`; `GalleryItem.srcSmallWidth` feeds the `srcset` descriptor (default 720).
+- Verification scripts used ad hoc live under the orchestrator temp dir (CDP probes + static `/portfolio` server), not in the repo; `npm run preview` serves at root only.
 - ESLint: `svelte/no-navigation-without-resolve`, `svelte/no-at-html-tags`, `svelte/require-each-key` are intentionally off (withBase links, trusted local Markdown, small stable arrays).

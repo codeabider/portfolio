@@ -1,7 +1,7 @@
 # Progress
 
 ## Current milestone
-Complete (M1–M4 implemented and verified 2026-12-30). Awaiting independent review; no push/deploy made.
+Accepted (M1–M4 complete, 2026-12-30). Independent review done: 1 High, 2 Medium and Lows were fixed across 2 remediation cycles (max 2); re-review found no open High/Medium; orchestrator final verification passed. No push/deploy made — owner action only.
 
 ## Log
 - 2026-12-30 — Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
@@ -70,6 +70,12 @@ Complete (M1–M4 implemented and verified 2026-12-30). Awaiting independent rev
 - 2026-12-30 — M2–M4 committed: `25ce54d feat: complete all routes, assets, docs and GitHub Pages workflow` (includes check/test/lint/build fixes and the "All 8" + Reveal-fallback fixes).
 - 2026-12-30 — Final verification as recorded above. git status clean at end of session.
 
+## Final acceptance — orchestrator (2026-12-30)
+- Independent review (`reviewer`): 1 High (projects filter history/state), 2 Medium (lightbox focus trap/inert/scroll lock; tests blocking documented workflow), plus Lows. All fixed by implementer in remediation cycles 1–2; focused re-review of the delta confirmed all prior findings resolved; the 2 new Lows in the delta were fixed in cycle 2.
+- Final verification re-run by orchestrator on HEAD `331ccb1`: `npm run check` 0/0; `npm run test` 16 passed (content 12 + markdown 4); `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build` succeed; link crawl 17 routes + 404.html, 0 broken routes/assets, 0 unprefixed internal URLs; no PDF/phone in `build/`; `resume/` ignored and untracked; `git status` clean.
+- CDP (real-time, `/portfolio` build): filter RAG → project → Back shows Projects + 2 cards + RAG pressed with `?category=RAG`; Work link unfilters; lightbox opens on Close with scroll locked + background inert (skip-link included), Tab/Shift+Tab trapped, Esc restores focus/inert/scroll; JS-disabled `/about/` reveals at opacity 1; `<name>` renders as code text; nav `aria-current` on detail pages; canonical/OG from `profile.siteUrl`.
+- Review note for owner: browser Back/Forward in-page cache could not be exercised in headless Chrome; SvelteKit history handling was verified via `history.back()` and code audit.
+- Total commits: 8 on `main` (`5f9c5c6`, `25ce54d`, `9851610`, `70a61f4`, `e190b43`, `a2a285e`, `a30c58a`, `331ccb1`) + this docs commit. Nothing pushed or deployed.
+
 ## Next steps
-- Independent review; fix any critical/high findings; final local commits.
-- Owner: review case studies (clear `needsReview`), optionally supply article URLs / local-project demos, then push + enable Pages.
+- Owner: review case studies (clear `needsReview` where approved — tests no longer require them to stay true), optionally supply article URLs / local-project demos; then push to `codeabider/portfolio` and enable GitHub Pages (see DEPLOYMENT.md). Remaining owner decisions are listed in MISSING_INFO.md.

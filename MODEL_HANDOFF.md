@@ -1,26 +1,30 @@
 # Model Handoff
 
 ## Current state
-- Complete implementation + remediation cycles 1 and 2 (final) on `main`, no
-  remote, nothing pushed/deployed. `git status` clean. Re-review confirmed
-  all prior findings resolved; cycle 2 fixed the last 2 Lows
-  (prefixBase root handling + skip-link inert).
+- Complete, reviewed, remediated and accepted on `main` (2026-12-30); no remote,
+  nothing pushed/deployed. `git status` clean. 9 commits, HEAD at the final
+  docs commit (`a30c58a` cycle-2 fix, `331ccb1` cycle-2 docs + finalization).
 - Commits: `5f9c5c6` scaffold, `25ce54d` routes/assets/docs, `9851610` docs,
-  `70a61f4` remediation cycle 1, plus follow-up fix + docs commits (see
-  `git log`).
-- All checks green 2026-12-30 (post-remediation): check 0/0, test 14 passed,
-  lint exit 0, build + BASE_PATH build OK, 17 routes + 404.html. CDP
-  real-time checks (a)–(d) from the review all pass.
+  `70a61f4`/`e190b43`/`a2a285e` remediation cycle 1, `a30c58a`/`331ccb1`
+  remediation cycle 2.
+- Final verification (orchestrator, 2026-12-30): check 0/0, test 16 passed,
+  lint exit 0, build + BASE_PATH build OK, 17 routes + 404.html, link crawl 0
+  broken, no PDF/phone in `build/`. CDP real-time probes (filter history,
+  lightbox trap/inert/scroll/restore, JS-disabled reveal, `<name>` text,
+  nav aria-current, canonical) all pass.
+- Review: all prior findings resolved; re-review found no open High/Medium.
 - `resume/` untracked/gitignored; `build/` has no PDF/private files.
 
 ## Current task
-No open findings. Implementation is complete and verified; awaiting owner
-review / deployment decision.
+Accepted — no open findings. Nothing further to implement unless the owner
+requests changes after reviewing the case studies.
 
 ## Next task
 Owner review: clear `needsReview` on approved case studies, optionally add
 article URLs / local-project demos, then push and enable GitHub Pages
-(see DEPLOYMENT.md).
+(see DEPLOYMENT.md). Note: an in-page Back/Forward cache restore was not
+exercisable in headless Chrome — a quick manual Back/Forward check after
+deployment is worthwhile (filter on `/projects/`, open a project, press Back).
 
 ## Acceptance criteria
 See `PLAN.md` milestones M1–M4 and the orchestrator brief (content accuracy,

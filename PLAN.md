@@ -146,14 +146,18 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: screenshots/illustrations labelled correctly; zero horizontal
   overflow; no console errors; AA contrast.
 
-### M4 — Verification & docs ✅ (2026-12-30, see PROGRESS.md)
+### M4 — Verification & docs ✅ (2026-12-30, review + 2 remediation cycles; see PROGRESS.md)
 - Vitest content tests; svelte-check; lint; production build with and without
   `BASE_PATH`; local static serve of `build/` under `/portfolio/` verifying
   direct URLs and 404 fallback; visual screenshots of final site (desktop +
   mobile); verify no resume PDF or private data in `build/`; update all docs
   and git commits (local only, no push/deploy).
 - Acceptance: all checks green, evidence recorded in `PROGRESS.md`, review
-  remediation complete.
+  remediation complete. ✅ Independent review (1 High, 2 Medium, Lows) fixed
+  in remediation cycles 1–2; focused re-review clean; orchestrator final
+  verification accepted 2026-12-30 (check 0/0, 16 tests, lint 0, both builds,
+  link crawl 0 broken, CDP probes pass). Only owner actions remain (push +
+  Pages, case-study review).
 
 ## Risks
 

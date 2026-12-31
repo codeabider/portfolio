@@ -711,10 +711,14 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   const CAM_H = 44;
   const CAM_BACK = 15;
   const CAM_LOOK = -4;
+  // Narrow viewports (the full-screen mobile stage) pull the camera up and
+  // look further ahead so the car sits in the upper third above the copy.
+  let camK = 1;
   function placeCamera(px: number, pz: number) {
-    const cx = px * 0.55;
-    camera.position.set(cx, CAM_H, pz + CAM_BACK);
-    camera.lookAt(cx, 0.4, pz + CAM_LOOK);
+    const cx = px * 0.5;
+    camera.position.set(cx, CAM_H * camK, pz + CAM_BACK * camK);
+    // On the tall mobile stage aim behind the car so it rides in the top band.
+    camera.lookAt(cx, 0.4, pz + (camK > 1 ? -CAM_LOOK * camK * 1.5 : CAM_LOOK));
   }
 
   // --------------------------------------------------------------- state
@@ -745,6 +749,7 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
     height = Math.max(1, Math.round(r.height));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    camK = Math.min(1.75, Math.max(1, 0.95 / camera.aspect));
     camera.updateProjectionMatrix();
   }
 

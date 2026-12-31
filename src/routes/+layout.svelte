@@ -13,6 +13,8 @@
   let menuButton: HTMLButtonElement | undefined = $state();
   let night = $state(false);
 
+  const isHome = $derived($page.url.pathname === `${base}/`);
+
   function isCurrent(href: string): boolean {
     const pathname = $page.url.pathname;
     return pathname === href || (href !== `${base}/` && pathname.startsWith(href));
@@ -130,7 +132,7 @@
 
 <main id="main" tabindex="-1">{@render children()}</main>
 
-<footer class="site-footer">
+<footer class="site-footer {isHome ? 'is-home' : ''}">
   <div class="wrap footer-inner">
     <div>
       <p class="footer-name">{profile.name}<span class="footer-dot" aria-hidden="true"></span></p>
@@ -336,6 +338,35 @@
     z-index: 2;
     background: var(--bg-2);
     transition: background-color var(--dur-2) var(--ease-out);
+  }
+  /* On the home journey the footer stays inside the left text column on
+     desktop so the night beach scene stays visible to the bottom edge. */
+  @media (min-width: 901px) {
+    .site-footer.is-home {
+      width: 70vw;
+      padding: 2.6rem 0 3rem;
+      background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 72%, transparent 100%);
+    }
+    .site-footer.is-home .wrap {
+      width: auto;
+      margin: 0;
+      padding-left: max(1.25rem, calc((100vw - 1120px) / 2));
+      padding-right: 2rem;
+    }
+    .site-footer.is-home .footer-inner {
+      gap: 0.8rem 1.6rem;
+    }
+    .site-footer.is-home nav {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+  @media (max-width: 900px) {
+    /* The scene stage's veil already fades to --bg behind the footer. */
+    .site-footer.is-home {
+      background: transparent;
+      margin-top: 0;
+    }
   }
   .footer-inner {
     display: flex;

@@ -290,17 +290,14 @@
     }
     .poster,
     .grade,
-    .stars {
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 72%);
-      mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 72%);
-    }
+    .stars,
     .webgl {
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 74%);
-      mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 74%);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 68%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 68%);
     }
     .veil {
       display: block;
-      background: linear-gradient(180deg, transparent 0%, transparent 36%, var(--bg) 66%, var(--bg) 100%);
+      background: linear-gradient(180deg, transparent 0%, transparent 28%, var(--bg) 58%, var(--bg) 100%);
       transition: background-color var(--dur-2) var(--ease-out);
     }
   }

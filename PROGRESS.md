@@ -527,3 +527,40 @@
   found by screenshot (faces were culled) and handled; beams narrowed; night
   lights raised; check 0/0, lint 0, build green.
 - SignalField (canvas hero) is superseded by the scene and removed from home.
+
+## Pastel Journey M3 — Home journey layout (2026-12-31)
+
+- `src/routes/+page.svelte` rewritten around the fixed scene:
+  01 hero (eyebrow, name, role, positioning tag, lead, both CTAs, new
+  "Scroll — the journey begins" cue with animated line), 02 highlights as a
+  single-card pinned stack (each step 100svh, card sticky at 27vh, per-step
+  `--xp-o` cross-fade on rAF scroll; JS + non-reduced-motion only — otherwise
+  a plain visible list), 03 featured projects as a 2-column grid (4 cards,
+  2 rows; lead updated from "scroll the gallery, or let it drift" to "scroll
+  for the full set", the only necessary copy change), 04 AI list, 05 contact
+  panel, global footer. All other copy, buttons, links and hrefs preserved
+  (DOM check: 0 missing strings, 0 missing hrefs, 4 xp cards with 4 case
+  study links, 3 AI links, 4 project cards).
+- Left text column 66vw desktop with a fixed paper-wash gradient so copy
+  stays legible while the scene feathers in over the column's last third;
+  scene fixed right 58vw. Mobile ≤900px: scene full-viewport behind, copy
+  70vw centred for hero + XP cards, 84vw frosted "paper plates" for section
+  headers / AI list, project cards 86vw; footer transparent on home so the
+  stage's veil fades into it.
+- Layout: home footer gets `.is-home` — on desktop confined to the left 70vw
+  with a right-fading background so the night beach scene survives to the
+  bottom edge; mobile footer transparent.
+- Removed now-unused `AutoGallery.svelte`, `Parallax.svelte` (and the stale
+  `.drift` CSS note kept harmless).
+- Scene camera/aim: on narrow stages (`camK = clamp(0.95/aspect, 1, 1.75)`)
+  the camera rises and aims behind the car so it rides in the upper third
+  above the mobile copy; mobile mask/veil adjusted (scene visible to ~58%,
+  bg from 58%).
+- Verified (CDP, build on 4173): desktop 1440×900 at p=0/.15/.30/.45/.60/
+  .75/.88/1 — 0 overflow, 2 columns of 357px cards, exactly one XP card at
+  opacity 1 at p=.15/.30/.45, sunrise hero → forest XP cards → sunset
+  projects → night AI list → night beach finale with moon, stars, palm,
+  headlights and contact panel + footer in the left column; mobile 390×844
+  at p=0/.20/.36/.62/.76/.86/1 — 0 overflow, car at top-centre in the hero,
+  XP card readable, frosted AI plate legible, still one card per step; no
+  console errors. check 0/0, lint 0, build green.

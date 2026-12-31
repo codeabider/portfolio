@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "refresh:github": "node scripts/fetch-github-activity.mjs",
+    "predev": "node scripts/fetch-github-activity.mjs",
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",

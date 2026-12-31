@@ -856,3 +856,20 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
 - Docs updated: `DESIGN.md` (Motion & scroll rewritten, cursor bullet
   removed), `KNOWLEDGE.md`, `README.md`, `PLAN.md`, `TESTING.md` (S1–S5),
   `MODEL_HANDOFF.md`.
+
+## GitHub widget freshness (2026-12-31)
+
+- Owner asked why the widget didn't move after recent commits. Cause: the
+  panel is a build-time snapshot (`src/lib/github-activity.ts`), and locally
+  nothing re-ran the fetch script; CI only refreshes it when the deploy
+  workflow runs on GitHub (push to `main`, daily cron, manual dispatch), and
+  the refreshed copy is not committed back. (Live GitHub data did move: 81 →
+  83 contributions; 40 → 42 commits in the last 30 days.)
+- Added `npm run refresh:github` and a `predev` hook so `npm run dev`
+  refreshes the snapshot from the public profile on every start (fails soft
+  and keeps the committed snapshot when offline). `npm run build` stays
+  deterministic; the deploy workflow still refreshes before building.
+- Refreshed the committed snapshot with the script (369 days, 83
+  contributions, 12 active days, 42 commits in `codeabider/workout-tracker`,
+  refreshed 2026-12-31T10:04Z). Docs updated (`README.md`, `KNOWLEDGE.md`,
+  `DEPLOYMENT.md`, `MODEL_HANDOFF.md`).

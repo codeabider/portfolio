@@ -18,6 +18,11 @@ Target: `https://codeabider.github.io/portfolio/` (project site, repo
 4. `BASE_PATH=/portfolio npm run build` → `build/`
 5. Uploads `build/` as a Pages artifact and deploys it.
 
+The refreshed snapshot is used for that deploy but **not committed back** to
+the repo — the copy in git is the offline fallback; run
+`npm run refresh:github` before a local build/preview if you want the newest
+numbers on your machine.
+
 Scheduled runs use the workflow on the **default branch** (`main`), so merge
 to `main` before expecting the daily refresh. GitHub disables scheduled
 workflows in repositories with no activity for 60 days — any push re-enables

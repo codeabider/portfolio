@@ -28,7 +28,8 @@ Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 
 ```bash
 npm install
-npm run dev        # local preview at http://localhost:5173
+npm run dev        # local preview at http://localhost:5173 (refreshes the GitHub snapshot first)
+npm run refresh:github  # refresh src/lib/github-activity.ts from the public GitHub profile
 npm run check      # svelte-check / TypeScript
 npm run test       # Vitest
 npm run lint       # ESLint

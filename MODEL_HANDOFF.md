@@ -59,6 +59,11 @@ shift 7` in `src/lib/scene/settings.ts`), "Tune scene" panel with five
       no scroll movement), Reveal fades now `clamp(90px, 16vh, 180px)`.
     - Docs updated (DESIGN Motion & scroll rewritten, KNOWLEDGE, README,
       PLAN, TESTING S1–S5, PROGRESS).
+- Freshness follow-up (2026-12-31): `npm run refresh:github` + `predev` hook
+  added; committed snapshot refreshed (83 contributions, 42 commits). The
+  widget is still a build-time snapshot: live site updates when the deploy
+  workflow runs (push to `main` / daily cron / manual dispatch); CI does not
+  commit the refreshed file back.
 - Final evidence: check 0/0, 17 tests, lint 0, both builds green, BASE_PATH
   crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed, 18/18 route×viewport
   sweep clean, native-scroll + fallback + panel probes in `TESTING.md`

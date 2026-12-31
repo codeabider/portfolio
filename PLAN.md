@@ -404,3 +404,145 @@ bottom and top; (7) case-study body fades per paragraph/block.
 - Verified: sticky bars on all four tabs (desktop + mobile), bar filter click
   - focus fallback, fade in/out from bottom/top on cards and prose, GH fade,
     reduced-motion/no-JS fallbacks, 18/18 sweep, BASE_PATH crawl, builds/tests.
+
+## Skills tab — "The Skill Trail" (branch `feat/skills-trail`, from `feat/pastel-journey-redesign`, 2026-12-31)
+
+Owner brief: add a new **Skills** tab inspired by the interactive-resume
+side-scroller (rleonardi.com/interactive-resume) — not a copy — personalised
+for a weekend cycling enthusiast, PS5 gamer and Kobo reader, in the existing
+Butter & Plum pastel theme. Tell a 5–8 slide story built only from the resume
+PDF (`resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf`), with the
+resume's skills as a gamified chart / skill tree in one middle slide. No
+hallucinated facts.
+
+### Content (source of truth: resume PDF, Feb 2026; personal tags from the owner)
+
+Seven stops in reading order (each a full slide):
+
+0. **Start line** — hero (h1, positioning lead, CTAs, player card with
+   "Off the clock: Weekend cyclist / PS5 gamer / Kobo reader").
+1. **Level 01 — Cognizant Technology Solutions, Programmer Analyst**
+   (Feb 2016 – May 2018, Pune): reusable components; WCAG interfaces tested
+   with JAWS, NVDA, TalkBack and VoiceOver for 100,000+ users; shared
+   component library across 5+ modules for US-based BFS clients.
+2. **Level 02 — Globant India, Software Designer (Tech Lead)**
+   (May 2018 – May 2022, Pune): React 17 team of 3 (~15% fewer post-release
+   issues); AEM → micro-frontends, JSP + React (nearly 50% smaller bundles and
+   faster loads); Three.js / react-three-fiber 360° car visualiser; Angular 8
+   airline booking (~30% faster).
+3. **Checkpoint — The skill tree**: all 12 resume skills in 4 branches, rank
+   pips (Beginner 1 → Intermediate 2 → Proficient 3 → Advanced 4) + years
+   bars, filterable by rank.
+4. **Level 03 — Nagarro Enterprise, Staff Engineer** (Jun 2022 – Jul 2025,
+   Pune, remote): Angular 13 → 18 (~10% smaller bundle); Node.js / Express
+   mock server (~20% less related effort); 15+ engineers trained on Angular;
+   ~10% fewer user-reported bugs.
+5. **Level 04 — UBS Business Solutions, Associate Director (Tech Engineer)**
+   (Aug 2025 – present, Pune): SvelteKit SSR upgrade Svelte 3 → 5; enterprise
+   knowledge graph with SPARQL + SvelteFlow; AI-enablement tools for
+   structured enterprise data.
+6. **Finish line** — four resume strengths, route timeline (education + four
+   roles), webinar / articles / talk line, CTAs and "Back to the start ↑".
+
+Rules: story copy paraphrases only resume statements; every number on the
+page comes from the resume; no invented employers, dates, metrics or hobbies
+beyond the three owner-supplied tags; no phone number, no resume PDF.
+
+### Experience & architecture
+
+- Route `/skills/` (`src/routes/skills/+page.svelte`), prerendered; nav entry
+  **Skills** between Experience and About (desktop + mobile), `aria-current`.
+- **Default CSS = stacked vertical story** (mobile, no-JS, reduced motion):
+  a static pastel scene banner (landscape + cyclist) then the 7 stops as
+  paper cards. No JS is needed to read anything.
+- **Ride mode** (JS + no reduced motion + `(min-width:1024px) and
+  (min-height:736px)`, or `(min-width:1200px) and (min-height:720px)` — the
+  sizes where every stop is measured to fit):
+  `.trail.is-ride` makes a `100svh` sticky stage; native vertical scroll
+  (never intercepted) drives `--x` 0→6 through hold zones (panel centred and
+  still) and linear transitions (track pans left, scene layers parallax,
+  wheels turn, dusk → night overlays ramp). Timeline math lives in pure
+  `src/lib/trail/ride.ts` (`buildTimeline`, `positionAt`, `holdCenter`) and is
+  unit-tested.
+- Content: `content/skills.ts` (typed chapters, skill branches/ranks, finish
+  data). Tests: `tests/skills.test.ts`, `tests/ride.test.ts`.
+- Components: `TrailScene.svelte` (scene layers, SVG tiles in
+  `static/images/skills/`, cyclist, tint/star overlays; assets via
+  `withBase`), `SkillTree.svelte` (gamified chart + rank filter chips +
+  legend), `TrailIcon.svelte` (inline line icons).
+- HUD: `NN / 07 · stop title` + 7 dot buttons (`aria-current`), only shown in
+  ride mode. Anchors (`#skill-tree`, `#start`) jump via the ride timeline in
+  ride mode (moving focus to the target heading / h1), native otherwise;
+  focusing any element in an off-screen slide pans that slide in.
+- Scroll internals are passive: one rAF-throttled scroll/resize listener on
+  the page; `window.scrollTo` only from explicit user actions (HUD dots, skip
+  link, back-to-start) and keyboard focus rescue. Listeners, rAF and inline
+  styles cleaned up on unmount.
+- Scene colours are its own pastel palette (SVG tiles + component CSS); UI
+  colour stays on `src/app.css` tokens (day / night). `prefers-reduced-motion`
+  removes all pinning, panning and loops.
+
+### Acceptance criteria
+
+- **A1** `/skills/` prerenders; "Skills" in desktop + mobile nav with
+  `aria-current="page"`; BASE_PATH build prefixes every URL; existing routes
+  and checks do not regress.
+- **A2** Exactly one `h1`; 7 stops with h2 headings in DOM order (start,
+  cognizant, globant, skill-tree, nagarro, ubs, finish); all copy present in
+  the prerendered HTML.
+- **A3** Ride mode: at every hold centre the matching panel is fully in view
+  and `--x === index`; transitions are linear in scroll; frames sampled at 0,
+  each hold and each mid-transition show a complete, legible composition
+  (screenshots reviewed); wheels, parallax and dusk/night move with `--x`.
+- **A4** HUD shows the current stop + 7 dots (`aria-current`); dots scroll to
+  the hold; "Skip to the skill tree" lands on the skill-tree slide; "Back to
+  the start ↑" brings the h1 back into view.
+- **A5** Skill tree: 12 skills / 4 branches; rank counts 5/3/3/1; every skill
+  shows rank + pips + resume years; filter chips (All, Advanced, Proficient,
+  Intermediate, Beginner) filter, update `aria-pressed`, keep focus, and a
+  live status announces the visible count.
+- **A6** 1440×900, 1280×720 and 390×844: no horizontal overflow, no console
+  errors/warnings, no failed requests; day and night themes legible.
+- **A7** Keyboard: Tab reaches every link/button with visible focus; focusing
+  an off-screen slide brings it into view; filter chips and HUD dots operable.
+- **A8** Reduced motion: stacked layout, no pin/pan/JS scroll writing, static
+  scene, all content visible.
+- **A9** No-JS: stacked layout, all content + links + tree visible, HUD
+  hidden, anchors work natively.
+- **A10** `npm run check` 0/0, `npm run test` all pass (existing + new),
+  `npm run lint` 0, `npm run build` and `BASE_PATH=/portfolio npm run build`
+  green; BASE_PATH crawl clean.
+- **A11** One self-review pass, at most one remediation cycle, docs updated,
+  one Conventional Commit on `feat/skills-trail` (nothing pushed/deployed).
+
+### Risks
+
+- Sticky wrapper + dynamic height + resize/breakpoint toggling can desync the
+  mapping → recompute height/docTop on resize; timeline is pure and tested.
+- Off-screen slides in the horizontal track + keyboard focus → focusin rescue
+  pans the slide in; verify full Tab traversal.
+- Content fit at 720px-tall viewports → compact card copy, tune in browser.
+- Pastel scene vs card legibility at dusk/night → paper cards stay on tokens;
+  verify from screenshots.
+- `src/lib/github-activity.ts` can be refreshed by `predev` → do not commit
+  unrelated timestamp-only changes.
+
+### Commands
+
+`npm run check`, `npm run test`, `npm run lint`, `npm run build`,
+`BASE_PATH=/portfolio npm run build`, headless Chrome CDP probes.
+
+### Delivered (2026-12-31, commit on `feat/skills-trail`)
+
+- All of the above delivered on `feat/skills-trail`: `/skills/` route + nav
+  entry, `content/skills.ts` (resume-only content), `src/lib/trail/ride.ts` +
+  tests, `SkillTree.svelte` / `TrailIcon.svelte` / `TrailScene.svelte`, hill
+  tiles in `static/images/skills/`, `+page.svelte` (stacked default + ride
+  mode, HUD, anchors/focus rescue), tests, docs.
+- Scope decisions during delivery: ride thresholds are the measured fit
+  envelope (1024×736 / 1200×720); the finish and route cards compact with
+  `vh`-based clamps; the night-theme hero gets a dark plate over the scene;
+  rank labels keep the resume's own capitalisation; skill-tree filters are
+  client-side buttons (`aria-pressed` + `aria-live`); mobile/reduced/no-JS use
+  the stacked story; mobile/a11y polish kept proportional (owner: desktop
+  first). Evidence: `TESTING.md` K1–K16; self-review findings F1–F8 there too.

@@ -21,6 +21,7 @@
   const nav = [
     { label: 'Work', href: `${base}/projects/` },
     { label: 'Experience', href: `${base}/experience/` },
+    { label: 'Skills', href: `${base}/skills/` },
     { label: 'About', href: `${base}/about/` },
     { label: 'Contact', href: `${base}/contact/` }
   ];

@@ -918,3 +918,45 @@ lead=… compact={filterChips}>` with the toolbar (shared `filterChips`
   lint 0, 17 tests, both builds, BASE_PATH crawl clean, 18/18 sweep clean.
 - Docs updated: `DESIGN.md`, `KNOWLEDGE.md`, `README.md`, `PLAN.md`,
   `TESTING.md` (T1–T8), `MODEL_HANDOFF.md`.
+
+## Skills tab — "The Skill Trail" (2026-12-31, branch `feat/skills-trail`)
+
+- Owner brief: new "Skills" tab inspired by rleonardi.com/interactive-resume —
+  personalised (weekend cyclist, PS5 gamer, Kobo reader), Butter & Plum palette,
+  a 5–8 slide story from the resume PDF only, with the resume's skills as a
+  gamified chart in a middle slide. Branched from `feat/pastel-journey-redesign`
+  (`feat/skills-trail`).
+- Added: `content/skills.ts` (7 stops: start, Cognizant, Globant, skill-tree
+  checkpoint, Nagarro, UBS, finish — every fact/date/number from the resume;
+  only owner-supplied personal tags are non-resume); `src/lib/trail/ride.ts`
+  (pure hold/transition timeline, unit-tested); `TrailScene.svelte` (pastel
+  landscape + cyclist, parallax/tints driven by `--x`/`--dusk`/`--night`);
+  `SkillTree.svelte` (12 resume skills in 4 branches, rank pips 1–4, years
+  bars, rank filters with `aria-pressed` + `aria-live`); `TrailIcon.svelte`;
+  `src/routes/skills/+page.svelte` (stacked default for mobile/no-JS/reduced
+  motion; pinned horizontal ride mode driven passively by native vertical
+  scroll; HUD dots; skip link/back-to-start/focus rescue); 3 SVG hill tiles in
+  `static/images/skills/`; nav entry "Skills" in `+layout.svelte`; tests
+  `tests/skills.test.ts` (8) and `tests/ride.test.ts` (7).
+- Verification (all on the final tree): `svelte-check` 0/0; Vitest 32 passed
+  (17 existing + 15 new); ESLint 0; `npm run build` + `BASE_PATH=/portfolio
+  npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
+  0 unprefixed URLs in 19 HTML files; ride holds/mid-transitions at 1440×900
+  (x = 0…6 exactly at holds, n.5 mid-pan, wheel `defaultPrevented:false`);
+  fit probe clean at 1440×900, 1366×768, 1280×720, 1200×720, 1024×768,
+  1024×736 (no content overflow, no card/cyclist overlap, no clipped leaves);
+  HUD dot/skip/back-to-start with focus hand-off; skill filters 12/5/3/3/1,
+  `aria-pressed`, live status, keyboard Enter; mobile 390×844 stacked clean;
+  reduced-motion, no-JS and night theme verified (night hero plate); 9 routes
+  × 2 viewports sweep clean; 5-item header nav fits 721–960px; child-route nav
+  round trip clean. Evidence: `TESTING.md` K1–K16.
+- Self-review (same-model): F1–F8 recorded in `TESTING.md`; one remediation
+  pass (finish/tree fit at 720px heights, night hero plate, heading tabindex,
+  clipped leaf labels at 1024, ride thresholds, mobile connectors/tap sizes,
+  `scroll-margin-top`, Prettier); re-verified; no open critical/high/medium.
+- Accepted limitations: HUD dots are 26px pointer targets (desktop only);
+  mobile is the stacked story (no pin/pan); scene is CSS/SVG (not 3D); headless
+  smooth-scroll timing is slow but settles exactly; pre-existing
+  `/projects/workout-tracker/` 390px layout width 448px unchanged.
+- Docs updated: `PLAN.md`, `TESTING.md`, `DESIGN.md`, `KNOWLEDGE.md`,
+  `README.md`, `MODEL_HANDOFF.md`, `PROGRESS.md`.

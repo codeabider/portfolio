@@ -51,18 +51,21 @@ src/
   lib/markdown.ts       # marked renderer
   lib/components/       # Seo, Reveal, RevealProse, Subhead, JourneyScene,
                         # GitHubActivity, ProjectCard, Lightbox,
-                        # ArchitectureDiagram, CopyEmail, ScrollProgress, …
+                        # ArchitectureDiagram, CopyEmail, ScrollProgress,
+                        # TrailScene, SkillTree, TrailIcon, …
   lib/reveal/fade.ts    # shared two-way scroll-fade engine (rAF, passive)
   lib/github-activity.ts # generated snapshot of the public GitHub profile
 scripts/
   fetch-github-activity.mjs # build-time refresh of the snapshot (Actions)
   lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
   lib/scene/settings.ts # camera defaults/limits for the Tune scene panel
+  lib/trail/ride.ts     # pure hold/transition timeline for /skills/ ride mode
   routes/               # /, /projects, /projects/[slug], /experience,
-                        # /experience/[slug], /about, /contact, +error
+                        # /experience/[slug], /skills, /about, /contact, +error
 static/
   favicon.svg  og-image.png  .nojekyll  robots.txt
   images/projects/<slug>/   # screenshots / original SVG illustrations
+  images/skills/            # pastel hill tiles for the /skills/ scene
   videos/projects/          # optional 20s preview clips (see README there)
 .github/workflows/deploy.yml  # GitHub Pages (check → test → lint → build → deploy)
 ```

@@ -303,6 +303,56 @@ Icon buttons are 44px circles.
 preload="metadata" poster=…>` markup to drop in 20-second clips from
   `static/videos/projects/` (same 16:10 frame, `object-fit: cover`).
 
+## Skills tab — "The Skill Trail" (2026-12-31)
+
+An interactive, scroll-driven career story; a new nav tab (`/skills/`) rather
+than a replacement for the existing About/Experience pages. Its own palette
+sits inside Butter & Plum: pastel blue sky → butter → peach horizon, layered
+hill tiles in sky blue, mint and meadow green with blossom trees and
+wildflowers, a lavender road with cream dashes and a coral bicycle (plum
+rider, butter helmet, flowers in the basket). The sun sets and the stars come
+out as the ride reaches UBS and the finish line.
+
+- **Seven stops:** Start line (h1 "10+ years, told as a weekend ride.", player
+  card with LV 10+, and the owner's off-the-clock tags: weekend cyclist, PS5
+  gamer, Kobo reader) → Level 01 Cognizant → Level 02 Globant → Checkpoint:
+  The skill tree → Level 03 Nagarro → Level 04 UBS → Finish line ("Ten years
+  in, still mid-ride.", strengths, route timeline incl. education, webinar /
+  articles / talk, CTAs, Back to the start ↑).
+- **Stacked default:** phone / no-JS / reduced motion get a static scene
+  banner followed by seven paper cards (2-col on ≥900px stacked desktops).
+- **Ride mode (desktop, ≥1024×736 or ≥1200×720, motion allowed):** a pinned
+  100svh stage; native vertical scroll drives `--x` 0→6 through hold zones
+  (the stop is centred and still to be read) and linear pans. The track of
+  seven 100vw slides translates with `--x`; the landscape parallax layers,
+  road dashes, wheels, crank, sun/moon and dusk/night washes read the same
+  variable. The cyclist stays at bottom-left on the road; slide bottom padding
+  keeps every card clear of the rider at all supported heights.
+- **HUD:** frosted pill at top-right — `NN / 07`, stop name and 7 dot buttons
+  (`aria-current="step"`), click to ride to a stop. Hidden outside ride mode.
+- **Chapter cards:** paper card with mono kicker (`Level 0N · dates ·
+  location`), h2 company, role line, 2 resume-grounded paragraphs, "loot"
+  chips and a case-study link; beside it an "Achievement unlocked" pastel card
+  (tinted per role) with medallion icon, the resume's headline number
+  (`100,000+`, `~50%`, `13 → 18`, `Svelte 3 → 5`) and a one-line caption.
+- **The skill tree:** checkpoint slide with the resume's 12 technical skills
+  in four branches (Web core, Frameworks, State & testing, Tools & 3D). Root
+  pill ("Harshdeep · Senior Frontend Engineer · LV 10+") → CSS rail → branch
+  hubs → leaf cards, each showing the skill name, rank in the resume's
+  capitalisation, four diamond pips (Beginner 1 → Advanced 4) and a years bar
+  labelled with the resume's years. Rank filter chips (All 12, Advanced 5,
+  Proficient 3, Intermediate 3, Beginner 1) filter leaves/branches with
+  `aria-pressed` and an `aria-live` count; rank labels are tone-coded (plum,
+  teal, coral, amber). Legend cites the resume (Feb 2026).
+- **Colour/typography:** Outfit/Inter/JetBrains Mono as elsewhere; scene
+  colours are fixed (not UI tokens); UI stays token-driven, so night theme
+  swaps cards/chips/text and adds a dark plate behind the hero copy.
+- **Motion:** only two loops (slow cloud drift, small rider bob), both removed
+  under reduced motion; wheels/crank/parallax/tints are scroll-linked and
+  static in holds. Scroll is never intercepted; `window.scrollTo` runs only
+  from explicit actions (HUD dots, skip link, back-to-start, initial hash) and
+  keyboard focus rescue.
+
 ## Do's and Don'ts
 
 - Do keep scrolling native and passive — never preventDefault wheel/touch or

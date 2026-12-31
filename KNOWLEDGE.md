@@ -108,3 +108,74 @@
 - Camera aspect adaptation: `camK = clamp(0.92 / aspect, 1, 1.9)` raises the camera on narrow stages; when `aspect < 0.8` the camera aims behind the car (`pz − look·camK·1.45`) so it rides in the top band above mobile copy.
 - Night grade is plum-indigo (`.grade-night` multiply) and night light keys are violet (`#c7b9ff`/`#a58ff0`/`#7a5fb8` → `#d0c4ff`/`#a693f2`/`#775dbb`).
 - `og-image.png` is still the old Signal City card (owner follow-up); everything else (UI, scene, poster, SVG previews, favicon) uses Butter & Plum.
+
+## Skills tab — "The Skill Trail" (2026-12-31, branch `feat/skills-trail`)
+
+- Route `/skills/` (`src/routes/skills/+page.svelte`); nav label **Skills**
+  between Experience and About (same `nav` array feeds desktop + mobile nav).
+- Content lives in `content/skills.ts`: `trailHero`, `trailChapters` (4 roles,
+  oldest first), `skillBranches` (all 12 resume skills in 4 branches, with
+  `RANK_LEVEL` 1–4 and `SKILL_YEARS_MAX`), `skillTreeCopy`, `trailFinish`,
+  `trailStops` (7 stops in story order) and `stopNumber()`. Every fact is from
+  the Feb 2026 resume; the only non-resume content is the three owner-supplied
+  personal tags (Weekend cyclist, PS5 gamer, Kobo reader). Tests:
+  `tests/skills.test.ts`.
+- Timeline math: `src/lib/trail/ride.ts` — `buildTimeline(holds, transition)`,
+  `positionAt(units, timeline)`, `holdCenter(i, timeline)`, `clamp`.
+  Page uses `HOLDS = [0.35, 0.42, 0.42, 0.9, 0.42, 0.42, 0.5]` viewport heights
+  and `TRANSITION = 0.8` → total 8.23vh (wrapper height = vh × 9.23). Holds keep
+  a stop centred; transitions are linear in scroll. Tests: `tests/ride.test.ts`.
+- **Mode switching:** default CSS is the stacked story (scene banner + 7 paper
+  cards). `onMount` enables ride mode (class `is-ride` on `.trail`) only when
+  `matchMedia('(min-width: 1024px) and (min-height: 736px), (min-width: 1200px) and (min-height: 720px)')`
+  matches and `prefers-reduced-motion` is not set. Media-query `change` events
+  call `syncMode()` which toggles the class, sets/clears the wrapper height
+  (`vh × (total + 1)` px) and the stage CSS vars. Verified fit at 1440×900,
+  1366×768, 1280×720, 1200×720, 1024×768, 1024×736 — re-measure with
+  `fit.mjs`-style probes before changing copy or card sizes.
+- **Ride rendering:** `.trail-stage` is `position: sticky; top: 0;
+  height: 100svh; overflow: clip`, pulled under the header with
+  `margin-top: calc(-1 * var(--header-h))`. The track is flex, 7 × 100vw,
+  `transform: translate3d(calc(var(--x) * -100vw), 0, 0)`. One passive
+  rAF-throttled scroll/resize listener computes `--x` (0…6) and
+  `--dusk = clamp((x − 3.6) / 1.6)`, `--night = clamp((x − 4.9) / 1.0)` on the
+  stage; the scene (background tiles, clouds, road dashes, sun/moon, tints,
+  stars, wheels/crank) reads those vars. No scroll writing from scroll handlers.
+- **User-driven scroll writes only:** `goTo(index, {focus, instant})` —
+  HUD dot buttons, in-slide anchors delegated on `.trail` (`#skill-tree`,
+  `#start`; `data-focus="target"` moves focus to the target heading, which has
+  `tabindex="-1"`), and the initial `#hash` on load. In stacked mode anchors are
+  left native (`.slide { scroll-margin-top: calc(var(--header-h) + 12px) }`).
+  `focusin` on the track pans an off-screen slide in (instant) — guarded by
+  `suppressFocusRescue` while `goTo` moves focus itself.
+- **Components:** `TrailScene.svelte` (aria-hidden scene: sky, sun/moon, 4
+  clouds, 3 parallax hill tiles from `static/images/skills/hills-{far,mid,near}.svg`
+  applied via inline `--tile-*: url(withBase(...))` vars so `/portfolio`
+  works, road + dashes, dusk/night tints, stars, inline SVG cyclist with
+  `.wheel`/`.crank` rotation and `.rider` bob), `SkillTree.svelte` (h2 + rank
+  filter chips, root pill, CSS rail/drop connectors, leaf cards with rank,
+  pips and years bar, sr-only `aria-live` status, legend), `TrailIcon.svelte`
+  (12 line icons), all wrapped by `+page.svelte` (hero/player card, chapter
+  slides via a snippet, skill-tree slide, finish + route/off-clock cards, HUD).
+- **Layout invariants (ride):** slide padding is
+  `calc(var(--header-h) + 14px) gutter calc(var(--trail-road-h)*0.3 + 15vh + 12px)`
+  so cards stay above the cyclist; `--trail-road-h: clamp(76px, 13.5vh, 124px)`;
+  skill-tree and finish cards use `vh`-clamped paddings/fonts to fit 720px-tall
+  viewports. HUD sits at `top: calc(var(--header-h) + 12px)` on the right.
+  At ≤899px the skill tree becomes a vertical branch list (rail on the left).
+- **Gotchas:** 7 dots/5 chips etc. are small stable arrays; Svelte 5 `class:`
+  directives are deprecated in this version (use class strings). `h2#skill-tree-h`
+  and the hero `h1` need `tabindex="-1"` for the focus hand-off. Night theme
+  (UI) puts the hero copy on a dark plate (`.trail.is-ride` + night only) — the
+  hero copy is otherwise unplated over the scene in day theme. `TrailScene`
+  scene colours are its own pastel palette (not theme tokens); night theme only
+  filters the scene slightly. HUD and ride mode never exist without JS
+  (`.is-ride` is added by `onMount`); stacked mode is the SSR output.
+- **Verification probes used** (temp dir, not in repo): `skills-shots.mjs`
+  (holds + mid-transitions + HUD/x/overflow), `fit.mjs` (content overflow vs
+  cyclist and leaf clipping at several viewport sizes), `skills-modes.mjs`
+  (mobile, reduced motion, no-JS, night), `dbg3.mjs` (skip/HUD/back-to-start
+  with scroll settling), `widths.mjs` (nav fit 721–960, resize, client nav),
+  `sweep.mjs` (9 routes × 2 viewports). Headless CSS smooth scrolling is slow;
+  poll until scrollY settles instead of fixed sleeps.
+- Still no new dependencies, no runtime fetch, no PDF/phone/private data.

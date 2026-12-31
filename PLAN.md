@@ -300,3 +300,49 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
 
 `npm run check`, `npm run test`, `npm run lint`, `npm run build`,
 `BASE_PATH=/portfolio npm run build`, headless Chrome CDP probes.
+
+## Pastel Journey — second pass (owner review of first draft, 2026-12-31)
+
+Owner notes (1–8) + an inspiration reference image ("Olivia Studio": butter
+cream page, deep plum type/buttons, rounded geometric sans, pastel 3D scene
+with coral car, white-dashed grey road, turquoise sea on the right, flower
+beds — keep the layout and unboxed scene, adopt colours/fonts/scene tones).
+
+- **N1 — Coastal finale, zoomed-out camera, Scene tuner** ✅ (`e189cb2`):
+  route ends on a coastal leg with beach + sea on the right; camera further
+  up/zoomed out (`height 88, back 28, look −6, fov 36, shift 7`); live
+  "Tune scene" panel (5 sliders, Reset, localStorage).
+- **N2 — Home stacks** ✅ (`1814365`): 03 becomes two pinned two-card rows
+  like 02; shared `installSettleSnap` makes both stacks settle on a fully
+  visible step instead of resting half-faded; XP numbering descends
+  `04 / 04 → 01 / 04`; trail under each XP card (dots + "Next ↓ company" /
+  "End of the road"); glide time constant 200→120ms with a per-gesture travel
+  cap (~0.85 viewport).
+- **N3 — Inner-page consistency** ✅ (`a44bef3`): Work + Experience intros
+  and cards get the same stagger cascade as About/Contact; every chapter on
+  the four tab pages is a `<Reveal stagger snap>` that fades in/out with
+  scroll and resolves ghosts at rest via the smallest move (`SettleSnap`).
+- **N4 — Scroll feel** ✅ (`a44bef3`): verified single tick lands exactly;
+  bursts capped to about one viewport; snap/glide coordination via
+  `scrollBus`.
+- **N5 — Butter & Plum palette + Outfit + scene colour refresh** ✅
+  (`07e3bde`): butter-cream ground, plum ink/buttons, teal + coral accents,
+  Outfit Variable display (Fraunces + Space Grotesk retired), aubergine night
+  theme, refreshed turquoise sea / grey road / white dashes / wildflower
+  borders / coral car, violet night grade, recoloured poster/SVG
+  previews/favicon, icon-only mobile tuner.
+- **N6 — Final QA + docs** ✅ (final commit): snap/glide regression fix
+  (`lastSetY` resync after a snap), full checks, BASE_PATH crawl, 18-combo
+  sweep, fallbacks, docs.
+
+### Second-pass scope decisions
+
+- Sea sits to the right of the **coastal leg** (the finale); the earlier
+  country/forest/hills sections keep the original world. Camera drift
+  (`shift`) keeps road left / beach middle / sea right without boxing the
+  scene.
+- The tuner is visitor-visible (owner asked for UI controls); its defaults
+  are the approved framing and "Reset to defaults" restores them.
+- Section 03 stays two-up on phones with compact card styles so a row fits
+  one viewport; no horizontal scroller.
+- `static/og-image.png` is still the old-world card (owner follow-up).

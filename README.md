@@ -1,11 +1,12 @@
 # Portfolio — Harshdeep Bilaiya
 
 A static, prerendered portfolio for a senior frontend engineer who also builds
-practical local-first AI systems. Design: **Pastel Journey** — warm cream
-paper, terracotta + iris accents, Fraunces display serif, an optional night
-theme, and a scroll-driven low-poly road-trip scene (sunrise country lane →
-daytime forest → sunset hills → moonlit beach) on the home page; full system
-in [DESIGN.md](DESIGN.md).
+practical local-first AI systems. Design: **Pastel Journey — Butter & Plum**
+— butter-cream paper, deep plum type and pill buttons, Outfit display sans,
+coral/teal accents, an optional night theme, and a scroll-driven low-poly
+road-trip scene (country lane → forest → wildflower hills → coastal road with
+the sea on the right, sunrise → night) with a live "Tune scene" camera panel;
+full system in [DESIGN.md](DESIGN.md).
 
 Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 
@@ -16,7 +17,7 @@ Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 - Content layer: typed TypeScript files in `content/` (one file per project /
   case study, Markdown bodies rendered with `marked`)
 - Self-hosted fonts (no runtime Google Fonts requests, all via
-  `@fontsource-variable/*`): Fraunces Variable (display), Inter Variable
+  `@fontsource-variable/*`): Outfit Variable (display), Inter Variable
   (body), JetBrains Mono Variable (labels)
 - `three` (tree-shaken, lazily imported as its own ~143 KB gzip chunk) for the
   procedural home-page journey scene; a static SVG poster is the no-JS /
@@ -47,10 +48,12 @@ src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
-  lib/components/       # Seo, Reveal, JourneyScene, CursorRing, ProjectCard,
-                        # Lightbox, ArchitectureDiagram, CopyEmail, SmoothScroll,
-                        # ScrollProgress, …
+  lib/components/       # Seo, Reveal, SettleSnap, JourneyScene, CursorRing,
+                        # ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail,
+                        # SmoothScroll, ScrollProgress, …
   lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
+  lib/scene/settings.ts # camera defaults/limits for the Tune scene panel
+  lib/scroll/           # SmoothScroll/settle-snap coordination (bus, snap)
   routes/               # /, /projects, /projects/[slug], /experience,
                         # /experience/[slug], /about, /contact, +error
 static/

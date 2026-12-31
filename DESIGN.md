@@ -1,39 +1,41 @@
 ---
 name: Harshdeep Bilaiya — Portfolio
-description: Relaxed pastel road-trip — warm cream paper, terracotta + iris accents, Fraunces display serif, a scroll-driven low-poly journey scene and an opt-in night theme.
+description: Relaxed "Butter & Plum" pastel road-trip — butter-cream paper, deep plum type and pill buttons, Outfit geometric sans, coral/teal accents, a scroll-driven low-poly journey scene with sea on the right, and an opt-in night theme.
 colors:
-  bg: '#fbf5ec'
-  bg-2: '#f4eadf'
-  surface: '#fffbf6'
-  surface-2: '#faf1e7'
-  surface-3: '#f1e4d8'
-  ink: '#2e2a3f'
-  ink-2: '#4c4763'
-  muted: '#6a6482'
-  accent: '#b4503a'
-  accent-hover: '#9c4330'
-  accent-2: '#6d5ba8'
-  accent-ink: '#fff9f3'
+  bg: '#fbf4dc'
+  bg-2: '#f5ebcd'
+  surface: '#fff9ea'
+  surface-2: '#fbf2da'
+  surface-3: '#f3e6c6'
+  ink: '#3b1e45'
+  ink-2: '#553360'
+  muted: '#6e5478'
+  accent: '#4a2255'
+  accent-hover: '#5e2e6b'
+  accent-2: '#177377'
+  accent-ink: '#fff8e6'
+  coral: '#b54b37'
+  coral-pop: '#e9836c'
   warn: '#8a5a12'
-  pastel-peach: '#ffd9c7'
-  pastel-rose: '#f7c6d0'
-  pastel-butter: '#f9e7b5'
-  pastel-mint: '#cdebdD'
-  pastel-sky: '#c9e4f5'
-  pastel-lilac: '#dcd3f6'
-  pastel-sand: '#f6e3c3'
-  night-bg: '#16152b'
-  night-surface: '#211f3e'
-  night-ink: '#f7f1e8'
-  night-accent: '#f4a58f'
-  night-accent-2: '#c7b8f7'
+  pastel-peach: '#ffd9c2'
+  pastel-rose: '#f8c8c6'
+  pastel-butter: '#fbe9b0'
+  pastel-mint: '#c9ecd8'
+  pastel-sky: '#c2e4f2'
+  pastel-lilac: '#dcd2f5'
+  pastel-sand: '#f5ddb0'
+  night-bg: '#1d1329'
+  night-surface: '#2a1d3d'
+  night-ink: '#fbf2e2'
+  night-accent: '#f6ce8e'
+  night-accent-2: '#86d9d2'
 typography:
   display:
-    fontFamily: 'Fraunces Variable, Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif'
-    fontSize: 'clamp(2.9rem, 7.2vw, 5.5rem)'
-    fontWeight: 560
-    lineHeight: '0.98–1.05'
-    letterSpacing: '-0.02em to -0.028em'
+    fontFamily: 'Outfit Variable, Avenir Next, Segoe UI, system-ui, sans-serif'
+    fontSize: 'clamp(2.6rem, 6.4vw, 4.75rem)'
+    fontWeight: 600
+    lineHeight: '1.02–1.04'
+    letterSpacing: '-0.028em to -0.032em'
   body:
     fontFamily: 'Inter Variable, system-ui, sans-serif'
     fontSize: '1.0625rem'
@@ -65,7 +67,7 @@ components:
     rounded: '{rounded.pill}'
     padding: '0.7rem 1.5rem'
   button-secondary:
-    backgroundColor: 'rgba(255, 251, 246, 0.72)'
+    backgroundColor: 'rgba(255, 249, 234, 0.78)'
     textColor: '{colors.ink}'
     rounded: '{rounded.pill}'
     padding: '0.7rem 1.5rem'
@@ -74,7 +76,7 @@ components:
     textColor: '{colors.ink}'
     rounded: '{rounded.md}'
   badge:
-    backgroundColor: 'rgba(255, 251, 246, 0.72)'
+    backgroundColor: 'rgba(255, 249, 234, 0.78)'
     textColor: '{colors.ink-2}'
     rounded: '{rounded.pill}'
     padding: '0.3rem 0.65rem'
@@ -82,119 +84,153 @@ components:
 
 ## Overview
 
-The visual world is **"Pastel Journey"**: a calm, classy road-trip in pastel
-light. Day is the default — warm cream paper with terracotta and iris accents
-and a Fraunces serif — and a night theme is one click away (moon/sun toggle in
-the header, remembered in `localStorage`, applied before first paint). It
-replaces the former "Signal City" cyberpunk identity entirely.
+The visual world is **"Butter & Plum"** (Pastel Journey v2, 2026-12-31): a
+butter-cream paper page with deep plum type and pill buttons, round geometric
+Outfit display type, coral/teal accent pops, and a pastel low-poly road-trip
+scene. Day is the default; a night theme (deep aubergine ground, cream ink,
+butter-gold buttons) is one click away (moon/sun toggle in the header,
+remembered in `localStorage`, applied before first paint). It replaces the
+earlier cream/terracotta Fraunces "Pastel Journey" pass after the owner's
+reference image.
 
 The home page is the signature piece: a fixed, scroll-driven, top-down
 low-poly world rides along the right 58vw while copy scrolls in a 66vw left
-column that feathers into the scene. A coral car travels from a country lane
-through a forest, wildflower hills and finally a beach lookout while the light
-goes sunrise → day → sunset → night (moon, stars, headlights, fireflies). On
-phones the scene spans the viewport behind 70vw centred copy, with frosted
-paper plates where text would otherwise sit on the picture.
-
-Typography is the personality: Fraunces Variable (self-hosted, weights
-100–900, used at 560–600) for display, headings and card titles; Inter
-Variable for body; JetBrains Mono for eyebrows, labels, meta and numerals.
-Headings use `text-wrap: balance`; body copy uses `text-wrap: pretty` and a 64ch
-measure (`--measure`).
+column that feathers into the scene. A coral car leaves a country lane, winds
+through a forest and wildflower hills, then runs along the coast — sea and
+beach on the **right** of the road — to a beach lookout at night. Camera
+defaults are deliberately high and wide (`height 88, back 28, look −6,
+fov 36, shift 7`) and live-adjustable from the **Tune scene** panel. On phones
+the scene spans the viewport behind 70vw centred copy, with frosted paper
+plates where text would otherwise sit on the picture.
 
 ## Colors
 
 Every component reads semantic tokens from `src/app.css`; raw colour appears
 only inside the token blocks and the scene palette.
 
-- **Day ground `#fbf5ec` / `#f4eadf`** — warm cream paper with soft peach,
-  lilac and mint ambient radial washes and 3.5% grain.
-- **Surfaces `#fffbf6` → `#f1e4d8`** — cards, panels, inputs; warm tints, never
-  grey.
-- **Ink `#2e2a3f`, ink-2 `#4c4763`, muted `#6a6482`** — text ramp; checked
-  ≥ 5.1:1 on ground and surface tokens.
-- **Accent terracotta `#b4503a`** — links, primary buttons, current nav,
-  eyebrows, focus rings, selection. Text on accent is `#fff9f3` (4.84:1).
-- **Secondary iris `#6d5ba8`** — quiet punctuation: numbers, tag dots, footer
-  dot, scroll-progress gradient end. Contrast ≥ 5.2:1 on day grounds.
+- **Day ground `#fbf4dc` / `#f5ebcd`** — butter-cream paper with soft peach,
+  lilac and mint ambient washes and 3.5% grain.
+- **Surfaces `#fff9ea` → `#f3e6c6`** — cards, panels, inputs; warm cream.
+- **Ink `#3b1e45`, ink-2 `#553360`, muted `#6e5478`** — plum text ramp;
+  measured ≥ 5.9:1 on day grounds/surfaces (ink 13.1:1).
+- **Accent plum `#4a2255`** — primary buttons, links, current nav, eyebrows,
+  focus rings, selection; hover `#5e2e6b`; text on plum is `#fff8e6` (12:1).
+- **Secondary teal `#177377`** — XP/AI indices, footer dot, progress-gradient
+  partner, past trail dots (5.0:1).
+- **Coral `#b54b37`** (text-safe, 4.74:1) and **coral-pop `#e9836c`**
+  (decorative: monogram dot, positioning dot, scroll-cue dot, current trail
+  dot, trail arrow, cursor dot).
 - **Pastels peach / rose / butter / mint / sky / lilac / sand** — scene
-  palette, monogram gradient, contact-panel wash, default state of decorative
-  art. They are surfaces, not text colours, except via `--on-pastel` (#2e2a3f).
+  palette, monogram gradient, contact-panel wash, default decorative art;
+  surfaces rather than text colours (on-pastel ink `#3b1e45`).
 - **Warn `#8a5a12`** — draft / review notices only.
-- **Night theme** (`:root[data-theme='night']`): ground `#16152b`, surfaces
-  `#211f3e` → `#343059`, ink `#f7f1e8`, accent peach `#f4a58f` (accent-ink
-  `#2a1a1e`), secondary lilac `#c7b8f7`. All text/accent pairs checked
-  ≥ 6.7:1. `color-scheme` switches with the theme.
-- **Borders** — translucent ink `rgba(46,42,63,.12/.26)` day,
-  `rgba(242,232,255,.14/.30)` night.
+- **Night theme** (`:root[data-theme='night']`): ground `#1d1329`, surfaces
+  `#2a1d3d` → `#40305a`, ink `#fbf2e2`, accent butter-gold `#f6ce8e`
+  (accent-ink `#2a1630`), secondary `#86d9d2`, coral `#f29a82`; text/accent
+  pairs ≥ 6.7:1; `color-scheme` switches with the theme.
+- **Borders** — plum-tinted `rgba(59,30,69,.14/.30)` day,
+  `rgba(251,242,226,.16/.32)` night.
 
 ## Typography
 
-Display: Fraunces Variable 560, `clamp(2.9rem, 7.2vw, 5.5rem)` (home hero
-`clamp(2.9rem, 5.6vw, 4.9rem)` so the name holds one line beside the scene),
-tracking −0.02 to −0.028em, line-height 0.98–1.05. Headlines:
-`clamp(2rem, 4.2vw, 3.25rem)`. Card/section titles: Fraunces 600, 1.25–2.05rem.
-Body: Inter Variable 1.0625rem / 1.65, measure ≤ 64ch. Labels, eyebrows,
-badges, meta strips: JetBrains Mono, uppercase and tracked; minimum 13px
-(14px ≤720px mobile).
+Display: **Outfit Variable** 600 (`@fontsource-variable/outfit`; fallbacks
+Avenir Next, Segoe UI, system-ui), H1 `clamp(2.6rem, 6.4vw, 4.75rem)`
+(home hero `clamp(2.7rem, 5.2vw, 4.5rem)` so the name holds one line beside the
+scene), tracking −0.028 to −0.032em, line-height 1.02–1.04. H2
+`clamp(1.9rem, 4vw, 3rem)`; card/section titles 1.25–2.05rem, weight 600.
+Body: **Inter Variable** 1.0625rem / 1.65, measure ≤ 64ch. Eyebrows, badges,
+meta strips and data labels: **JetBrains Mono**, uppercase and tracked, 13px
+minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
 
 ## The Pastel Journey scene
 
 - **Engine:** `src/lib/scene/journey.ts` (procedural three.js, no external
   models or textures), lazily imported by `JourneyScene.svelte` after first
-  paint. ~143 KB gzip separate chunk; never blocks first render.
-- **World:** faceted terrain (country field quilt → forest → wildflower hills
-  → sand beach → sea), winding lilac-grey road ribbon with cream edge lines
-  and butter dashes ending on a round beach lookout pad, instanced pastel
-  pines, round/blossom trees, rocks, palms, beach umbrellas, towels, hay
-  bales, drifting puffy clouds with ground shadows, an animated low-poly sea,
-  and night fireflies. The coral car (`#f0816b`, cream roof + stripe, dark
-  glass, wheels, glowing headlights/taillights, beams at night) follows the
-  arc-length route.
-- **Camera:** 44 units above the road, 15 behind, looking 4 ahead (`camK`
-  rises on narrow stages so the car rides in the upper third above mobile
-  copy).
+  paint (~145 KB gzip separate chunk; never blocks first render).
+- **World:** faceted terrain (country quilt fields → forest → wildflower
+  hills → sand beach → sea), a grey winding road with cream edge lines and
+  white dashes ending on a round beach pad; instanced pastel pines, round and
+  blossom trees, rocks, palms, beach umbrellas, towels, hay bales, ~190
+  wildflower clusters along the road edges, drifting puffy clouds with ground
+  shadows, animated turquoise sea, night fireflies. Coral car (`#ef8a76`,
+  cream roof/stripe, plum glass, wheels, glowing headlights/taillights, beams
+  at night) follows the arc-length route.
+- **Coastal finale:** the last leg runs north along the coast around x≈0–4
+  with the shoreline at x≈15–17 (on the right), a sand strip holding palms
+  and umbrellas between road and water; the camera drifts right by `shift`
+  on the finale, so the composition reads road left, beach middle, sea right.
 - **Time of day:** eight keys over page scroll progress drive hemisphere and
   directional light colour/intensity, background, beam/firefly opacity and
-  cloud colour, plus CSS variables (`--dawn`, `--dusk`, `--night`, sun/moon
-  arc) for the DOM grading layers, stars grid, sun and moon orbs.
+  cloud colour (night is moonlit violet, not blue), plus CSS variables
+  (`--dawn`, `--dusk`, `--night`, sun/moon arcs) for the DOM grading layers,
+  stars grid, sun and moon orbs. Sunrise warm → day → golden → coral sunset →
+  violet dusk → moonlit night.
+- **Scene tuner:** a fixed "Tune scene" pill (bottom-right, icon-only on
+  phones) toggles a compact panel with five live sliders — Camera height
+  50–140 (88), Tilt back 0–60 (28), Look ahead −24–24 (−6), Zoom/FOV 26–50
+  (36), Coast drift 0–24 (7) — with read-outs and "Reset to defaults".
+  Values persist in `localStorage['journey-settings']`; defaults live in the
+  three-free `src/lib/scene/settings.ts`.
 - **Fallbacks:** the SVG poster (sunrise fields, winding road, sea, parked
   car) is always painted underneath. No JS → poster. Reduced motion → scene
   renders on scroll only, no ambient loop, no cloud/sea/firefly animation, and
-  the home experience stack stays a plain list. WebGL failure / context loss →
-  poster (`is-live` removed).
+  the home stacks stay plain lists. WebGL failure / context loss → poster.
 - **Grading:** `.grade-dawn` / `.grade-dusk` soft-light washes, `.grade-night`
-  multiply indigo veil, star dots and orb glows, all `pointer-events: none`,
-  inside the `aria-hidden` stage.
+  plum-indigo multiply veil, star dots and orb glows, all
+  `pointer-events: none`, inside the `aria-hidden` stage.
 
 ## Layout
 
 - Inner pages keep the 1120px `.wrap`; home copy uses a 66vw left column with
-  the header gutter (`max(1.25rem, (100vw − 1120px)/2)`) and a fixed paper
-  wash that feathers the scene in over the column's last third.
+  the header gutter and a fixed paper wash that feathers the scene in over the
+  column's last third (transparent by 94% of the column).
 - Home sections: 01 hero (eyebrow, name, role, positioning tag, lead, both
-  CTAs, "Scroll — the journey begins" cue), 02 highlights as a single pinned
-  card per viewport (100svh steps, sticky at 27vh, `--xp-o` cross-fade driven
-  by scroll; plain list without JS/reduced motion), 03 featured projects as a
-  two-column grid (two cards per row, two rows), 04 AI list, 05 contact panel.
-  Home footer is confined to the left 70vw on desktop (right-fading) so the
-  night scene reaches the bottom edge; transparent on phones.
+  CTAs, "Scroll — the journey begins" cue), 02 highlights, 03 featured
+  projects, 04 AI list, 05 contact panel. **02 and 03 are pinned stacks:**
+  each step is 100svh, its card (or row of two project cards) is sticky
+  (XP top 24vh, work top 16vh) and cross-fades via `--stack-o`; 03 has two
+  steps of two cards, then the "Browse all 8 projects" button in normal flow.
+  The home footer is confined to the left 70vw on desktop (right-fading) so
+  the night scene reaches the bottom edge; transparent on phones.
 - Mobile (≤900px): scene full-viewport fixed behind; hero and XP copy 70vw
-  centred, section headers/AI list 84vw frosted paper plates with blur, work
-  cards 86vw single column; footer transparent over the stage's background
-  veil.
-- Inner pages: `.block` sections (6rem desktop / 2.5rem mobile), 1120px wrap,
-  unchanged reading flow and scroll behaviour.
-- No visual scrollbars anywhere (`scrollbar-width: none`,
-  `::-webkit-scrollbar` hidden); wheel, touch and keyboard scrolling untouched.
+  centred, section headers / AI list 84vw frosted plates, 03 rows stay
+  two-up with compact cards (86vw, wrapping badges) so a row fits one phone
+  viewport; footer transparent over the stage's veil.
+- Stacks are plain visible lists without JS or reduced motion (no pinning,
+  no fade, no snapping).
+- No visual scrollbars anywhere; wheel, touch and keyboard scrolling
+  untouched.
+
+## Motion & scroll
+
+- **Wheel glide (`SmoothScroll`):** fine pointers, non-reduced-motion only.
+  ~120ms exponential ease; one gesture (wheel events < 200ms apart) can
+  travel at most ~0.85 viewport from where it began, so a single flick never
+  skips sections. Touch, keyboard, scrollbar, zoom, horizontal gestures and
+  the locked lightbox stay native.
+- **Settle snap (`installSettleSnap` + `scrollBus`):** shared idle controller.
+  On home, when scrolling rests with the stack step covering the viewport
+  centre half-faded (< 0.985), it glides to that step's centred position (one
+  card / one row fully visible, never ghosted). On Work, Experience, About
+  and Contact, a resting page with any visible `<Reveal snap>` chapter still
+  half-faded resolves it by the smallest move (pull fully in or push fully
+  out of the fade zone). Idle 140ms, ease-out cubic 240–520ms; never runs
+  during glide/touch/keys; new input cancels it.
+- **Reveal:** scroll-linked two-way fade (+ one-shot child cascade with
+  `stagger`). All four tab pages now share the same init cascade (`stagger`
+  on intros and cards) and per-card scroll fades: Work (intro + toolbar,
+  each card), Experience (intro, each role card, teaser), About (intro,
+  skills header + each skill card, writing, talks, education header + each
+  card, next-step), Contact (intro, each card, note).
+- **Reduced motion:** no glide, no snap, no eager scene animation, no cue or
+  trail-arrow animation, reveals static and visible.
 
 ## Elevation & Depth
 
-Cards: `0 22px 50px rgba(92,60,48,.12)` (hover lifts −4px and border
-brightens); large panels and pinned cards use the same warm shadow; night
-theme swaps to black at 45–55%. Buttons lift with a soft terracotta shadow.
-Focus: 2px terracotta (peach at night) outline + 3px offset + a translucent
-`--focus-ring` halo. No hard offset shadows, no gradient text.
+Cards: `0 22px 46px rgba(74,34,85,.13)` (hover lifts −4px, border brightens);
+buttons lift with a plum-tinted shadow; night theme swaps to black at 45–55%.
+Focus: 2px plum (butter-gold at night) outline + 3px offset + translucent
+`--focus-ring`. No hard offset shadows, no gradient text.
 
 ## Shapes
 
@@ -204,48 +240,50 @@ Icon buttons are 44px circles.
 
 ## Components
 
-- **Header:** fixed 68px glass bar (`--header-bg`, blur, hairline border):
-  pastel-gradient monogram with terracotta dot, Fraunces wordmark, underline
-  sweep nav, 44px round theme toggle (moon in day, sun at night, label
+- **Header:** fixed 68px glass bar (butter-cream, blur, hairline border):
+  peach→lilac monogram with coral dot, Outfit wordmark, underline-sweep nav
+  in plum, 44px round theme toggle (moon in day, sun at night, label
   "Switch to night/day theme"), 44px menu button on phones. Mobile nav is
   always in the DOM; no-JS shows it and hides both buttons, with the header
-  static/relative above the fixed scene.
-- **Buttons:** `.btn` (control-bg tint, border) and `.btn-primary` (terracotta
-  fill, cream ink), pill, min-height 3rem, lift on hover.
-- **Cards:** warm gradient surface, full border, Fraunces title. Project cards
+  relative/above the fixed scene.
+- **Buttons:** `.btn` (cream tint, plum border) and `.btn-primary` (deep plum
+  fill, cream ink), pill, min-height 3rem.
+- **Cards:** warm cream gradient, full border, Outfit title. Project cards
   keep the metadata strip above the title, status strip below tags, one
   stretched title link, clickable demo/repo links and the focus ring on the
   card. Only real screenshots carry the HTML `Screenshot` badge.
+- **Experience cards (02):** descending index (`04 / 04` → `01 / 04`, order
+  unchanged) plus a trail under each card — progress dots (past teal, current
+  coral, upcoming hollow), a dashed connector and "Next ↓ {next company}"
+  (last card: "End of the road") with a gently bobbing coral arrow.
 - **Badges/tags:** mono pills, 13px desktop / 14px mobile, `nowrap`,
   `align-self: flex-start`; accent badge reserved for Live status.
-- **Lightbox:** unchanged behaviour; theme-token backdrop (`--backdrop`),
-  controls on `--control-bg`; full-bleed on phones; ≥44px SVG controls;
-  focus trap, inert background, scroll lock.
-- **Illustrations / favicon:** original SVG previews recoloured to the Pastel
-  Journey palette (cream panels, ink text, terracotta signal, amber caution);
-  no Signal City cyan/magenta/obsidian remains. `og-image.png` is the one
-  remaining asset from the old world (not part of the site UI).
-- **Cursor ("pastel pebble"):** small terracotta dot inside a trailing iris
-  ring; opens and tints on interactive targets, shrinks on press; fine
-  pointers without reduced motion only, starts `display: none` until JS
-  activates it; native cursor always visible.
-- **Scroll progress line:** 2px iris→terracotta gradient at the very top.
-- **Wheel glide (`SmoothScroll`)** and **two-way section fade (`Reveal`)** on
-  inner pages are unchanged (wheel-only inertial glide ~200ms on fine
-  pointers; scroll-linked brighten/dim; no-JS and reduced motion static).
+- **Lightbox:** token backdrop (`rgba(59,30,69,.6)`) and `--control-bg`
+  controls; full-bleed on phones; ≥44px SVG controls; focus trap, inert
+  background, scroll lock.
+- **Illustrations / favicon:** SVG previews use the Butter & Plum palette
+  (cream panels, plum text, plum primary, teal secondary, amber caution);
+  no Signal City cyan/magenta/obsidian remains.
+- **Cursor ("pastel pebble"):** coral dot inside a trailing plum ring; opens
+  and tints coral on interactive targets, shrinks on press; fine pointers
+  without reduced motion only, starts `display: none` until JS activates it;
+  native cursor always visible.
+- **Scroll progress line:** 2px teal→plum gradient at the very top.
 
 ## Do's and Don'ts
 
-- Do keep day as the default and night as an opt-in persisted toggle.
-- Do preserve copy, links and buttons; the only home copy changes of this
-  redesign are the scroll cue, the 03 lead ("scroll for the full set") and the
-  XP card index labels.
+- Do keep day (butter-cream) as the default and night (aubergine) as an
+  opt-in persisted toggle.
+- Do preserve copy, links and buttons; added copy is limited to the scroll
+  cue, `01 / 04` indices, the "Next ↓ … / End of the road" trail labels, the
+  Tune scene panel, and the 03 lead ("scroll for the full set").
 - Do keep every functional label ≥13px (14px on mobile), body measure
   62–70ch and touch targets ≥44px.
-- Don't reintroduce Signal City cyan/magenta/obsidian, Space Grotesk, or the
+- Don't reintroduce Signal City colours, Space Grotesk, Fraunces, or the
   removed SignalField / AutoGallery / Parallax components.
 - Don't load three.js eagerly, block first paint on the scene, or leave the
-  scene without its poster fallback.
+  scene without its poster fallback; don't regress the coastal sea-right
+  composition or the scene tuner defaults.
 - Don't invent metrics, links, roles or outcomes; don't publish phone, resume
   PDF, proprietary code or internal screenshots.
 - Don't animate for reduced-motion users, and don't hide content when JS is

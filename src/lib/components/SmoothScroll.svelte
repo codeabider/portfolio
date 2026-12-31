@@ -93,8 +93,11 @@
       if (!dy) return;
       event.preventDefault();
       if (!animating) {
+        // Resync from the real position: a settle-snap or native scroll may
+        // have moved the page since the last glide.
         posY = window.scrollY;
         targetY = posY;
+        lastSetY = posY;
       }
       // Momentum accumulates on the target, not on the lagging position, but
       // one gesture can only travel ~0.85 of a viewport from where it began.

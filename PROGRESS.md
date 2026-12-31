@@ -636,7 +636,7 @@ more controlled wheel glide.
 
 - `src/lib/scene/settings.ts` (three-free): `JourneySettings` (height, back,
   look, fov, shift), limits, defaults `{ height: 88, back: 28, look: -6,
-  fov: 36, shift: 7 }`, sanitizer/clamp helpers.
+fov: 36, shift: 7 }`, sanitizer/clamp helpers.
 - `journey.ts`: route re-routed so the last leg runs along the coast (hills
   ≈ z −430, then a coastal lane around x 0–4 to z −520); the sea now sits to
   the **right (+X)** of that road — `seaEdgeX(z)` gates the shoreline in from
@@ -769,3 +769,21 @@ the layout and unboxed scene, adopt the colours/fonts/scene tones.
   0 missing alt, 0 console errors, Outfit on every H1); no-JS (poster, mobile
   header/nav, cursor hidden), reduced motion and WebGL-off fallbacks still
   pass; check 0/0, lint 0, 17 tests, build green.
+
+### N6 — Second-pass regression fix, final QA, docs (2026-12-31)
+
+- Fixed a regression found in self-review: after a settle-snap, SmoothScroll's
+  `lastSetY` was stale, so the first wheel tick after a snap could cancel its
+  own glide. The wheel handler now resyncs `lastSetY` (and position) whenever
+  it starts a new glide. Verified: snap to y 3084 (XP op 1.000) → wheel 120
+  glides 3143 → 3183 → 3192 → 3197 → 3200 → 3204; next tick continues.
+- Final QA (built site, preview 4173 / BASE_PATH crawl server 4188): check
+  0/0, lint 0, 17 tests, `npm run build` and `BASE_PATH=/portfolio npm run
+build` green; crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed; 18/18
+  route×viewport sweep clean (Outfit on every H1, 0 overflow, 0 console
+  errors); no-JS, reduced-motion and WebGL-off fallbacks re-verified; mobile
+  390×844 hero, row-2 work cards (badges wrap, pin 627px), tuner icon 40×40.
+- Docs refreshed for the second pass: `DESIGN.md` (Butter & Plum tokens,
+  Outfit, coastal scene + tuner, stacks/trail/snap), `README.md`,
+  `PRODUCT.md`, `KNOWLEDGE.md`, `PLAN.md`, `TESTING.md` (Q1–Q10 + review),
+  `MODEL_HANDOFF.md`.

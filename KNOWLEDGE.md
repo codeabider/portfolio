@@ -3,8 +3,13 @@
 ## Stack & constraints
 
 - SvelteKit 2 + Svelte 5 + TypeScript + Vite, `@sveltejs/adapter-static`.
-- Fonts (self-hosted via `@fontsource-variable/*`): Fraunces Variable display,
-  Inter Variable body, JetBrains Mono labels. Space Grotesk is retired.
+- Fonts (self-hosted via `@fontsource-variable/*`): Outfit Variable display,
+  Inter Variable body, JetBrains Mono labels. Space Grotesk and Fraunces are
+  retired.
+- Design palette "Butter & Plum" (day): butter-cream `#fbf4dc`, cream surfaces,
+  plum ink `#3b1e45`, plum accent `#4a2255`, teal `#177377`, coral
+  `#b54b37` / `#e9836c`; night = aubergine `#1d1329` + butter-gold `#f6ce8e`.
+  Tokens live in `src/app.css`.
 - `three` 0.188 + `@types/three` for the home-page journey scene, imported
   lazily (own ~143 KB gzip chunk). Everything else stays dependency-free.
 - Deploy target: GitHub Pages project site `https://codeabider.github.io/portfolio/`.
@@ -27,7 +32,11 @@
 - `static/images/projects/<slug>/` — screenshots / original illustrations.
 - `static/` — favicon, og-image, `.nojekyll`.
 - `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, JourneyScene, CursorRing, SmoothScroll, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
-  - `src/lib/scene/journey.ts` — procedural three.js world (terrain, road ribbon, car, instanced trees/palms/rocks/umbrellas, sea, clouds, fireflies, time-of-day keys) and scroll controller; `createJourney(canvas, stage, { reduced, onReady })`.
+  - `src/lib/scene/journey.ts` — procedural three.js world (terrain, road ribbon, car, instanced trees/palms/rocks/umbrellas/wildflowers, coastal sea on the right, clouds, fireflies, time-of-day keys) and scroll controller; `createJourney(canvas, stage, { reduced, settings, onReady })` → `{ setSettings, dispose }`.
+  - `src/lib/scene/settings.ts` — three-free camera defaults `{ height: 88, back: 28, look: -6, fov: 36, shift: 7 }`, limits, clamping/sanitising (imported by both the scene and `JourneyScene.svelte`, so no three.js in the main chunk).
+  - `src/lib/scroll/bus.ts` + `src/lib/scroll/snap.ts` — `installSettleSnap(resolve)`: idle settle-snap controller (140ms idle, ease-out 240–520ms, cancelled by new wheel/touch/key). `scrollBus.gliding` (SmoothScroll) and `scrollBus.snapping` (snap) keep the two from fighting.
+  - `src/lib/components/SettleSnap.svelte` — used on `/projects/`, `/experience/`, `/about/`, `/contact/`; resolves any visible half-faded `[data-snap]` Reveal chapter at rest by the smallest move (pull in or push out of the fade zone).
+  - `Reveal` now takes `snap?: boolean` (renders `data-snap`).
   - `src/lib/components/JourneyScene.svelte` — fixed `aria-hidden` home stage: inline SVG sunrise poster (always rendered, permanent fallback), canvas, dawn/dusk/night grading layers, stars, sun/moon orbs; lazy `import('$lib/scene/journey')`.
   - Theme lives in `src/app.css` tokens (`:root` day, `:root[data-theme='night']`), toggled in `+layout.svelte`, applied pre-paint by the inline script in `src/app.html` from `localStorage.theme`.
   - Removed in the pastel redesign: `SignalField`, `AutoGallery`, `Parallax` components and the `.snap-gallery`/`.grid-bg`/`.glow`/`.drift` CSS.
@@ -36,7 +45,9 @@
 - `static/images/projects/<slug>/` — birthday-card real screenshot (+720px srcset variant); all other projects use hand-authored SVG illustrations labelled "Illustrative preview" (workout-tracker and thank-you-note-threejs live UIs gate behind sign-in/name input, so screenshots were not representative).
 - `.github/workflows/deploy.yml` — GitHub Pages deployment.
 
-- `/` home (redesign 2026-12-31): fixed journey scene right on desktop / full-viewport behind on mobile; 01 hero + scroll cue; 02 highlights as a pinned single-card stack (`--xp-o` cross-fade, plain list without JS/reduced motion); 03 featured projects as a 2-column grid; 04 AI list; 05 contact panel; `.site-footer.is-home` left-column footer on desktop and transparent on mobile.
+- `/` home (redesign 2026-12-31, second pass): fixed journey scene right on desktop / full-viewport behind on mobile; 01 hero + scroll cue; 02 highlights and 03 featured projects are both pinned stacks (`.stack` + `.stack-step` + `.stack-pin`, `100svh` steps, sticky pins at 24vh / 16vh, shared `--stack-o` cross-fade; 03 = two rows of two cards); 04 AI list; 05 contact panel; `.site-footer.is-home` left-column footer on desktop and transparent on mobile. Without JS/reduced motion both stacks are plain lists.
+- Experience cards show descending indices (`04 / 04` → `01 / 04`) and a trail (dots + "Next ↓ Company" / "End of the road"). A fixed "Tune scene" panel (icon-only on phones) edits the camera live and persists `localStorage['journey-settings']`.
+- Work / Experience / About / Contact all use `<Reveal stagger snap>` for intros and per-card chapters (same init cascade + scroll fades) plus `<SettleSnap />`.
 
 ## Key decisions
 
@@ -81,3 +92,14 @@
 - `renderMarkdown` runs `prefixBase(html, basePath = base)` to prefix root-relative `href`/`src` with `BASE_PATH`; `GalleryItem.srcSmallWidth` feeds the `srcset` descriptor (default 720).
 - Verification scripts used ad hoc live under the orchestrator temp dir (CDP probes + static `/portfolio` server), not in the repo; `npm run preview` serves at root only.
 - ESLint: `svelte/no-navigation-without-resolve`, `svelte/no-at-html-tags`, `svelte/require-each-key` are intentionally off (withBase links, trusted local Markdown, small stable arrays).
+
+## Second-pass gotchas (2026-12-31)
+
+- Never statically import `$lib/scene/journey` or `$lib/scene/settings` values from `journey.ts`; import defaults/sanitisers from `$lib/scene/settings` and the controller type with `import type`.
+- Snap + glide coordination: SmoothScroll ignores scroll events while `scrollBus.snapping`; when a new wheel starts it must resync `lastSetY = window.scrollY` (fixed) or the first scroll event after a snap cancels the glide.
+- `installSettleSnap` only runs when scrolling is at rest and neither gliding nor touching; it never reschedules itself after its own animation, so there are no snap loops. On home it resolves the active stack step (center nearest viewport centre, `--stack-o` < 0.985) to the step centred position; on inner pages it resolves the highest-opacity visible ghost (0.025 < opacity < 0.985) to the nearer of "fully in" or "fully out".
+- Section 03's rows stay 2-up on mobile with compact card overrides (`.work-grid :global(.project-card ...)`) and `white-space: normal` on `.badge`; measured pin height 619/612px < 844px viewport.
+- `seaEdgeX(z)` gates the shoreline in from the right between z −350 and −430 and then runs `15 + 1.8 sin(0.07 z)`; `d = seaEdgeX(z) − x` is "distance inland". Route tail ends at (1, −520); camera pans right by `shift` via `smooth(0.62, 0.9, p)`.
+- Camera aspect adaptation: `camK = clamp(0.92 / aspect, 1, 1.9)` raises the camera on narrow stages; when `aspect < 0.8` the camera aims behind the car (`pz − look·camK·1.45`) so it rides in the top band above mobile copy.
+- Night grade is plum-indigo (`.grade-night` multiply) and night light keys are violet (`#c7b9ff`/`#a58ff0`/`#7a5fb8` → `#d0c4ff`/`#a693f2`/`#775dbb`).
+- `og-image.png` is still the old Signal City card (owner follow-up); everything else (UI, scene, poster, SVG previews, favicon) uses Butter & Plum.

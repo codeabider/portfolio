@@ -49,9 +49,10 @@ src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
-  lib/components/       # Seo, Reveal, JourneyScene, GitHubActivity,
-                        # ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail,
-                        # ScrollProgress, …
+  lib/components/       # Seo, Reveal, RevealProse, Subhead, JourneyScene,
+                        # GitHubActivity, ProjectCard, Lightbox,
+                        # ArchitectureDiagram, CopyEmail, ScrollProgress, …
+  lib/reveal/fade.ts    # shared two-way scroll-fade engine (rAF, passive)
   lib/github-activity.ts # generated snapshot of the public GitHub profile
 scripts/
   fetch-github-activity.mjs # build-time refresh of the snapshot (Actions)

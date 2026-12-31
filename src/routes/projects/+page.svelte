@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import Subhead from '$lib/components/Subhead.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import { projects, projectsByCategory } from '$lib/content';
 
@@ -35,6 +36,14 @@
     // SvelteKit navigation (not native history.replaceState) so history
     // state stays intact; keep scroll position and focus while toggling.
     await goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    // Filtering can shorten the page enough that the condensed bar hides; if
+    // focus then fell back to <body>, hand it to the matching in-flow chip.
+    window.setTimeout(() => {
+      if (document.activeElement !== document.body) return;
+      document
+        .querySelector<HTMLButtonElement>(`.subhead .chip[data-filter="${next}"]`)
+        ?.focus({ preventScroll: true });
+    }, 350);
   }
 
   const visible = $derived(projectsByCategory(active));
@@ -49,35 +58,38 @@
   path="/projects/"
 />
 
+{#snippet filterChips()}
+  <div class="filters" role="group" aria-label="Filter projects by category">
+    {#each filters as filter}
+      <button
+        type="button"
+        class="chip"
+        data-filter={filter}
+        aria-pressed={active === filter}
+        onclick={() => applyFilter(filter)}
+      >
+        {filter}
+      </button>
+    {/each}
+  </div>
+{/snippet}
+
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger>
-      <p class="eyebrow">01 — Work</p>
-      <h1>Projects</h1>
-      <p class="lead">
-        A mix of local-first tools, applied AI and front-end builds — each documented honestly,
-        including what is still pending. Local-only projects have no public repo, and their cards
-        say so.
-      </p>
+    <Subhead
+      eyebrow="01 — Work"
+      title="Projects"
+      lead="A mix of local-first tools, applied AI and front-end builds — each documented honestly, including what is still pending. Local-only projects have no public repo, and their cards say so."
+      compact={filterChips}
+    >
       <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filter projects by category">
-          {#each filters as filter}
-            <button
-              type="button"
-              class="chip"
-              aria-pressed={active === filter}
-              onclick={() => applyFilter(filter)}
-            >
-              {filter}
-            </button>
-          {/each}
-        </div>
+        {@render filterChips()}
         <p class="showing" role="status">{showingText}</p>
         <p class="gloss">
           RAG = retrieval-augmented generation — answers grounded in your own documents.
         </p>
       </div>
-    </Reveal>
+    </Subhead>
     <p class="nojs-note">
       All {projects.length} projects are listed below; category filtering needs JavaScript.
     </p>
@@ -195,5 +207,21 @@
   .empty {
     padding: 2.5rem;
     text-align: center;
+  }
+  /* Filter chips inside the condensed sticky bar. */
+  :global(.subhead-bar) .filters {
+    gap: 0.35rem;
+  }
+  :global(.subhead-bar) .chip {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 720px) {
+    :global(.subhead-bar) .chip {
+      min-height: 2.2rem;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.8rem;
+    }
   }
 </style>

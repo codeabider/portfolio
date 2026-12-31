@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import Subhead from '$lib/components/Subhead.svelte';
   import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
@@ -13,10 +14,9 @@
 
 <section class="block first">
   <div class="wrap">
+    <Subhead eyebrow="01 — About" title="Frontend depth, AI close by." lead={profile.summary} />
+
     <Reveal stagger>
-      <p class="eyebrow">01 — About</p>
-      <h1>Frontend depth, AI close by.</h1>
-      <p class="lead">{profile.summary}</p>
       <div class="intro">
         <p>
           What I do best is take a frontend that has to work for real people in regulated,

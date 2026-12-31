@@ -64,15 +64,26 @@ shift 7` in `src/lib/scene/settings.ts`), "Tune scene" panel with five
   widget is still a build-time snapshot: live site updates when the deploy
   workflow runs (push to `main` / daily cron / manual dispatch); CI does not
   commit the refreshed file back.
+  - Fifth pass (owner test notes, 2026-12-31), final commit on the branch:
+    - `src/lib/reveal/fade.ts` shared fade engine (Reveal wraps it; fade band
+      `clamp(160px, 30vh, 280px)`; ≈270px at 900px); `RevealProse.svelte`
+      fades each Markdown block on case-study pages; home GitHub panel wrapped
+      in `<Reveal stagger>`.
+    - `Subhead.svelte`: in-flow tab header + fixed overlay bar (heading +
+      compact filter chips on Work, no description; 53px desktop / ~49px
+      mobile) triggered by an IO sentinel; `aria-hidden`/`inert` swap between
+      bar and in-flow chips; focus fallback on Projects when a filter hides
+      the bar. Used on `/projects/`, `/experience/`, `/about/`, `/contact/`.
+    - Docs updated (DESIGN, KNOWLEDGE, README, PLAN, TESTING T1–T8, PROGRESS).
 - Final evidence: check 0/0, 17 tests, lint 0, both builds green, BASE_PATH
   crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed, 18/18 route×viewport
   sweep clean, native-scroll + fallback + panel probes in `TESTING.md`
-  Q1–Q10, G1–G7 and S1–S5.
+  Q1–Q10, G1–G7, S1–S5 and T1–T8.
 
 ## Current task
 
-None — fourth pass (native scrolling, default pointer, docs) delivered on the
-branch.
+None — fifth pass (sticky tab sub-headers, consistent scroll fades, case-study
+prose fade, GH widget fade) delivered on the branch.
 Next human steps: review, merge `feat/pastel-journey-redesign` → `main`, push
 to GitHub, set Settings → Pages → Source = GitHub Actions once (see
 `DEPLOYMENT.md`); after that every push to `main` deploys and the daily cron

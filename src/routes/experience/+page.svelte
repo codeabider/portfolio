@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import Subhead from '$lib/components/Subhead.svelte';
   import { caseStudies } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
@@ -13,15 +14,11 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger>
-      <p class="eyebrow">01 — Experience</p>
-      <h1>Professional experience</h1>
-      <p class="lead">
-        10+ years across banking &amp; financial services and enterprise software. Case studies
-        below are grounded in resume statements and marked as drafts pending review — no proprietary
-        code or internal material.
-      </p>
-    </Reveal>
+    <Subhead
+      eyebrow="01 — Experience"
+      title="Professional experience"
+      lead="10+ years across banking &amp; financial services and enterprise software. Case studies below are grounded in resume statements and marked as drafts pending review — no proprietary code or internal material."
+    />
 
     <ol class="timeline">
       {#each caseStudies as study}

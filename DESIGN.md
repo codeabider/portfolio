@@ -218,10 +218,18 @@ minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
     and completes the hand-over within ~±0.025 viewport (≈22px) — so scrolling
     reads as a crisp snap-in-place, and a resting card is opaque unless you
     stop within that ~22px boundary.
-  - **Reveal:** two-way fade in the outer ~140px of the viewport
-    (`clamp(90px, 16vh, 180px)`) plus a one-shot 70ms-staggered rise for
-    `stagger` children. All four tab pages (Work, Experience, About, Contact)
-    use the same pattern: `stagger` intros and per-card chapters.
+  - **Reveal:** two-way fade over `clamp(160px, 30vh, 280px)` at each viewport
+    edge (≈270px at 900px tall) plus a one-shot 70ms-staggered rise for
+    `stagger` children. Cards on Work, Experience, About and Contact fade in
+    as they enter from the bottom **and** fade back in from the top edge when
+    scrolling up, and dim out past the top — smooth and clearly perceptible.
+    The GitHub activity panel on home is wrapped in the same Reveal.
+  - **Case-study prose (`RevealProse`):** each block of the Markdown body
+    (heading, paragraph, list, quote…) is registered individually with the
+    same fade engine, so paragraphs fade in/out one at a time while scrolling.
+  - **Shared engine (`src/lib/reveal/fade.ts`):** one rAF-throttled scroll
+    listener drives every registered node; content already on screen at load
+    stays opaque; no-JS and reduced motion leave everything static.
   - `SmoothScroll`-style glide and `SettleSnap`-style idle nudges are gone.
 - **Reduced motion:** no stack fading (plain lists), no cue/trail-arrow
   animation, scene renders on scroll only; reveals static and visible.
@@ -269,6 +277,20 @@ Icon buttons are 44px circles.
   (cream panels, plum text, plum primary, teal secondary, amber caution);
   no Signal City cyan/magenta/obsidian remains.
 - **Scroll progress line:** 2px teal→plum gradient at the very top.
+- **Tab sub-header (`Subhead.svelte`, Work / Experience / About / Contact):**
+  the full header (eyebrow, large h1, description, and the Work filter
+  toolbar) sits at the top of the page and scrolls away like ordinary content
+  with a one-time staggered entrance. Once it has scrolled up behind the
+  fixed site header, a slim **fixed overlay bar** fades in under the header
+  (53px with filters on desktop, 49–51px on phones; full-width, frosted
+  `--header-bg`, hairline border, no description) showing only the heading —
+  and, on Work, the filter chips on the right. Because the bar is an overlay
+  and not a shrinking sticky block, nothing below it ever jumps or reflows.
+  Only one copy of the filters is interactive at a time: the bar is
+  `aria-hidden` + non-interactive while off, the in-flow toolbar becomes
+  `inert` + `aria-hidden` while the bar is on; if a filter change shortens
+  the page so the bar hides, focus is handed back to the matching in-flow
+  chip. Without JS the bar never appears (header simply scrolls).
 - **GitHub activity panel (home, between 03 and 04):** cream card titled
   "{total} contributions in the last year" with a 53-week heatmap of rounded
   cells (cream → teal ramp, coral-free), month + Mon/Wed/Fri labels, Less→More

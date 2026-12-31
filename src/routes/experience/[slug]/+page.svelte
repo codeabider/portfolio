@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import RevealProse from '$lib/components/RevealProse.svelte';
   import ArchitectureDiagram from '$lib/components/ArchitectureDiagram.svelte';
   import { renderMarkdown } from '$lib/markdown';
   import { withBase } from '$lib/paths';
@@ -41,9 +42,7 @@
 
   <div class="content">
     <div class="main-col">
-      <Reveal>
-        <div class="prose">{@html bodyHtml}</div>
-      </Reveal>
+      <RevealProse html={bodyHtml} />
 
       {#if study.architecture}
         <Reveal>

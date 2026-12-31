@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import Seo from '$lib/components/Seo.svelte';
   import JourneyScene from '$lib/components/JourneyScene.svelte';
+  import Reveal from '$lib/components/Reveal.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import GitHubActivity from '$lib/components/GitHubActivity.svelte';
   import { profile, projects } from '$lib/content';
@@ -199,7 +200,9 @@
   <!-- GitHub activity: build-time snapshot refreshed by the deploy workflow -->
   <section class="gh" aria-labelledby="gh-title">
     <div class="col">
-      <GitHubActivity />
+      <Reveal stagger>
+        <GitHubActivity />
+      </Reveal>
     </div>
   </section>
 

@@ -379,3 +379,28 @@ untouched); scrolling is finicky/hit-or-miss with trackpad (keyboard is fine)
   crisp snap-in-place), and Reveal fades tuned to the outer ~140px.
 - Docs updated; native wheel/diagonal/touch/keyboard scroll and no-snap-rest
   verified via CDP; full regression re-run.
+
+## Fifth pass — sticky tab sub-headers + consistent scroll fades (2026-12-31)
+
+Owner test notes: (1) GitHub widget should fade like the other cards; (2–6)
+Projects / Experience / About (and Contact for consistency) get a compact
+sticky sub-header under the main header — heading + filters, description hidden
+when stuck — plus smooth, perceptible scroll fade-in for cards from both
+bottom and top; (7) case-study body fades per paragraph/block.
+
+- `src/lib/reveal/fade.ts` extracted as the shared fade engine; `Reveal.svelte`
+  now wraps it; fade band widened to `clamp(160px, 30vh, 280px)` (≈270px at
+  900px tall) for a clearly perceptible fade.
+- `RevealProse.svelte` fades each Markdown block individually; used for the
+  case-study body.
+- `Subhead.svelte`: in-flow header scrolls away naturally; a slim fixed
+  overlay bar (heading + compact filter chips on Work, ~53px desktop /
+  ~49–51px mobile, no description) fades in beneath the site header once the
+  header is scrolled past. Overlay (not a shrinking sticky block) so content
+  never jumps; accessible state switching (`aria-hidden`/`inert`), focus
+  handed back to the in-flow chip if filtering hides the bar; no sticky bar
+  without JS.
+- Home GitHub activity panel wrapped in `<Reveal stagger>`.
+- Verified: sticky bars on all four tabs (desktop + mobile), bar filter click
+  - focus fallback, fade in/out from bottom/top on cards and prose, GH fade,
+    reduced-motion/no-JS fallbacks, 18/18 sweep, BASE_PATH crawl, builds/tests.

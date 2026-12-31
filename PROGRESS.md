@@ -873,3 +873,48 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
   contributions, 12 active days, 42 commits in `codeabider/workout-tracker`,
   refreshed 2026-12-31T10:04Z). Docs updated (`README.md`, `KNOWLEDGE.md`,
   `DEPLOYMENT.md`, `MODEL_HANDOFF.md`).
+
+## Fifth pass — sticky tab sub-headers + consistent scroll fades (2026-12-31)
+
+- Owner test notes: GitHub widget should fade like the cards; Projects,
+  Experience, About (and Contact for consistency) need a compact sticky
+  sub-header under the main header (heading + filters, description hidden when
+  stuck); cards and the experience timeline should fade smoothly in/out from
+  top or bottom; case-study paragraphs should fade block by block.
+- `src/lib/reveal/fade.ts`: shared two-way fade engine extracted from
+  `Reveal.svelte` (one rAF-throttled scroll listener; initial-viewport rule;
+  reversible restore for Back/Forward). `Reveal.svelte` now wraps it (same
+  external API) with the one-shot stagger cascade; fade band widened from
+  clamp(90px, 16vh, 180px) to clamp(160px, 30vh, 280px) → ≈270px at 900px tall
+  for a clearly perceptible fade from the bottom edge and back in from the
+  top edge when scrolling up.
+- `RevealProse.svelte` (new): renders Markdown and registers each direct child
+  block (skips `<hr>`) with the shared engine → per-heading/paragraph/list
+  fade on case-study pages.
+- `Subhead.svelte` (new): in-flow header (eyebrow, large h1, lead, optional
+  extras/compact snippet) with staggered entrance, plus a **fixed overlay
+  bar** that fades in beneath the site header once a sentinel after the header
+  crosses it (IntersectionObserver). The bar shows heading + compact extras
+  (Work: filter chips) with no description; 53px desktop with chips, ~49px
+  without, ~49–51px mobile, 0 overflow. Overlay rather than shrinking sticky
+  block → no layout shift, no scroll-anchoring fights. Accessibility: bar
+  `aria-hidden` + `visibility:hidden` while off; in-flow extras `inert` +
+  `aria-hidden` while the bar is on; SSR ships the bar hidden; no-JS never
+  shows the bar. Projects focus fallback: if filtering hides the bar, focus
+  moves to the matching in-flow chip.
+- Pages: Projects header now `<Subhead eyebrow="01 — Work" title="Projects"
+lead=… compact={filterChips}>` with the toolbar (shared `filterChips`
+  snippet) as children; filters keep working in the bar. Experience, About
+  (`lead={profile.summary}`, `.intro` paragraphs in their own Reveal) and
+  Contact use `<Subhead>`; old intro Reveals removed. Case-study body →
+  `<RevealProse html={bodyHtml} />`. Home GitHub panel wrapped in
+  `<Reveal stagger>`.
+- Verified (CDP): bars on all four tabs desktop/mobile; bar filter click
+  (Frontend keeps bar; RAG hides bar, clamps scroll, focus lands on in-flow
+  RAG chip); card fades 0.16 → 0.65 → 1 entering and 0.32 → 1 re-entering from
+  the top; case-study blocks 0.15 → 0.51 → 1 and fade out at the top; GH panel
+  0.22 → 0.52 → 1; reduced motion (all static, bar still pins), no-JS (bar
+  hidden, header static, chips hidden + note, content visible); check 0/0,
+  lint 0, 17 tests, both builds, BASE_PATH crawl clean, 18/18 sweep clean.
+- Docs updated: `DESIGN.md`, `KNOWLEDGE.md`, `README.md`, `PLAN.md`,
+  `TESTING.md` (T1–T8), `MODEL_HANDOFF.md`.

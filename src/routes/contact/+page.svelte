@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import Subhead from '$lib/components/Subhead.svelte';
   import CopyEmail from '$lib/components/CopyEmail.svelte';
   import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
@@ -14,15 +15,11 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger>
-      <p class="eyebrow">01 — Contact</p>
-      <h1>Say hello.</h1>
-      <p class="lead">
-        The fastest way to reach me is email. I am open to conversations about frontend engineering
-        roles, AI product work, and collaborations — and happy to walk through any project on this
-        site.
-      </p>
-    </Reveal>
+    <Subhead
+      eyebrow="01 — Contact"
+      title="Say hello."
+      lead="The fastest way to reach me is email. I am open to conversations about frontend engineering roles, AI product work, and collaborations — and happy to walk through any project on this site."
+    />
 
     <div class="contact-grid">
       <Reveal stagger>

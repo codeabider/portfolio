@@ -3,7 +3,6 @@
   import { goto } from '$app/navigation';
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
-  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import { projects, projectsByCategory } from '$lib/content';
 
@@ -52,7 +51,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger snap>
+    <Reveal stagger>
       <p class="eyebrow">01 — Work</p>
       <h1>Projects</h1>
       <p class="lead">
@@ -86,11 +85,11 @@
     {#if visible.length > 0}
       <div class="grid">
         {#each visible as project, i (project.slug)}
-          <Reveal stagger snap delay={(i % 2) * 90}><ProjectCard {project} level={2} /></Reveal>
+          <Reveal stagger delay={(i % 2) * 90}><ProjectCard {project} level={2} /></Reveal>
         {/each}
       </div>
     {:else}
-      <Reveal stagger snap>
+      <Reveal stagger>
         <div class="empty card">
           <h2>No projects in this category yet</h2>
           <p>Nothing matches “{active}” right now. Try another filter, or browse everything.</p>
@@ -102,8 +101,6 @@
     {/if}
   </div>
 </section>
-
-<SettleSnap />
 
 <style>
   .first {

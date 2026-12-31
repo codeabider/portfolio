@@ -1,7 +1,6 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
-  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import CopyEmail from '$lib/components/CopyEmail.svelte';
   import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
@@ -15,7 +14,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger snap>
+    <Reveal stagger>
       <p class="eyebrow">01 — Contact</p>
       <h1>Say hello.</h1>
       <p class="lead">
@@ -26,7 +25,7 @@
     </Reveal>
 
     <div class="contact-grid">
-      <Reveal stagger snap>
+      <Reveal stagger>
         <div class="card contact-card">
           <h2>Email</h2>
           <div class="email-row">
@@ -35,7 +34,7 @@
           </div>
         </div>
       </Reveal>
-      <Reveal stagger snap delay={80}>
+      <Reveal stagger delay={80}>
         <div class="card contact-card">
           <h2>Elsewhere</h2>
           <ul class="links">
@@ -52,7 +51,7 @@
           </ul>
         </div>
       </Reveal>
-      <Reveal stagger snap delay={160}>
+      <Reveal stagger delay={160}>
         <div class="card contact-card">
           <h2>Location &amp; background</h2>
           <p>Based in {profile.location}.</p>
@@ -64,7 +63,7 @@
         </div>
       </Reveal>
     </div>
-    <Reveal snap>
+    <Reveal>
       <p class="note">
         I do not publish a phone number or a resume PDF here — the experience pages carry the
         evidence, and I am glad to share a tailored resume on request.
@@ -72,8 +71,6 @@
     </Reveal>
   </div>
 </section>
-
-<SettleSnap />
 
 <style>
   .first {

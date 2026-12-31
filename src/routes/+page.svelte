@@ -6,7 +6,6 @@
   import GitHubActivity from '$lib/components/GitHubActivity.svelte';
   import { profile, projects } from '$lib/content';
   import { withBase } from '$lib/paths';
-  import { installSettleSnap } from '$lib/scroll/snap';
 
   // Frontend-forward first, then applied AI — the positioning, in order.
   const featuredOrder = [
@@ -39,10 +38,10 @@
   }));
 
   // Sections 02 and 03 are "stacks": each step is one viewport tall, its card
-  // (or row of cards) pins in the text column and cross-fades with the next.
-  // When scrolling stops on a half-faded step, the page settles onto the
-  // nearest fully-visible position. Without JS or with reduced motion both
-  // stacks stay plain visible lists (no pinning, no fading, no snapping).
+  // (or row of cards) pins in the text column and cross-fades with the next
+  // as the page scrolls. Scrolling itself stays fully native — this only
+  // reads scroll position to set an opacity. Without JS or with reduced
+  // motion both stacks stay plain visible lists (no pinning, no fading).
   let xpStack: HTMLOListElement | undefined = $state();
   let workStack: HTMLDivElement | undefined = $state();
   onMount(() => {
@@ -61,8 +60,12 @@
       raf = 0;
       const vh = window.innerHeight;
       const mid = vh / 2;
-      const overlap = 0.02 * vh;
-      const fade = 0.08 * vh;
+      // The cross-fade happens in a ~22px band right at the hand-over, so as
+      // you scroll one card holds full opacity until the midpoint and the next
+      // is opaque a few pixels later: it reads as a crisp snap in place, with
+      // native scrolling doing all the moving.
+      const overlap = 0;
+      const fade = 0.025 * vh;
       for (const step of steps) {
         const r = step.getBoundingClientRect();
         const rel = Math.abs(r.top + r.height / 2 - mid);
@@ -73,26 +76,10 @@
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    const stopSnap = installSettleSnap(() => {
-      const vh = window.innerHeight;
-      const mid = vh / 2;
-      let active: { step: HTMLElement; rel: number; rect: DOMRect } | null = null;
-      for (const step of steps) {
-        const rect = step.getBoundingClientRect();
-        const rel = Math.abs(rect.top + rect.height / 2 - mid);
-        if (rel > rect.height / 2) continue;
-        if (!active || rel < active.rel) active = { step, rel, rect };
-      }
-      if (!active) return null;
-      const fade = parseFloat(active.step.style.getPropertyValue('--stack-o') || '1');
-      const target = active.rect.top + window.scrollY + active.rect.height / 2 - mid;
-      return { fade, targets: [target] };
-    });
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
-      stopSnap();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       if (raf) cancelAnimationFrame(raf);

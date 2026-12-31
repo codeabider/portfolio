@@ -48,15 +48,14 @@ src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
-  lib/components/       # Seo, Reveal, SettleSnap, JourneyScene, GitHubActivity,
-                        # CursorRing, ProjectCard, Lightbox, ArchitectureDiagram,
-                        # CopyEmail, SmoothScroll, ScrollProgress, …
+  lib/components/       # Seo, Reveal, JourneyScene, GitHubActivity,
+                        # ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail,
+                        # ScrollProgress, …
   lib/github-activity.ts # generated snapshot of the public GitHub profile
 scripts/
   fetch-github-activity.mjs # build-time refresh of the snapshot (Actions)
   lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
   lib/scene/settings.ts # camera defaults/limits for the Tune scene panel
-  lib/scroll/           # SmoothScroll/settle-snap coordination (bus, snap)
   routes/               # /, /projects, /projects/[slug], /experience,
                         # /experience/[slug], /about, /contact, +error
 static/

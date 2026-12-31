@@ -1,7 +1,6 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
-  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
@@ -14,7 +13,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger snap>
+    <Reveal stagger>
       <p class="eyebrow">01 — About</p>
       <h1>Frontend depth, AI close by.</h1>
       <p class="lead">{profile.summary}</p>
@@ -36,7 +35,7 @@
     </Reveal>
 
     <section class="about-section" aria-labelledby="skills-h">
-      <Reveal stagger snap>
+      <Reveal stagger>
         <h2 id="skills-h">Skills</h2>
         <p class="lead">
           Grouped by what they are for — no percentages, just what I have actually shipped.
@@ -44,7 +43,7 @@
       </Reveal>
       <div class="skills">
         {#each profile.skillGroups as group, i}
-          <Reveal stagger snap delay={(i % 2) * 70}>
+          <Reveal stagger delay={(i % 2) * 70}>
             <article class="card skill-card">
               <h3>{group.title}</h3>
               <ul>
@@ -67,7 +66,7 @@
     </section>
 
     <div class="two-col">
-      <Reveal stagger snap>
+      <Reveal stagger>
         <section aria-labelledby="writing-h">
           <h2 id="writing-h">Writing</h2>
           <ul class="plain">
@@ -88,7 +87,7 @@
           {/if}
         </section>
       </Reveal>
-      <Reveal stagger snap>
+      <Reveal stagger>
         <section aria-labelledby="talks-h">
           <h2 id="talks-h">Talks</h2>
           <ul class="plain">
@@ -112,12 +111,12 @@
     </div>
 
     <section class="about-section education" aria-labelledby="education-h">
-      <Reveal stagger snap>
+      <Reveal stagger>
         <h2 id="education-h">Education</h2>
       </Reveal>
       <div class="edu-list">
         {#each profile.education as edu, i}
-          <Reveal stagger snap delay={i * 80}>
+          <Reveal stagger delay={i * 80}>
             <article class="card edu">
               <h3>{edu.degree}</h3>
               <p>{edu.school}</p>
@@ -128,7 +127,7 @@
       </div>
     </section>
 
-    <Reveal stagger snap>
+    <Reveal stagger>
       <div class="next-step card">
         <div class="next-copy">
           <h2>See the work, or get in touch</h2>
@@ -142,8 +141,6 @@
     </Reveal>
   </div>
 </section>
-
-<SettleSnap />
 
 <style>
   .first {

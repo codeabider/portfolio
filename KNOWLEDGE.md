@@ -31,12 +31,9 @@
   `needsReview` flag).
 - `static/images/projects/<slug>/` — screenshots / original illustrations.
 - `static/` — favicon, og-image, `.nojekyll`.
-- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, JourneyScene, CursorRing, SmoothScroll, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
+- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, JourneyScene, GitHubActivity, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
   - `src/lib/scene/journey.ts` — procedural three.js world (terrain, road ribbon, car, instanced trees/palms/rocks/umbrellas/wildflowers, coastal sea on the right, clouds, fireflies, time-of-day keys) and scroll controller; `createJourney(canvas, stage, { reduced, settings, onReady })` → `{ setSettings, dispose }`.
   - `src/lib/scene/settings.ts` — three-free camera defaults `{ height: 88, back: 28, look: -6, fov: 36, shift: 7 }`, limits, clamping/sanitising (imported by both the scene and `JourneyScene.svelte`, so no three.js in the main chunk).
-  - `src/lib/scroll/bus.ts` + `src/lib/scroll/snap.ts` — `installSettleSnap(resolve)`: idle settle-snap controller (140ms idle, ease-out 240–520ms, cancelled by new wheel/touch/key). `scrollBus.gliding` (SmoothScroll) and `scrollBus.snapping` (snap) keep the two from fighting.
-  - `src/lib/components/SettleSnap.svelte` — used on `/projects/`, `/experience/`, `/about/`, `/contact/`; resolves any visible half-faded `[data-snap]` Reveal chapter at rest by the smallest move (pull in or push out of the fade zone).
-  - `Reveal` now takes `snap?: boolean` (renders `data-snap`).
   - `src/lib/components/JourneyScene.svelte` — fixed `aria-hidden` home stage: inline SVG sunrise poster (always rendered, permanent fallback), canvas, dawn/dusk/night grading layers, stars, sun/moon orbs; lazy `import('$lib/scene/journey')`.
   - Theme lives in `src/app.css` tokens (`:root` day, `:root[data-theme='night']`), toggled in `+layout.svelte`, applied pre-paint by the inline script in `src/app.html` from `localStorage.theme`.
   - Removed in the pastel redesign: `SignalField`, `AutoGallery`, `Parallax` components and the `.snap-gallery`/`.grid-bg`/`.glow`/`.drift` CSS.
@@ -47,7 +44,7 @@
 
 - `/` home (redesign 2026-12-31, second pass): fixed journey scene right on desktop / full-viewport behind on mobile; 01 hero + scroll cue; 02 highlights and 03 featured projects are both pinned stacks (`.stack` + `.stack-step` + `.stack-pin`, `100svh` steps, sticky pins at 24vh / 16vh, shared `--stack-o` cross-fade; 03 = two rows of two cards); 04 AI list; 05 contact panel; `.site-footer.is-home` left-column footer on desktop and transparent on mobile. Without JS/reduced motion both stacks are plain lists.
 - Experience cards show descending indices (`04 / 04` → `01 / 04`) and a trail (dots + "Next ↓ Company" / "End of the road"). A fixed "Tune scene" panel (icon-only on phones) edits the camera live and persists `localStorage['journey-settings']`.
-- Work / Experience / About / Contact all use `<Reveal stagger snap>` for intros and per-card chapters (same init cascade + scroll fades) plus `<SettleSnap />`.
+- Work / Experience / About / Contact all use `<Reveal stagger>` for intros and per-card chapters (same init cascade + scroll-linked fade).
 
 ## Key decisions
 
@@ -58,6 +55,7 @@
 - Real screenshots for deployed apps; original abstract illustrations for
   local-only AI projects (clearly labelled).
 - Professional case studies stay resume-grounded and flagged `needsReview`.
+- Scrolling is **native**: `SmoothScroll` (wheel glide), the idle settle-snap (`bus.ts`/`snap.ts`/`SettleSnap.svelte`), the Reveal `snap` prop and the custom cursor (`CursorRing.svelte`) were removed after the owner reported trackpad scrolling as finicky and the pointer as buggy. Nothing calls `preventDefault()` on wheel/touch, nothing writes `window.scrollTo` outside explicit user-driven UI (lightbox lock, in-page anchors/SvelteKit). Scroll-linked visuals (scene, stack `--stack-o` cross-fade, Reveal fades) only read scroll on rAF-throttled listeners. The stack hand-over completes within ±0.025 viewport; Reveal fades over `clamp(90px, 16vh, 180px)` at each edge.
 - Day-default pastel design with an opt-in night theme (owner brief): all colour goes through semantic CSS tokens, so inner pages picked up the new palette without layout/behaviour changes.
 - Real-time 3D scene (three.js) rather than a decorative canvas: the owner asked for a low-poly top-view car journey with a scroll-driven day cycle. It is lazy-loaded, procedural (no model assets), and always backed by an inline SVG poster for no-JS, WebGL failure and reduced-motion-before-load.
 - Home scroll progress (`scrollY / (scrollHeight − innerHeight)`) drives scene progress linearly: car position on the arc-length route, lighting keys, CSS grading vars and sun/moon arcs. Reduced motion renders the scene only on scroll (no ambient rAF loop).
@@ -103,8 +101,6 @@
 ## Second-pass gotchas (2026-12-31)
 
 - Never statically import `$lib/scene/journey` or `$lib/scene/settings` values from `journey.ts`; import defaults/sanitisers from `$lib/scene/settings` and the controller type with `import type`.
-- Snap + glide coordination: SmoothScroll ignores scroll events while `scrollBus.snapping`; when a new wheel starts it must resync `lastSetY = window.scrollY` (fixed) or the first scroll event after a snap cancels the glide.
-- `installSettleSnap` only runs when scrolling is at rest and neither gliding nor touching; it never reschedules itself after its own animation, so there are no snap loops. On home it resolves the active stack step (center nearest viewport centre, `--stack-o` < 0.985) to the step centred position; on inner pages it resolves the highest-opacity visible ghost (0.025 < opacity < 0.985) to the nearer of "fully in" or "fully out".
 - Section 03's rows stay 2-up on mobile with compact card overrides (`.work-grid :global(.project-card ...)`) and `white-space: normal` on `.badge`; measured pin height 619/612px < 844px viewport.
 - `seaEdgeX(z)` gates the shoreline in from the right between z −350 and −430 and then runs `15 + 1.8 sin(0.07 z)`; `d = seaEdgeX(z) − x` is "distance inland". Route tail ends at (1, −520); camera pans right by `shift` via `smooth(0.62, 0.9, p)`.
 - Camera aspect adaptation: `camK = clamp(0.92 / aspect, 1, 1.9)` raises the camera on narrow stages; when `aspect < 0.8` the camera aims behind the car (`pz − look·camK·1.45`) so it rides in the top band above mobile copy.

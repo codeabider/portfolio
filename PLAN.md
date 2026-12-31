@@ -360,3 +360,22 @@ beds — keep the layout and unboxed scene, adopt colours/fonts/scene tones).
 - Section 03 stays two-up on phones with compact card styles so a row fits
   one viewport; no horizontal scroller.
 - `static/og-image.png` is still the old-world card (owner follow-up).
+
+## Fourth pass — simplify scrolling + default pointer (2026-12-31)
+
+Owner: pointer looks buggy → restore the default OS pointer (selection colour
+untouched); scrolling is finicky/hit-or-miss with trackpad (keyboard is fine)
+→ simplify, consistent and snappy, check touch too.
+
+- Removed the custom cursor (`CursorRing.svelte` + `--cursor-*` tokens).
+- Removed the inertial wheel glide (`SmoothScroll.svelte`) — scrolling is
+  100% native for wheel/trackpad (including diagonal gestures and momentum),
+  touch, keyboard, scrollbar and zoom; nothing calls `preventDefault()` on
+  wheel/touch or drives `scrollTo` on the user's behalf.
+- Removed the idle settle-snap system (`snap.ts`, `bus.ts`, `SettleSnap.svelte`,
+  Reveal `snap` prop, `installSettleSnap` usage on home and the four tab
+  pages). Scroll-linked visuals stay passive: scene progress, stack
+  `--stack-o` cross-fade (now a ~±0.025 viewport hand-over that reads as a
+  crisp snap-in-place), and Reveal fades tuned to the outer ~140px.
+- Docs updated; native wheel/diagonal/touch/keyboard scroll and no-snap-rest
+  verified via CDP; full regression re-run.

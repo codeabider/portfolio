@@ -33,7 +33,7 @@ shift 7` in `src/lib/scene/settings.ts`), "Tune scene" panel with five
     - `781da43` — SmoothScroll `lastSetY` resync after snaps, second-pass QA
       and docs (`DESIGN.md`, `README.md`, `PRODUCT.md`, `KNOWLEDGE.md`,
       `PLAN.md`, `TESTING.md` Q1–Q10, `PROGRESS.md`).
-  - Third pass (owner follow-up, 2026-12-31), final commit on the branch:
+  - Third pass (owner follow-up, 2026-12-31) — `42f34a1`:
     - GitHub activity panel — `scripts/fetch-github-activity.mjs` writes
       `src/lib/github-activity.ts` (369 days, 81 contributions, 40 commits in
       `workout-tracker`, recent events) and `GitHubActivity.svelte` renders it
@@ -46,14 +46,28 @@ shift 7` in `src/lib/scene/settings.ts`), "Tune scene" panel with five
       after adding clips.
     - Docs updated (`DEPLOYMENT.md`, `README.md`, `DESIGN.md`, `KNOWLEDGE.md`,
       `PLAN.md`, `TESTING.md` G1–G7, `PROGRESS.md`).
+  - Fourth pass (owner follow-up, 2026-12-31), final commit on the branch:
+    - Removed the custom cursor (`CursorRing.svelte`, `--cursor-*` tokens) —
+      default OS pointer restored, `::selection` untouched.
+    - Removed ALL JS scroll interception/writing: `SmoothScroll.svelte`
+      (wheel glide), `SettleSnap.svelte`, `src/lib/scroll/{snap,bus}.ts`,
+      Reveal `snap` prop, `installSettleSnap` on home and `<SettleSnap />` on
+      the four tab pages. Scrolling is native everywhere (wheel, trackpad
+      momentum/diagonal gestures, touch, keyboard, scrollbar).
+    - Kept passive scroll-linked visuals: scene progress, stack `--stack-o`
+      cross-fade (hand-over within ±0.025 viewport → crisp snap-in-place with
+      no scroll movement), Reveal fades now `clamp(90px, 16vh, 180px)`.
+    - Docs updated (DESIGN Motion & scroll rewritten, KNOWLEDGE, README,
+      PLAN, TESTING S1–S5, PROGRESS).
 - Final evidence: check 0/0, 17 tests, lint 0, both builds green, BASE_PATH
   crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed, 18/18 route×viewport
-  sweep clean, snap/trail/tuner/animation/GitHub-panel probes in `TESTING.md`
-  Q1–Q10 and G1–G7.
+  sweep clean, native-scroll + fallback + panel probes in `TESTING.md`
+  Q1–Q10, G1–G7 and S1–S5.
 
 ## Current task
 
-None — third pass (GitHub panel, video slot, docs) delivered on the branch.
+None — fourth pass (native scrolling, default pointer, docs) delivered on the
+branch.
 Next human steps: review, merge `feat/pastel-journey-redesign` → `main`, push
 to GitHub, set Settings → Pages → Source = GitHub Actions once (see
 `DEPLOYMENT.md`); after that every push to `main` deploys and the daily cron
@@ -80,8 +94,10 @@ refreshes the GitHub snapshot. Do not push/deploy without explicit approval.
 - Deploy workflow was not executed here (no remote); it is validated by static
   review, `npm ci --dry-run` and local runs of the snapshot script.
 - Accepted quirks: three logs one caught `console.error` when WebGL is
-  unavailable (poster still renders); settle snaps need JS (no-JS shows the
-  plain static stacks/lists); tuner overrides live in localStorage per device.
+  unavailable (poster still renders); stack fading needs JS (no-JS/reduced
+  motion show plain static lists); tuner overrides live in localStorage per
+  device; resting exactly on a stack boundary (±~22px) can leave the hand-over
+  partially faded until the next scroll — accepted with native scrolling.
 
 ## How to verify
 

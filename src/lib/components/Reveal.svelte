@@ -5,9 +5,8 @@
   let {
     children,
     delay = 0,
-    stagger = false,
-    snap = false
-  }: { children: Snippet; delay?: number; stagger?: boolean; snap?: boolean } = $props();
+    stagger = false
+  }: { children: Snippet; delay?: number; stagger?: boolean } = $props();
   let el: HTMLElement | undefined = $state();
 
   // Shared rAF loop: every Reveal's opacity/transform is derived from its
@@ -25,7 +24,9 @@
   function updateNode(node: HTMLElement) {
     const vh = window.innerHeight;
     const rect = node.getBoundingClientRect();
-    const fade = Math.min(320, Math.max(140, vh * 0.3));
+    // A tight edge band: content fades over the last ~140px of entering and
+    // leaving, so most of the viewport is always fully opaque.
+    const fade = Math.min(180, Math.max(90, vh * 0.16));
     // Decide once per node: content already on screen when the page loads
     // (or restored mid-page) is fully opaque — it never "fades in", so the
     // first viewport is never half-dimmed and visible text never sits below
@@ -145,7 +146,6 @@
 <div
   bind:this={el}
   class={stagger ? 'reveal stagger' : 'reveal'}
-  data-snap={snap ? '' : undefined}
   style={`--reveal-delay: ${delay}ms`}
 >
   {@render children()}

@@ -1,7 +1,6 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
-  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import { caseStudies } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
@@ -14,7 +13,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger snap>
+    <Reveal stagger>
       <p class="eyebrow">01 — Experience</p>
       <h1>Professional experience</h1>
       <p class="lead">
@@ -27,7 +26,7 @@
     <ol class="timeline">
       {#each caseStudies as study}
         <li>
-          <Reveal stagger snap>
+          <Reveal stagger>
             <article class="role-card">
               <div class="role-head">
                 <div class="role-title">
@@ -53,7 +52,7 @@
       {/each}
     </ol>
 
-    <Reveal stagger snap>
+    <Reveal stagger>
       <div class="teaser card">
         <h2>Writing &amp; talks</h2>
         <p>
@@ -65,8 +64,6 @@
     </Reveal>
   </div>
 </section>
-
-<SettleSnap />
 
 <style>
   .first {

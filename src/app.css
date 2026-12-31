@@ -42,9 +42,6 @@
   --ambient-b: rgba(214, 205, 245, 0.42);
   --ambient-c: rgba(196, 235, 225, 0.42);
   --grain-opacity: 0.035;
-  --cursor-ring: rgba(74, 34, 85, 0.55);
-  --cursor-ring-hover: rgba(233, 131, 108, 0.18);
-  --cursor-dot: #d9634c;
   /* Pastel surfaces also reused by the scene poster and decorative pieces. */
   --pastel-peach: #ffd9c2;
   --pastel-rose: #f8c8c6;
@@ -110,9 +107,6 @@
   --ambient-b: rgba(160, 130, 235, 0.2);
   --ambient-c: rgba(120, 200, 200, 0.12);
   --grain-opacity: 0.05;
-  --cursor-ring: rgba(134, 217, 210, 0.6);
-  --cursor-ring-hover: rgba(246, 206, 142, 0.18);
-  --cursor-dot: #f6ce8e;
   --pastel-peach: #f0b79e;
   --pastel-rose: #e3a6b3;
   --pastel-butter: #efd291;

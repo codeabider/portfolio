@@ -203,27 +203,31 @@ minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
 
 ## Motion & scroll
 
-- **Wheel glide (`SmoothScroll`):** fine pointers, non-reduced-motion only.
-  ~120ms exponential ease; one gesture (wheel events < 200ms apart) can
-  travel at most ~0.85 viewport from where it began, so a single flick never
-  skips sections. Touch, keyboard, scrollbar, zoom, horizontal gestures and
-  the locked lightbox stay native.
-- **Settle snap (`installSettleSnap` + `scrollBus`):** shared idle controller.
-  On home, when scrolling rests with the stack step covering the viewport
-  centre half-faded (< 0.985), it glides to that step's centred position (one
-  card / one row fully visible, never ghosted). On Work, Experience, About
-  and Contact, a resting page with any visible `<Reveal snap>` chapter still
-  half-faded resolves it by the smallest move (pull fully in or push fully
-  out of the fade zone). Idle 140ms, ease-out cubic 240–520ms; never runs
-  during glide/touch/keys; new input cancels it.
-- **Reveal:** scroll-linked two-way fade (+ one-shot child cascade with
-  `stagger`). All four tab pages now share the same init cascade (`stagger`
-  on intros and cards) and per-card scroll fades: Work (intro + toolbar,
-  each card), Experience (intro, each role card, teaser), About (intro,
-  skills header + each skill card, writing, talks, education header + each
-  card, next-step), Contact (intro, each card, note).
-- **Reduced motion:** no glide, no snap, no eager scene animation, no cue or
-  trail-arrow animation, reveals static and visible.
+- **Scrolling is fully native** — wheel, trackpad momentum, diagonal gestures,
+  touch, keyboard (space / arrows / PageUp-Down), scrollbar and pinch-zoom are
+  never intercepted, prevented or re-animated by the site. No JS scroll
+  writing, no scroll snapping, no custom cursor: the browser's default pointer
+  and selection behaviour are left alone (`::selection` stays plum/cream).
+  (Earlier passes tried an inertial wheel glide, idle settle-snaps and a
+  custom cursor ring; all were removed as unreliable/finicky.)
+- **Scroll-linked visuals are passive** — they only read scroll position on a
+  rAF-throttled listener:
+  - **Journey scene** on home: car position + time of day from page progress.
+  - **Pinned stacks (02, 03):** each 100svh step pins its card/row; opacity
+    `--stack-o` holds at 1 until the step's centre reaches the viewport centre
+    and completes the hand-over within ~±0.025 viewport (≈22px) — so scrolling
+    reads as a crisp snap-in-place, and a resting card is opaque unless you
+    stop within that ~22px boundary.
+  - **Reveal:** two-way fade in the outer ~140px of the viewport
+    (`clamp(90px, 16vh, 180px)`) plus a one-shot 70ms-staggered rise for
+    `stagger` children. All four tab pages (Work, Experience, About, Contact)
+    use the same pattern: `stagger` intros and per-card chapters.
+  - `SmoothScroll`-style glide and `SettleSnap`-style idle nudges are gone.
+- **Reduced motion:** no stack fading (plain lists), no cue/trail-arrow
+  animation, scene renders on scroll only; reveals static and visible.
+- **No visible scrollbars:** scrollbars stay hidden by CSS
+  (`scrollbar-width: none`, `::-webkit-scrollbar`); scrolling itself is
+  untouched.
 
 ## Elevation & Depth
 
@@ -264,10 +268,6 @@ Icon buttons are 44px circles.
 - **Illustrations / favicon:** SVG previews use the Butter & Plum palette
   (cream panels, plum text, plum primary, teal secondary, amber caution);
   no Signal City cyan/magenta/obsidian remains.
-- **Cursor ("pastel pebble"):** coral dot inside a trailing plum ring; opens
-  and tints coral on interactive targets, shrinks on press; fine pointers
-  without reduced motion only, starts `display: none` until JS activates it;
-  native cursor always visible.
 - **Scroll progress line:** 2px teal→plum gradient at the very top.
 - **GitHub activity panel (home, between 03 and 04):** cream card titled
   "{total} contributions in the last year" with a 53-week heatmap of rounded
@@ -283,6 +283,8 @@ preload="metadata" poster=…>` markup to drop in 20-second clips from
 
 ## Do's and Don'ts
 
+- Do keep scrolling native and passive — never preventDefault wheel/touch or
+  write scroll position from JS; do keep the default OS pointer and selection.
 - Do keep day (butter-cream) as the default and night (aubergine) as an
   opt-in persisted toggle.
 - Do preserve copy, links and buttons; added copy is limited to the scroll

@@ -826,3 +826,33 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
 - Docs: `DEPLOYMENT.md` (schedule, snapshot step, what Pages can host + limits
   - LFS caveat), `README.md`, `DESIGN.md`, `KNOWLEDGE.md`, `PLAN.md`,
     `TESTING.md` (G1–G7), `MODEL_HANDOFF.md`.
+
+## Fourth pass — simplify scrolling + default pointer (2026-12-31)
+
+- Owner feedback: custom pointer looked buggy → restore the default pointer
+  (leave selection highlight); trackpad scrolling was hit-or-miss/finicky
+  while keyboard worked → simplify, consistent & snappy, check touch.
+- Removed `CursorRing.svelte`, `SmoothScroll.svelte`, `SettleSnap.svelte`,
+  `src/lib/scroll/snap.ts`, `src/lib/scroll/bus.ts`; removed the `snap` prop
+  from `Reveal.svelte`, `<SettleSnap />`/`snap` from the four tab pages and
+  `installSettleSnap` from `+page.svelte`; removed `--cursor-*` tokens from
+  `app.css`; `::selection` untouched.
+- Scrolling is now 100% native: no wheel/touch preventDefault, no glide, no
+  JS snap nudges, no scroll writes outside explicit UI (lightbox lock,
+  SvelteKit/anchor navigation). Passive scroll-linked visuals remain: journey
+  scene progress, stack `--stack-o` cross-fade and Reveal fades.
+- Stack cross-fade hand-over narrowed to ±0.025 viewport (≈±22px at 900px),
+  so a card holds full opacity until the midpoint and the next is opaque a
+  few pixels later — reads as a snap-in-place without moving the scroll.
+  Reveal fade window tightened to `clamp(90px, 16vh, 180px)` so resting cards
+  are opaque except within ~140px of the viewport edge.
+- Verified (CDP): `/about/` wheel events `defaultPrevented: false`, scrollY
+  0 → 180 → 300 (diagonal dx 40/dy 120 included) → 200; PageDown native to 1060. Home wheel 0 → 150 → 300 native; parked at a boundary for 1.2s → no
+  auto-move; `--stack-o` 1 → 0.532 at +12px → 1.000 at +30px. Mobile
+  390×844 touch gestures: 501 → 1404, no jump after 1.5s, active step 1.000.
+  No `.cursor-pebble` in DOM/build, body cursor `auto`. check 0/0, lint 0, 17
+  tests, both builds, BASE_PATH crawl clean, 18/18 sweep clean, reduced /
+  no-JS / WebGL-off fallbacks pass.
+- Docs updated: `DESIGN.md` (Motion & scroll rewritten, cursor bullet
+  removed), `KNOWLEDGE.md`, `README.md`, `PLAN.md`, `TESTING.md` (S1–S5),
+  `MODEL_HANDOFF.md`.

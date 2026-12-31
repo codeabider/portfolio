@@ -5,6 +5,7 @@
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import { profile, projects } from '$lib/content';
   import { withBase } from '$lib/paths';
+  import { installSettleSnap } from '$lib/scroll/snap';
 
   // Frontend-forward first, then applied AI — the positioning, in order.
   const featuredOrder = [
@@ -24,17 +25,36 @@
     return !featuredSlugs.has(slug);
   });
 
-  // Section 02 is a single-card story: each step is one viewport tall, its
-  // card pins in the middle of the text column and cross-fades with the next.
-  // Without JS or with reduced motion the stack stays a plain visible list.
+  // 03 shows the four featured projects two at a time: row 1, then row 2.
+  const workRows: (typeof featured)[] = [];
+  for (let i = 0; i < featured.length; i += 2) workRows.push(featured.slice(i, i + 2));
+  const highlightDots = profile.highlights.map((_, i) => i);
+  const totalHighlights = profile.highlights.length;
+  const totalHighlightsLabel = String(totalHighlights).padStart(2, '0');
+  const highlights = profile.highlights.map((h, i) => ({
+    ...h,
+    num: String(totalHighlights - i).padStart(2, '0'),
+    nextCompany: profile.highlights[i + 1]?.company ?? null
+  }));
+
+  // Sections 02 and 03 are "stacks": each step is one viewport tall, its card
+  // (or row of cards) pins in the text column and cross-fades with the next.
+  // When scrolling stops on a half-faded step, the page settles onto the
+  // nearest fully-visible position. Without JS or with reduced motion both
+  // stacks stay plain visible lists (no pinning, no fading, no snapping).
   let xpStack: HTMLOListElement | undefined = $state();
+  let workStack: HTMLDivElement | undefined = $state();
   onMount(() => {
-    const stack = xpStack;
-    if (!stack) return;
+    const stacks: HTMLElement[] = [];
+    if (xpStack) stacks.push(xpStack);
+    if (workStack) stacks.push(workStack);
+    if (!stacks.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const steps = Array.from(stack.querySelectorAll<HTMLElement>('.xp-step'));
+    const steps = stacks.flatMap((stack) =>
+      Array.from(stack.querySelectorAll<HTMLElement>(':scope > .stack-step'))
+    );
     if (!steps.length) return;
-    stack.classList.add('is-live');
+    for (const stack of stacks) stack.classList.add('is-live');
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -46,21 +66,37 @@
         const r = step.getBoundingClientRect();
         const rel = Math.abs(r.top + r.height / 2 - mid);
         const o = Math.min(1, Math.max(0, (vh / 2 - rel + overlap) / fade));
-        step.style.setProperty('--xp-o', o.toFixed(3));
+        step.style.setProperty('--stack-o', o.toFixed(3));
       }
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const stopSnap = installSettleSnap(() => {
+      const vh = window.innerHeight;
+      const mid = vh / 2;
+      let active: { step: HTMLElement; rel: number; rect: DOMRect } | null = null;
+      for (const step of steps) {
+        const rect = step.getBoundingClientRect();
+        const rel = Math.abs(rect.top + rect.height / 2 - mid);
+        if (rel > rect.height / 2) continue;
+        if (!active || rel < active.rel) active = { step, rel, rect };
+      }
+      if (!active) return null;
+      const fade = parseFloat(active.step.style.getPropertyValue('--stack-o') || '1');
+      const target = active.rect.top + window.scrollY + active.rect.height / 2 - mid;
+      return { fade, targets: [target] };
+    });
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
+      stopSnap();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       if (raf) cancelAnimationFrame(raf);
-      stack.classList.remove('is-live');
-      for (const step of steps) step.style.removeProperty('--xp-o');
+      for (const stack of stacks) stack.classList.remove('is-live');
+      for (const step of steps) step.style.removeProperty('--stack-o');
     };
   });
 </script>
@@ -104,17 +140,14 @@
         <a class="btn" href={withBase('/experience/')}>Full experience timeline</a>
       </p>
     </div>
-    <ol class="xp-stack" bind:this={xpStack}>
-      {#each profile.highlights as highlight, i}
-        <li class="xp-step">
-          <div class="col xp-pin">
+    <ol class="xp-stack stack" bind:this={xpStack}>
+      {#each highlights as highlight, i}
+        <li class="xp-step stack-step">
+          <div class="col xp-pin stack-pin">
             <article class="xp-card">
               <div class="xp-top">
                 <span class="xp-num" aria-hidden="true"
-                  >{String(i + 1).padStart(2, '0')} / {String(profile.highlights.length).padStart(
-                    2,
-                    '0'
-                  )}</span
+                  >{highlight.num} / {totalHighlightsLabel}</span
                 >
                 <p class="t-company">{highlight.company}</p>
               </div>
@@ -122,6 +155,22 @@
               <p>{highlight.body}</p>
               <a class="text-link" href={withBase(highlight.href)}>Case study</a>
             </article>
+            <div class="xp-trail">
+              <span class="trail-dots" aria-hidden="true">
+                {#each highlightDots as j}
+                  <span class="trail-dot {j === i ? 'is-now' : j < i ? 'is-past' : ''}"></span>
+                {/each}
+              </span>
+              <span class="trail-line" aria-hidden="true"></span>
+              {#if highlight.nextCompany}
+                <span class="trail-next"
+                  >Next <span class="trail-arrow" aria-hidden="true">↓</span>
+                  {highlight.nextCompany}</span
+                >
+              {:else}
+                <span class="trail-next">End of the road</span>
+              {/if}
+            </div>
           </div>
         </li>
       {/each}
@@ -138,12 +187,22 @@
           Two frontend-forward builds and two applied-AI systems — scroll for the full set.
         </p>
       </div>
-      <div class="work-grid">
-        {#each featured as project (project.slug)}
-          <ProjectCard {project} />
-        {/each}
-      </div>
-      <p class="more">
+    </div>
+    <div class="work-stack stack" bind:this={workStack}>
+      {#each workRows as row, r (r)}
+        <div class="work-step stack-step">
+          <div class="col work-pin stack-pin">
+            <div class="work-grid">
+              {#each row as project (project.slug)}
+                <ProjectCard {project} />
+              {/each}
+            </div>
+          </div>
+        </div>
+      {/each}
+    </div>
+    <div class="col">
+      <p class="more work-more">
         <a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a>
       </p>
     </div>
@@ -335,9 +394,6 @@
     margin: 0;
     padding: 0;
   }
-  .xp-step + .xp-step .xp-pin {
-    padding-top: 2rem;
-  }
   .xp-card {
     background: linear-gradient(160deg, var(--surface), var(--surface-2));
     border: 1px solid var(--border);
@@ -389,31 +445,100 @@
   .text-link:hover::after {
     transform: translateX(4px);
   }
-  /* JS + no reduced motion only: one pinned card per viewport, cross-fading. */
-  .xp-stack:global(.is-live) .xp-step {
+  .xp-trail {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.7rem;
+    margin-top: 0.95rem;
+    min-height: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .trail-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+  }
+  .trail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+  }
+  .trail-dot.is-past {
+    background: color-mix(in srgb, var(--accent-2) 55%, transparent);
+    border-color: transparent;
+  }
+  .trail-dot.is-now {
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .trail-line {
+    flex: 0 1 30px;
+    height: 0;
+    border-top: 1.5px dashed var(--border-strong);
+  }
+  .trail-next {
+    color: var(--ink-2);
+  }
+  .trail-arrow {
+    display: inline-block;
+    color: var(--accent);
+    animation: trail-bob 1.8s var(--ease-out) infinite;
+  }
+  @keyframes trail-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+  /* JS + no reduced motion only: one pinned step per viewport, cross-fading. */
+  .stack-step + .stack-step {
+    margin-top: 1.25rem;
+  }
+  .stack:global(.is-live) .stack-step {
     height: 100svh;
   }
-  .xp-stack:global(.is-live) .xp-step + .xp-step .xp-pin {
-    padding-top: 0;
+  .stack:global(.is-live) .stack-step + .stack-step {
+    margin-top: 0;
+  }
+  .stack:global(.is-live) .stack-pin {
+    position: sticky;
+    opacity: var(--stack-o, 1);
+    will-change: opacity;
   }
   .xp-stack:global(.is-live) .xp-pin {
-    position: sticky;
-    top: 27vh;
+    top: 24vh;
   }
-  .xp-stack:global(.is-live) .xp-card {
-    opacity: var(--xp-o, 1);
-    will-change: opacity;
+  .work-stack:global(.is-live) .work-pin {
+    top: 16vh;
   }
 
   /* 03 — Featured work */
   .work {
     padding-top: clamp(3.5rem, 9vh, 6rem);
   }
+  .work-stack {
+    margin: 0;
+  }
   .work-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;
     align-items: stretch;
+  }
+  .work-more {
+    margin-top: 0.5rem;
   }
   .work-grid > :global(.project-card) {
     height: 100%;
@@ -571,10 +696,61 @@
       padding: 1.3rem 1.2rem;
     }
     .xp-stack:global(.is-live) .xp-pin {
-      top: 22vh;
+      top: 17vh;
     }
+    .work-stack:global(.is-live) .work-pin {
+      top: 11.5vh;
+    }
+    /* Two compact cards side by side so a whole row fits one phone viewport. */
     .work-grid {
-      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .work-grid :global(.project-card .body) {
+      padding: 0.7rem 0.65rem 0.8rem;
+    }
+    .work-grid :global(.project-card .card-meta) {
+      font-size: 0.68rem;
+      gap: 0.15rem 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    .work-grid :global(.project-card .card-title) {
+      font-size: 1.02rem;
+      line-height: 1.12;
+      margin-bottom: 0.4rem;
+    }
+    .work-grid :global(.project-card .desc) {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin-bottom: 0.6rem;
+    }
+    .work-grid :global(.project-card .tags) {
+      gap: 0.25rem;
+      margin-bottom: 0.55rem;
+    }
+    .work-grid :global(.project-card .tag) {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.42rem;
+    }
+    .work-grid :global(.project-card .status-strip) {
+      font-size: 0.72rem;
+      gap: 0.3rem 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+    .work-grid :global(.project-card .badge) {
+      font-size: 0.7rem;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
+      padding: 0.22rem 0.45rem;
+      white-space: normal;
+      max-width: 100%;
+    }
+    .work-grid :global(.project-card .links) {
+      gap: 0.35rem 0.6rem;
+      padding-top: 0.6rem;
+    }
+    .work-grid :global(.project-card .links a),
+    .work-grid :global(.project-card .affordance) {
+      font-size: 0.76rem;
     }
     .ai-row {
       grid-template-columns: 2.2rem minmax(0, 1fr);
@@ -586,7 +762,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cue-dot {
+    .cue-dot,
+    .trail-arrow {
       animation: none;
     }
   }

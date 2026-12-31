@@ -658,3 +658,33 @@ more controlled wheel glide.
   finale with the car on the coastal road, sea filling the right side, moon,
   palms, umbrellas and headlight beams; tuner opens, slider changes persist
   across reload and Reset restores defaults (88/28/−6/36/7); 0 console errors.
+
+### N2 — Home stacks: work rows pinned, settle-snap, descending numbers, trail
+
+- `src/lib/scroll/bus.ts` (`gliding` / `snapping` flags) and
+  `src/lib/scroll/snap.ts` (`installSettleSnap`): shared idle settle-snap —
+  when scrolling rests with the element owning the viewport centre half-faded
+  (< 0.985), animate (ease-out cubic, 240–520ms) to its nearest fully-visible
+  position; never runs while the wheel glide, touch or keys are active; any
+  new wheel/touch/key cancels it; no loops (the settled position has
+  opacity 1). `SmoothScroll` marks glide state and ignores scroll events
+  while a snap owns the position.
+- `+page.svelte`: one generic stack controller drives both `.xp-stack` and
+  `.work-stack` (100svh steps, sticky pins, `--stack-o` cross-fade);
+  03 now renders `workRows` = two pinned steps of two cards each, followed by
+  the "Browse all 8 projects" button in normal flow. Experience numbering is
+  descending (`04 / 04` → `01 / 04`) with order unchanged. Each XP card gained
+  a trail: progress dots (now/past/upcoming), dashed line and
+  "Next ↓ {next company}" (last card: "End of the road") with a gentle bobbing
+  arrow. Mobile keeps two compact cards side by side (86vw, wrapping badges) so
+  a row fits one phone viewport.
+- Glide tuning (owner note 8, part 1): wheel time constant 200ms → 120ms and
+  a lead cap of ~0.85 viewport per input burst so one flick cannot skip
+  sections.
+- Verified (CDP 1440×900): page 8910px; XP steps at 1293/2193/3093/3993; work
+  steps 5198/6098 (pins 575/670px tall); one step at opacity 1.000 at a time;
+  snap test: scrolled to the mid-fade boundary (y 2654, ops 0.103/0.397) →
+  settled at y 3093 with ops (0, 0, 1.000, 0); work boundary y 5659 → settled
+  y 6098 op 1.000. Mobile 390×844: work pins 619/612px < 844 viewport, 2 cols
+  of 163px cards, 0 overflow, snap settles (596 → 6023, op 1.000). check 0/0,
+  lint 0, build green, 0 console errors.

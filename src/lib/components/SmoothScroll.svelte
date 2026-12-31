@@ -1,9 +1,14 @@
 <script lang="ts">
+  import { scrollBus } from '$lib/scroll/bus';
+
   // Inertial wheel glide: wheel/trackpad input is animated with eased momentum
   // instead of hard wheel jumps, so long pages feel continuous. Everything
   // else stays native — touch panning, keyboard scrolling, scrollbar drags,
   // anchor jumps and programmatic (SvelteKit) scrolls are never intercepted,
   // and the whole effect is skipped for coarse pointers and reduced motion.
+  // Tuned light: a ~120ms time constant and a cap on how far one burst of
+  // wheel input can lead the page (~0.85 viewport), so a single flick never
+  // skips whole sections.
   $effect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,17 +35,18 @@
       const dt = last ? Math.min(64, time - last) : 16.7;
       last = time;
       const remaining = targetY - posY;
-      // Exponential approach (~200ms time constant): a clearly floaty glide
-      // that still lands precisely. The last few px snap onto the target so
-      // the tail never stalls below one device pixel per frame.
+      // Exponential approach (~120ms time constant): responsive and smooth,
+      // landing precisely. The last few px snap onto the target so the tail
+      // never stalls below one device pixel per frame.
       if (Math.abs(remaining) < 0.5) {
         animating = false;
+        scrollBus.gliding = false;
         last = 0;
         posY = targetY;
         window.scrollTo({ top: targetY, behavior: 'instant' });
         return;
       }
-      posY = Math.abs(remaining) < 5 ? targetY : posY + remaining * (1 - Math.exp(-dt / 200));
+      posY = Math.abs(remaining) < 5 ? targetY : posY + remaining * (1 - Math.exp(-dt / 120));
       lastSetY = Math.round(posY);
       window.scrollTo({ top: lastSetY, behavior: 'instant' });
       raf = requestAnimationFrame(frame);
@@ -49,6 +55,7 @@
     const begin = () => {
       if (!animating) {
         animating = true;
+        scrollBus.gliding = true;
         last = 0;
         raf = requestAnimationFrame(frame);
       }
@@ -56,6 +63,7 @@
 
     const stopHere = () => {
       animating = false;
+      scrollBus.gliding = false;
       last = 0;
       if (raf) {
         cancelAnimationFrame(raf);
@@ -83,12 +91,19 @@
         posY = window.scrollY;
         targetY = posY;
       }
-      // Momentum accumulates on the target, not on the lagging position.
-      targetY = clamp(targetY + dy);
+      // Momentum accumulates on the target, not on the lagging position, but
+      // one burst of input can only lead the current position by ~0.85 of a
+      // viewport so a single flick never skips several sections.
+      const maxLead = Math.max(320, window.innerHeight * 0.85);
+      const from = window.scrollY;
+      targetY = Math.min(Math.max(targetY + dy, from - maxLead), from + maxLead);
+      targetY = clamp(targetY);
       begin();
     };
 
     const onScroll = () => {
+      // A settle-snap animation owns the scroll position right now: ignore it.
+      if (scrollBus.snapping) return;
       // Follow external scrolling instead of fighting it: scrollbar drags,
       // keyboard, anchor jumps and SvelteKit navigation.
       if (!animating) {

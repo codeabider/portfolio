@@ -1,72 +1,117 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  let ring: HTMLDivElement | undefined = $state();
+  // "Pastel pebble": a soft iris ring trails the pointer while a smaller
+  // terracotta dot sits just inside it. On interactive elements the ring
+  // opens up and tints; the native cursor is always kept.
+  let root: HTMLDivElement | undefined = $state();
+  let dot: HTMLSpanElement | undefined = $state();
+  let hover = $state(false);
+  let active = $state(false);
 
   onMount(() => {
-    const node = ring;
-    if (!node) return;
-    // Safe only on fine pointers without reduced motion. Native cursor stays.
-    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      node.style.display = 'none';
+    const wrap = root;
+    const inner = dot;
+    if (!wrap || !inner) return;
+    if (
+      !window.matchMedia('(pointer: fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      wrap.style.display = 'none';
       return;
     }
     let x = -100;
     let y = -100;
+    let dx = -100;
+    let dy = -100;
     let tx = -100;
     let ty = -100;
     let raf = 0;
-    let hover = false;
     const loop = () => {
-      x += (tx - x) * 0.2;
-      y += (ty - y) * 0.2;
-      node.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${hover ? 1.6 : 1})`;
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      dx += (tx - dx) * 0.42;
+      dy += (ty - dy) * 0.42;
+      wrap.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${active ? 0.8 : hover ? 1.75 : 1})`;
+      inner.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${active ? 1.5 : hover ? 0.55 : 1})`;
       raf = requestAnimationFrame(loop);
     };
     const onMove = (e: PointerEvent) => {
       tx = e.clientX;
       ty = e.clientY;
-      hover = !!(e.target as HTMLElement)?.closest?.('a, button, input, select, [role="button"], summary');
+      active = e.buttons > 0;
+      hover = !!(e.target as HTMLElement)?.closest?.(
+        'a, button, input, select, summary, label, [role="button"], [role="slider"]'
+      );
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') active = true;
+    };
+    const onUp = () => {
+      active = false;
     };
     const onLeave = () => {
-      x = -100;
-      y = -100;
+      x = dx = tx = -100;
+      y = dy = ty = -100;
     };
     document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerdown', onDown, { passive: true });
+    document.addEventListener('pointerup', onUp, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('pointerup', onUp);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
   });
 </script>
 
-<div bind:this={ring} class="cursor-ring" aria-hidden="true"></div>
+<div bind:this={root} class="cursor-pebble {hover ? 'is-hover' : ''} {active ? 'is-active' : ''}" aria-hidden="true">
+  <span class="cursor-ring"></span>
+  <span bind:this={dot} class="cursor-dot"></span>
+</div>
 
 <style>
-  .cursor-ring {
+  .cursor-pebble {
     position: fixed;
     top: 0;
     left: 0;
     z-index: 200;
-    width: 34px;
-    height: 34px;
-    border: 1.5px solid rgba(47, 230, 255, 0.75);
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cursor-ring,
+  .cursor-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
     border-radius: 50%;
     pointer-events: none;
-    /* Small magenta centre dot, offset+blur free: plain ring, no halo */
-    box-shadow: inset 0 0 0 4px rgba(5, 7, 13, 0.35);
-    opacity: 0.9;
   }
-  @media (pointer: coarse) {
-    .cursor-ring {
-      display: none;
-    }
+  .cursor-ring {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--cursor-ring);
+    background: transparent;
+    transition:
+      background-color 0.25s var(--ease-out),
+      border-color 0.25s var(--ease-out);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .cursor-ring {
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--cursor-dot);
+    will-change: transform;
+  }
+  .cursor-pebble.is-hover .cursor-ring {
+    background: var(--cursor-ring-hover);
+    border-color: var(--cursor-dot);
+  }
+  @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor-pebble {
       display: none;
     }
   }

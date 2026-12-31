@@ -99,7 +99,7 @@
   .project-card:has(.title-link:focus-visible) {
     border-color: var(--accent);
     box-shadow:
-      0 0 0 3px rgba(47, 230, 255, 0.32),
+      0 0 0 3px var(--focus-ring),
       var(--shadow);
   }
   .body {

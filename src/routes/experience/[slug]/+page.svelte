@@ -107,7 +107,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 0.7rem;
-    border: 1px dashed rgba(255, 180, 84, 0.55);
+    border: 1px dashed var(--warn-border);
     border-radius: var(--radius-sm);
     padding: 0.7rem 1rem;
     color: var(--ink-2);

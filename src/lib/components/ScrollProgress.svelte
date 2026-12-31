@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Thin cyan scroll-progress line across the very top of the viewport.
+  // Thin pastel scroll-progress line across the very top of the viewport.
   // Purely positional (no animation), updated on rAF from scroll/resize;
   // hidden when the page does not scroll (e.g. the 404).
   $effect(() => {
@@ -36,8 +36,8 @@
     right: 0;
     height: 2px;
     z-index: 60;
-    background: var(--accent);
-    box-shadow: 0 0 12px rgba(47, 230, 255, 0.45);
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    box-shadow: 0 0 10px var(--focus-ring);
     transform: scaleX(0);
     transform-origin: 0 50%;
     pointer-events: none;

@@ -2,15 +2,16 @@
   import '../app.css';
   import { base } from '$app/paths';
   import { page } from '$app/stores';
+  import { onMount, type Snippet } from 'svelte';
   import { profile } from '$lib/content';
   import CursorRing from '$lib/components/CursorRing.svelte';
   import SmoothScroll from '$lib/components/SmoothScroll.svelte';
   import ScrollProgress from '$lib/components/ScrollProgress.svelte';
-  import type { Snippet } from 'svelte';
 
   let { children }: { children: Snippet } = $props();
   let menuOpen = $state(false);
   let menuButton: HTMLButtonElement | undefined = $state();
+  let night = $state(false);
 
   function isCurrent(href: string): boolean {
     const pathname = $page.url.pathname;
@@ -23,6 +24,25 @@
     { label: 'About', href: `${base}/about/` },
     { label: 'Contact', href: `${base}/contact/` }
   ];
+
+  onMount(() => {
+    night = document.documentElement.dataset.theme === 'night';
+  });
+
+  function toggleTheme() {
+    night = !night;
+    const root = document.documentElement;
+    if (night) root.dataset.theme = 'night';
+    else delete root.dataset.theme;
+    try {
+      localStorage.setItem('theme', night ? 'night' : 'day');
+    } catch {
+      /* storage unavailable: the toggle still works for this page view */
+    }
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', night ? '#16152b' : '#fbf5ec');
+  }
 
   function closeMenu(returnFocus = true) {
     menuOpen = false;
@@ -57,6 +77,24 @@
         <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
       {/each}
     </nav>
+    <button
+      type="button"
+      class="theme-btn"
+      onclick={toggleTheme}
+      aria-label={night ? 'Switch to day theme' : 'Switch to night theme'}
+      title={night ? 'Switch to day theme' : 'Switch to night theme'}
+    >
+      {#if night}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+        </svg>
+      {:else}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
+        </svg>
+      {/if}
+    </button>
     <button
       bind:this={menuButton}
       type="button"
@@ -113,10 +151,11 @@
     inset: 0 0 auto 0;
     z-index: 50;
     height: var(--header-h);
-    background: rgba(5, 7, 13, 0.82);
+    background: var(--header-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
+    transition: background-color var(--dur-2) var(--ease-out);
   }
   .site-header.menu-open {
     height: auto;
@@ -125,7 +164,7 @@
     height: var(--header-h);
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.4rem;
   }
   .wordmark {
     display: inline-flex;
@@ -135,8 +174,9 @@
     min-width: 2.75rem;
     text-decoration: none;
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
   }
   .monogram {
     position: relative;
@@ -145,12 +185,14 @@
     justify-content: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 10px;
-    background: var(--accent);
-    color: var(--accent-ink);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--pastel-peach), var(--pastel-lilac));
+    color: var(--on-pastel);
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px rgba(46, 42, 63, 0.08);
   }
   .monogram-dot {
     position: absolute;
@@ -159,7 +201,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent-2);
+    background: var(--accent);
   }
   .desktop-nav {
     margin-left: auto;
@@ -172,8 +214,8 @@
     align-items: center;
     min-height: 2.75rem;
     text-decoration: none;
-    font-size: 1rem;
-    font-weight: 550;
+    font-size: 0.98rem;
+    font-weight: 500;
     color: var(--ink-2);
     padding: 0;
   }
@@ -182,8 +224,9 @@
     position: absolute;
     left: 0;
     right: 100%;
-    bottom: 0;
+    bottom: 4px;
     height: 2px;
+    border-radius: 2px;
     background: var(--accent);
     transition: right var(--dur-2) var(--ease-out);
   }
@@ -198,25 +241,40 @@
   .desktop-nav a[aria-current='page'] {
     color: var(--accent);
   }
+  .theme-btn,
   .menu-btn {
-    display: none;
-    margin-left: auto;
     width: 44px;
     height: 44px;
     min-width: 44px;
     min-height: 44px;
+    flex: none;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: rgba(16, 26, 48, 0.6);
+    background: var(--control-bg);
     color: var(--ink);
     cursor: pointer;
     align-items: center;
     justify-content: center;
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) var(--ease-out);
+  }
+  .theme-btn {
+    display: inline-flex;
+  }
+  .theme-btn:hover,
+  .menu-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .menu-btn {
+    display: none;
   }
   .mobile-nav {
     display: none;
     border-top: 1px solid var(--border);
-    background: rgba(5, 7, 13, 0.97);
+    background: var(--mobile-nav-bg);
     padding: 0.75rem 0 1.25rem;
   }
   .mobile-nav a {
@@ -226,17 +284,23 @@
     padding: 0.8rem 0;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.45rem;
+    font-weight: 560;
+    letter-spacing: -0.015em;
   }
   .mobile-nav a[aria-current='page'] {
     color: var(--accent);
   }
   @media (max-width: 720px) {
+    .header-inner {
+      gap: 0.6rem;
+    }
     .desktop-nav,
     .name {
       display: none;
+    }
+    .theme-btn {
+      margin-left: auto;
     }
     .menu-btn {
       display: inline-flex;
@@ -269,8 +333,9 @@
     margin-top: var(--space-6);
     padding: var(--space-5) 0 var(--space-6);
     position: relative;
-    z-index: 1;
+    z-index: 2;
     background: var(--bg-2);
+    transition: background-color var(--dur-2) var(--ease-out);
   }
   .footer-inner {
     display: flex;
@@ -280,9 +345,9 @@
   }
   .footer-name {
     font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.6rem;
+    font-weight: 560;
+    letter-spacing: -0.015em;
     color: var(--ink);
     margin: 0;
   }

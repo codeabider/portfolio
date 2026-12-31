@@ -272,7 +272,7 @@
   }
   .main-preview:hover {
     border-color: var(--accent);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--shadow-lift);
   }
   .main-preview:focus-visible {
     border-radius: var(--radius);
@@ -297,8 +297,8 @@
     font-size: 0.8125rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink);
-    background: rgba(5, 7, 13, 0.74);
+    color: var(--overlay-ink);
+    background: var(--overlay-bg);
     backdrop-filter: blur(8px);
     border: 1px solid var(--border-strong);
     padding: 0.4rem 0.7rem;
@@ -306,8 +306,8 @@
     pointer-events: none;
   }
   .main-preview:hover .zoom {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--overlay-ink);
+    color: var(--overlay-ink);
   }
   .thumbs {
     display: flex;

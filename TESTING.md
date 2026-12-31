@@ -131,8 +131,8 @@ records the scenarios checked for each redesign milestone.
 | ID | Scenario | Expected | Status |
 |---|---|---|---|
 | P1 | Automated suite (M1–M4) | `npm run check` 0/0, `npm run test` 17 pass, `npm run lint` exit 0, `npm run build` + `BASE_PATH=/portfolio npm run build` green, crawl clean | not run |
-| P2 | Day theme inner pages (1440×900, 390×844) | `/experience/`, `/about/`, `/contact/`, `/projects/`, a project, a case study, 404 render with pastel light palette, no overflow, 1 H1 | not run |
-| P3 | Night toggle | Toggle switches `data-theme="night"`, persists in localStorage across routes and reload, no flash on reload, `aria-pressed`/label updates, scene not broken | not run |
+| P2 | Day theme inner pages (1440×900, 390×844) | `/experience/`, `/about/`, `/contact/`, `/projects/`, a project, a case study, 404 render with pastel light palette, no overflow, 1 H1 | Pass (M1, 2026-12-31) — 8 routes day + night at 1440×900, About/Experience day + Contact night at 390×844: `scrollWidth == innerWidth`, 1 H1, body bg `rgb(251,245,236)` day / `rgb(22,21,43)` night, Fraunces applied; screenshots reviewed |
+| P3 | Night toggle | Toggle switches `data-theme="night"`, persists in localStorage across routes and reload, no flash on reload, label updates, scene not broken | Pass for shell (M1) — click sets `data-theme=night`, localStorage `night`, label "Switch to day theme", meta `#16152b`; survives client nav to `/contact/` and reload (script sets attribute pre-paint); OS dark preference ignored (stays day). Scene check pending M2 |
 | P4 | Cursor | Fine pointer: custom ring/dot follows and grows on links; hidden on coarse pointer and reduced motion; native cursor kept | not run |
 | P5 | 3D scene render (M2) | Canvas present on home at 1440 & 390 with non-blank pixels; no console errors; scene pauses when tab hidden | not run |
 | P6 | Scene journey | Scroll 0 / 25 / 50 / 75 / 100% shows car advancing along the route, sunrise → day → sunset → night, country → forest → beach; ending is night beach | not run |
@@ -140,5 +140,5 @@ records the scenarios checked for each redesign milestone.
 | P8 | Home structure | 01 hero + scroll cue, 02 one experience in view at a time (all 4 reachable), 03 two cards per row, 04 list, 05 contact, footer; all original links/labels still present | not run |
 | P9 | Home responsive | 1440×900 and 390×844: scene right / centred, text overlaps scene slightly on desktop, ~70% centred copy on mobile, no horizontal overflow, readable contrast | not run |
 | P10 | Inner-page scroll behaviour unchanged | SmoothScroll glide + Reveal two-way fade still work on `/experience/`, `/about/`, `/contact/` | not run |
-| P11 | No hardcoded old palette | No `#2fe6ff`/`#ff4fd8`/`#05070d` outside tokens/poster; lightbox, diagram, chips, cards use tokens | not run |
+| P11 | No hardcoded old palette | No `#2fe6ff`/`#ff4fd8`/`#05070d` outside tokens/poster; lightbox, diagram, chips, cards use tokens | Partial (M1) — grep clean in all components/routes except `SignalField.svelte` and `routes/+page.svelte` (both replaced in M2/M3) |
 | P12 | Self-review + remediation | Findings recorded; one remediation pass; re-check | not run |

@@ -164,7 +164,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(5, 7, 13, 0.9);
+    background: var(--backdrop);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -209,7 +209,7 @@
     justify-content: center;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: rgba(16, 26, 48, 0.6);
+    background: var(--control-bg);
     color: var(--ink);
     cursor: pointer;
     transition:

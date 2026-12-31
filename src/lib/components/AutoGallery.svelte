@@ -135,7 +135,7 @@
     justify-content: center;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
-    background: rgba(16, 26, 48, 0.7);
+    background: var(--control-bg);
     color: var(--ink);
     cursor: pointer;
     transition:

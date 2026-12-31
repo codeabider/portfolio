@@ -59,7 +59,7 @@
   }
   .node.accent {
     border-color: var(--accent);
-    box-shadow: inset 0 0 0 1px rgba(47, 230, 255, 0.22);
+    box-shadow: inset 0 0 0 1px var(--focus-ring);
   }
   .node-label {
     font-weight: 600;

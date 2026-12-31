@@ -114,7 +114,7 @@
     padding: 0.55rem 1.2rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: rgba(16, 26, 48, 0.5);
+    background: var(--control-bg);
     color: var(--ink-2);
     font: inherit;
     font-size: 0.9rem;

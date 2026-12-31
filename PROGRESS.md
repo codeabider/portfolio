@@ -473,3 +473,29 @@
   straggler findings. `measure align`/`optical` not re-run (motion-only).
 - Commits: `feat: smooth glide scrolling and scroll-story motion` (a8dca91)
   and the follow-up checkpoint commit (see git log).
+
+## Pastel Journey M1 — Design foundation (2026-12-31, branch `feat/pastel-journey-redesign`)
+
+- Branch cut from `main` at `9425bfe`; planned in `0f724f7` (+ `three`,
+  `@fontsource-variable/fraunces` installed as dev deps for Vite bundling).
+- `app.css`: day-default "Pastel Journey" tokens (warm cream `#fbf5ec`,
+  terracotta accent `#b4503a`, iris `#6d5ba8`, pastel peach/rose/butter/mint/
+  sky/lilac/sand) + `:root[data-theme='night']` override set; Fraunces Variable
+  display, Inter body, JetBrains Mono labels; contrast checked ≥4.5:1 for all
+  text/accent pairs in both themes.
+- `app.html`: Space Grotesk `@font-face` removed (static/fonts deleted),
+  pre-paint theme bootstrap from `localStorage.theme`, theme-color updated.
+- `+layout.svelte`: theme toggle (🌙/☀️ SVG, 44px, label reflects action),
+  persists + navigates; header/monogram/nav/footer restyled via tokens.
+- `CursorRing.svelte`: new "pastel pebble" pointer — trailing iris ring +
+  inner terracotta dot, opens/tints on interactive targets, shrinks on press;
+  hidden for coarse pointers and reduced motion; native cursor kept.
+- Hardcoded Signal City colours replaced with tokens in `ScrollProgress`,
+  `Lightbox`, `ArchitectureDiagram`, `AutoGallery`, `ProjectCard`,
+  `projects/+page`, `projects/[slug]/+page`, `experience/[slug]/+page`.
+- Verified (CDP, build served on 4173): day/night screenshots of About,
+  Contact, Experience, Projects, project detail, case study, 404 at 1440×900
+  and mobile 390×844 day/night — 0 horizontal overflow, 1 H1 each; toggle
+  day→night sets `data-theme=night` + localStorage + label + theme-color,
+  survives client nav and reload; Fraunces renders; check 0/0, 17 tests, lint
+  0, build green.

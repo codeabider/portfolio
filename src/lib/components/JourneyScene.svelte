@@ -1,0 +1,307 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import type { JourneyController } from '$lib/scene/journey';
+
+  // Fixed, decorative backdrop for the home page. The three.js world is
+  // loaded lazily and fades in over the static poster; without JavaScript,
+  // with reduced motion before load, or if WebGL is unavailable, the poster
+  // is the permanent, useful composition.
+  let stage: HTMLDivElement | undefined = $state();
+  let canvas: HTMLCanvasElement | undefined = $state();
+  let live = $state(false);
+
+  onMount(() => {
+    const st = stage;
+    const cv = canvas;
+    if (!st || !cv) return;
+    let controller: JourneyController | undefined;
+    let cancelled = false;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      live = false;
+      controller?.dispose();
+      controller = undefined;
+    };
+    cv.addEventListener('webglcontextlost', onLost);
+    // Defer the three.js chunk so the hero paints first.
+    const timer = window.setTimeout(async () => {
+      try {
+        const mod = await import('$lib/scene/journey');
+        if (cancelled) return;
+        controller = mod.createJourney(cv, st, {
+          reduced,
+          onReady: () => {
+            if (!cancelled) live = true;
+          }
+        });
+      } catch {
+        /* No WebGL / chunk failed: the poster stays. */
+      }
+    }, 80);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      cv.removeEventListener('webglcontextlost', onLost);
+      controller?.dispose();
+    };
+  });
+</script>
+
+<div class="journey-stage {live ? 'is-live' : ''}" bind:this={stage} aria-hidden="true">
+  <div class="poster">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="pj-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd7c2" />
+          <stop offset="0.5" stop-color="#ffe9d5" />
+          <stop offset="1" stop-color="#f8e4c8" />
+        </linearGradient>
+        <linearGradient id="pj-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fd0d8" />
+          <stop offset="1" stop-color="#bcece3" />
+        </linearGradient>
+      </defs>
+      <rect width="600" height="600" fill="url(#pj-bg)" />
+      <!-- Sea + foam at the top of the frame -->
+      <path d="M0 0 H600 V118 C480 140 380 100 250 122 C160 136 70 112 0 132 Z" fill="url(#pj-sea)" />
+      <path d="M0 122 C70 104 160 128 250 114 C380 94 480 132 600 110 V140 C480 160 380 124 250 144 C160 158 70 134 0 150 Z" fill="#a8e4de" opacity="0.7" />
+      <path d="M0 132 C70 116 160 142 250 128 C380 108 480 146 600 126 V168 C470 186 380 148 250 170 C160 186 70 160 0 178 Z" fill="#f8e8cd" />
+      <!-- Patchwork fields -->
+      <path d="M0 190 L162 158 L238 292 L0 322 Z" fill="#f3d998" />
+      <path d="M162 158 L392 128 L498 238 L238 292 Z" fill="#c2e3c7" />
+      <path d="M392 128 L600 150 L600 322 L498 238 Z" fill="#f3c4d0" />
+      <path d="M0 322 L238 292 L318 452 L0 498 Z" fill="#d9c9f1" />
+      <path d="M498 238 L600 322 L600 502 L424 456 Z" fill="#a9d69c" />
+      <path d="M318 452 L424 456 L600 502 L534 600 L250 600 Z" fill="#b5dba5" />
+      <path d="M238 292 L498 238 L424 456 L318 452 Z" fill="#a0d093" />
+      <!-- Trees -->
+      <g>
+        <rect x="64" y="228" width="6" height="18" rx="2" fill="#b98a6c" />
+        <circle cx="67" cy="214" r="20" fill="#8fca9b" />
+        <circle cx="50" cy="196" r="12" fill="#f3b6c9" />
+        <rect x="478" y="196" width="6" height="18" rx="2" fill="#b98a6c" />
+        <circle cx="481" cy="182" r="18" fill="#6fb892" />
+        <polygon points="548,214 568,258 528,258" fill="#7cc49c" />
+        <rect x="544" y="256" width="8" height="14" rx="2" fill="#b98a6c" />
+        <polygon points="30,352 52,400 8,400" fill="#79c29b" />
+        <rect x="25" y="398" width="9" height="14" rx="2" fill="#b98a6c" />
+        <polygon points="88,360 108,404 68,404" fill="#8ad0a8" />
+        <circle cx="420" cy="332" r="17" fill="#eac5f0" />
+        <rect x="417" y="344" width="6" height="15" rx="2" fill="#b98a6c" />
+        <circle cx="474" cy="392" r="21" fill="#9dd4a8" />
+        <circle cx="520" cy="428" r="15" fill="#7cc49c" />
+        <polygon points="540,462 560,506 520,506" fill="#6fb892" />
+        <circle cx="446" cy="516" r="18" fill="#f7cfbe" />
+        <circle cx="62" cy="478" r="16" fill="#8fca9b" />
+        <circle cx="104" cy="522" r="22" fill="#84c193" />
+        <circle cx="192" cy="548" r="14" fill="#f3b6c9" />
+      </g>
+      <!-- Winding country road -->
+      <path
+        d="M330 640 C312 548 196 520 236 430 C270 352 404 372 380 276 C360 194 260 182 336 96"
+        fill="none"
+        stroke="#cfc8dd"
+        stroke-width="52"
+        stroke-linecap="round"
+      />
+      <path
+        d="M330 640 C312 548 196 520 236 430 C270 352 404 372 380 276 C360 194 260 182 336 96"
+        fill="none"
+        stroke="#ffe7a3"
+        stroke-width="3.5"
+        stroke-dasharray="18 16"
+        stroke-linecap="round"
+      />
+      <!-- Car, top view, parked at the start of the journey -->
+      <g transform="translate(304 508) rotate(6)">
+        <ellipse cx="6" cy="10" rx="36" ry="60" fill="#2b2447" opacity="0.16" />
+        <rect x="-33" y="-44" width="10" height="24" rx="4" fill="#39344e" />
+        <rect x="23" y="-44" width="10" height="24" rx="4" fill="#39344e" />
+        <rect x="-33" y="22" width="10" height="24" rx="4" fill="#39344e" />
+        <rect x="23" y="22" width="10" height="24" rx="4" fill="#39344e" />
+        <rect x="-31" y="-60" width="62" height="120" rx="17" fill="#f0816b" />
+        <rect x="-22" y="-64" width="18" height="10" rx="4" fill="#ffe9a8" />
+        <rect x="4" y="-64" width="18" height="10" rx="4" fill="#ffe9a8" />
+        <rect x="-22" y="55" width="18" height="9" rx="4" fill="#f26d7d" />
+        <rect x="4" y="55" width="18" height="9" rx="4" fill="#f26d7d" />
+        <rect x="-6" y="-60" width="12" height="34" rx="4" fill="#fff3e2" />
+        <rect x="-23" y="-19" width="46" height="50" rx="11" fill="#3f3959" />
+        <rect x="-17" y="-13" width="34" height="38" rx="8" fill="#fff3e2" />
+        <rect x="-5" y="-13" width="10" height="38" fill="#f0816b" />
+        <rect x="-25" y="62" width="50" height="9" rx="4" fill="#fff3e2" />
+      </g>
+      <!-- Soft sun -->
+      <circle cx="118" cy="84" r="30" fill="#fff3d2" opacity="0.95" />
+      <circle cx="118" cy="84" r="52" fill="#ffe0a6" opacity="0.28" />
+    </svg>
+  </div>
+  <canvas bind:this={canvas} class="webgl"></canvas>
+  <div class="grade grade-dawn"></div>
+  <div class="grade grade-dusk"></div>
+  <div class="grade grade-night"></div>
+  <div class="stars"></div>
+  <div class="orb orb-sun"></div>
+  <div class="orb orb-moon"></div>
+  <div class="veil"></div>
+</div>
+
+<style>
+  .journey-stage {
+    --dawn: 1;
+    --dusk: 0;
+    --night: 0;
+    --sun-x: 14%;
+    --sun-y: 60%;
+    --sun-o: 1;
+    --moon-x: 73%;
+    --moon-y: 25%;
+    --moon-o: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 58vw;
+    height: 100vh;
+    height: 100svh;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #f6d8cc;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 13%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 13%);
+    isolation: isolate;
+  }
+  .poster,
+  .poster svg,
+  .webgl,
+  .grade,
+  .stars,
+  .veil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .poster svg {
+    display: block;
+  }
+  .webgl {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-out);
+  }
+  .journey-stage.is-live .webgl {
+    opacity: 1;
+  }
+  .grade {
+    pointer-events: none;
+  }
+  .grade-dawn {
+    opacity: var(--dawn);
+    background: linear-gradient(155deg, rgba(255, 164, 140, 0.55) 0%, rgba(255, 206, 158, 0.34) 40%, transparent 74%);
+    mix-blend-mode: soft-light;
+  }
+  .grade-dusk {
+    opacity: var(--dusk);
+    background: linear-gradient(205deg, rgba(255, 128, 112, 0.55) 0%, rgba(188, 120, 226, 0.42) 50%, transparent 84%);
+    mix-blend-mode: soft-light;
+  }
+  .grade-night {
+    opacity: var(--night);
+    background: linear-gradient(180deg, rgba(30, 26, 104, 0.62) 0%, rgba(44, 34, 118, 0.4) 55%, rgba(30, 22, 92, 0.56) 100%);
+    mix-blend-mode: multiply;
+  }
+  .stars {
+    opacity: var(--night);
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 14%, #fff8e8, transparent),
+      radial-gradient(1.3px 1.3px at 24% 8%, #f3ecff, transparent),
+      radial-gradient(1.8px 1.8px at 33% 22%, #fff8e8, transparent),
+      radial-gradient(1.2px 1.2px at 45% 11%, #ffe9d2, transparent),
+      radial-gradient(1.6px 1.6px at 56% 26%, #f3ecff, transparent),
+      radial-gradient(1.3px 1.3px at 64% 7%, #fff8e8, transparent),
+      radial-gradient(1.9px 1.9px at 76% 18%, #fff8e8, transparent),
+      radial-gradient(1.3px 1.3px at 84% 9%, #ffe9d2, transparent),
+      radial-gradient(1.7px 1.7px at 91% 28%, #f3ecff, transparent),
+      radial-gradient(1.4px 1.4px at 8% 36%, #f3ecff, transparent),
+      radial-gradient(1.6px 1.6px at 19% 44%, #fff8e8, transparent),
+      radial-gradient(1.2px 1.2px at 38% 39%, #ffe9d2, transparent),
+      radial-gradient(1.5px 1.5px at 52% 46%, #fff8e8, transparent),
+      radial-gradient(1.3px 1.3px at 66% 38%, #f3ecff, transparent),
+      radial-gradient(1.8px 1.8px at 80% 44%, #fff8e8, transparent),
+      radial-gradient(1.3px 1.3px at 93% 40%, #ffe9d2, transparent),
+      radial-gradient(1.4px 1.4px at 5% 62%, #fff8e8, transparent),
+      radial-gradient(1.2px 1.2px at 28% 58%, #f3ecff, transparent);
+    background-repeat: no-repeat;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .orb-sun {
+    left: var(--sun-x);
+    top: var(--sun-y);
+    width: clamp(64px, 8.5vw, 112px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: var(--sun-o);
+    background: radial-gradient(circle, #fff6dc 0 36%, #ffe1a8 37% 64%, rgba(255, 198, 152, 0.75) 65% 100%);
+    box-shadow:
+      0 0 36px 12px rgba(255, 216, 170, 0.6),
+      0 0 110px 46px rgba(255, 194, 148, 0.36);
+  }
+  .orb-moon {
+    left: var(--moon-x);
+    top: var(--moon-y);
+    width: clamp(44px, 6vw, 80px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: var(--moon-o);
+    background: radial-gradient(circle at 38% 36%, #fffaf0 0 52%, #efe7ff 53% 100%);
+    box-shadow:
+      0 0 28px 9px rgba(208, 198, 255, 0.5),
+      0 0 96px 40px rgba(152, 142, 255, 0.24);
+  }
+  .orb-moon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 66% 40%, rgba(168, 158, 226, 0.36) 0 15%, transparent 16%),
+      radial-gradient(circle at 42% 68%, rgba(168, 158, 226, 0.3) 0 10%, transparent 11%),
+      radial-gradient(circle at 60% 72%, rgba(168, 158, 226, 0.24) 0 7%, transparent 8%);
+  }
+  .veil {
+    display: none;
+    pointer-events: none;
+  }
+  @media (max-width: 900px) {
+    .journey-stage {
+      left: 0;
+      right: 0;
+      width: 100vw;
+      height: 100svh;
+      -webkit-mask-image: none;
+      mask-image: none;
+      background: transparent;
+    }
+    .poster,
+    .grade,
+    .stars {
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 72%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 72%);
+    }
+    .webgl {
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 74%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 74%);
+    }
+    .veil {
+      display: block;
+      background: linear-gradient(180deg, transparent 0%, transparent 36%, var(--bg) 66%, var(--bg) 100%);
+      transition: background-color var(--dur-2) var(--ease-out);
+    }
+  }
+</style>

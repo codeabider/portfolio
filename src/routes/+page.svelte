@@ -1,7 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
-  import SignalField from '$lib/components/SignalField.svelte';
+  import JourneyScene from '$lib/components/JourneyScene.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import AutoGallery from '$lib/components/AutoGallery.svelte';
   import Parallax from '$lib/components/Parallax.svelte';
@@ -25,7 +25,7 @@
 <Seo title={`${profile.name} — ${profile.role}`} description={profile.positioning} path="/" />
 
 <section class="hero grid-bg">
-  <SignalField />
+  <JourneyScene />
   <Parallax range={10}>
     <div class="glow hero-glow" aria-hidden="true"></div>
   </Parallax>

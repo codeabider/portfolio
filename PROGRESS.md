@@ -499,3 +499,31 @@
   day→night sets `data-theme=night` + localStorage + label + theme-color,
   survives client nav and reload; Fraunces renders; check 0/0, 17 tests, lint
   0, build green.
+
+## Pastel Journey M2 — 3D journey scene (2026-12-31)
+
+- `src/lib/scene/journey.ts`: procedural three.js low-poly world (no external
+  assets): faceted terrain with country quilt fields → forest → wildflower
+  hills → sand beach → sea; winding road ribbon with lines and centre dashes
+  ending on a beach lookout pad; low-poly coral car (roof stripe, glass,
+  wheels, headlights, taillights, night headlight beams); instanced pines,
+  round/blossom trees, rocks, palms (instanced trunks + fronds), beach
+  umbrellas + towels, hay bales; drifting multi-puff clouds with ground
+  shadows; animated low-poly sea swell; night fireflies. Camera rides 44
+  units above the road, 15 behind, looking 4 ahead.
+- Time-of-day keys over page scroll progress: sunrise → day → golden day →
+  sunset → dusk → night, driving hemisphere + directional light, background,
+  beam/firefly opacity, cloud colour, plus CSS vars (`--dawn`, `--dusk`,
+  `--night`, sun/moon arc) for DOM grading, stars, sun and moon orbs.
+- `JourneyScene.svelte`: fixed stage (58vw right on desktop with left
+  feather mask; full-viewport on ≤900px), lazy dynamic `import()` of the
+  scene chunk (~143 KB gzip `three`) after first paint, inline SVG sunrise
+  poster shown until live / for no-JS / on WebGL failure or context loss,
+  reduced motion renders on scroll only (no ambient loop).
+- Verified (CDP 1440×900 on the built site, old home still wrapping it):
+  `is-live` reached, 0 console errors; stage frames at scroll 0/30/50/68/80/
+  90/100% show car advancing, country → forest → wildflower hills → coast,
+  sunrise → sunset → moonlit night; fixed two road ribbon/dash/pad windings
+  found by screenshot (faces were culled) and handled; beams narrowed; night
+  lights raised; check 0/0, lint 0, build green.
+- SignalField (canvas hero) is superseded by the scene and removed from home.

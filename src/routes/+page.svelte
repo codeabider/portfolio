@@ -3,6 +3,7 @@
   import Seo from '$lib/components/Seo.svelte';
   import JourneyScene from '$lib/components/JourneyScene.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
+  import GitHubActivity from '$lib/components/GitHubActivity.svelte';
   import { profile, projects } from '$lib/content';
   import { withBase } from '$lib/paths';
   import { installSettleSnap } from '$lib/scroll/snap';
@@ -205,6 +206,13 @@
       <p class="more work-more">
         <a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a>
       </p>
+    </div>
+  </section>
+
+  <!-- GitHub activity: build-time snapshot refreshed by the deploy workflow -->
+  <section class="gh" aria-labelledby="gh-title">
+    <div class="col">
+      <GitHubActivity />
     </div>
   </section>
 
@@ -553,6 +561,11 @@
     font-size: 0.93rem;
   }
 
+  /* GitHub activity */
+  .gh {
+    padding: clamp(1.25rem, 4vh, 2.5rem) 0 clamp(0.5rem, 2vh, 1.25rem);
+  }
+
   /* 04 — AI, applied */
   .ai {
     padding-top: clamp(3.5rem, 9vh, 6rem);
@@ -627,7 +640,8 @@
       padding-left: 15vw;
       padding-right: 15vw;
     }
-    .work .col {
+    .work .col,
+    .gh .col {
       padding-left: 7vw;
       padding-right: 7vw;
     }

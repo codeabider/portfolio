@@ -269,6 +269,17 @@ Icon buttons are 44px circles.
   without reduced motion only, starts `display: none` until JS activates it;
   native cursor always visible.
 - **Scroll progress line:** 2px teal→plum gradient at the very top.
+- **GitHub activity panel (home, between 03 and 04):** cream card titled
+  "{total} contributions in the last year" with a 53-week heatmap of rounded
+  cells (cream → teal ramp, coral-free), month + Mon/Wed/Fri labels, Less→More
+  legend, "Created N commits in M repositories · last 30 days" with teal→plum
+  bars per repo, a short recent-activity list with coral dots, a
+  "github.com/codeabider ↗" pill and a snapshot-date footnote. Rendered from
+  the build-time `src/lib/github-activity.ts` snapshot — no runtime requests.
+- **Project-card video slot (commented):** a `TODO(video previews)` block in
+  `ProjectCard.svelte` shows the exact `<video autoplay muted loop playsinline
+preload="metadata" poster=…>` markup to drop in 20-second clips from
+  `static/videos/projects/` (same 16:10 frame, `object-fit: cover`).
 
 ## Do's and Don'ts
 

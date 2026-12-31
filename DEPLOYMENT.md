@@ -5,12 +5,23 @@ Target: `https://codeabider.github.io/portfolio/` (project site, repo
 
 ## How it works
 
-`.github/workflows/deploy.yml` runs on pushes to `main` (or manual dispatch):
+`.github/workflows/deploy.yml` runs on pushes to `main`, on a daily schedule
+(`cron: '17 4 * * *'`, UTC) and on manual dispatch:
 
 1. `npm ci`
-2. `npm run check`, `npm run test`, `npm run lint`
-3. `BASE_PATH=/portfolio npm run build` → `build/`
-4. Uploads `build/` as a Pages artifact and deploys it.
+2. `node scripts/fetch-github-activity.mjs` — refreshes the public GitHub
+   activity snapshot for the home-page contributions panel (`GITHUB_TOKEN` is
+   passed only to raise the API rate limit; `continue-on-error`, and the
+   script itself keeps the previous snapshot and exits 0 if GitHub is
+   unreachable or rate-limits)
+3. `npm run check`, `npm run test`, `npm run lint`
+4. `BASE_PATH=/portfolio npm run build` → `build/`
+5. Uploads `build/` as a Pages artifact and deploys it.
+
+Scheduled runs use the workflow on the **default branch** (`main`), so merge
+to `main` before expecting the daily refresh. GitHub disables scheduled
+workflows in repositories with no activity for 60 days — any push re-enables
+them, and pushes deploy a fresh snapshot anyway.
 
 All routes are prerendered; unknown paths serve `build/404.html` (the
 Svelte not-found page) — GitHub Pages handles this automatically for a
@@ -24,6 +35,22 @@ Svelte not-found page) — GitHub Pages handles this automatically for a
 3. Push to `main` (or run the workflow manually from the Actions tab).
 4. Verify `https://codeabider.github.io/portfolio/`, a deep link
    (`/portfolio/projects/magical-companion/`), and an unknown path.
+
+## What GitHub Pages can host (and limits)
+
+- Everything here is static (prerendered HTML, CSS, JS, fonts, images, JSON-in-
+  TS snapshot, optional MP4 clips) — Pages serves it all; there is no server,
+  database or runtime API call.
+- Page weight: the first-load JS/CSS is small; `three.js` (~145 KB gzip) is a
+  lazy chunk loaded after first paint; fonts are self-hosted (~150 KB total).
+- Soft limits: published site ≤ 1 GB (recommended), ≤ 100 GB bandwidth/month,
+  ≤ 10 builds/hour; hard file limit 100 MB per file on push. **Git LFS is not
+  supported for Pages** — commit video/image assets as normal files.
+- 20-second muted screen recordings compressed to 720p–1080p H.264 are
+  typically 1–4 MB each; eight of them plus the current assets stay far below
+  every limit. See `static/videos/projects/README.md` for the ffmpeg recipe.
+- The build step is ~10 s and the deploy job is a single Pages action; both
+  fit GitHub Actions free minutes for public repositories.
 
 ## Local subpath verification
 
@@ -53,6 +80,8 @@ effectively informational — harmless, but do not rely on it for SEO control.
 ## Pre-publish checklist
 
 - [ ] `npm run check && npm run test && npm run lint && npm run build` green
+- [ ] `node scripts/fetch-github-activity.mjs` ran (or the committed snapshot is recent)
+- [ ] Videos, if enabled, are committed in `static/videos/projects/` (not LFS) and compressed
 - [ ] Case studies reviewed (`needsReview` cleared where approved)
 - [ ] No phone number, resume PDF, or private files in `build/`
 - [ ] Screenshots/illustrations labelled correctly

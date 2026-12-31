@@ -335,6 +335,20 @@ beds — keep the layout and unboxed scene, adopt colours/fonts/scene tones).
   (`lastSetY` resync after a snap), full checks, BASE_PATH crawl, 18-combo
   sweep, fallbacks, docs.
 
+### Third pass — GitHub history + video slot (2026-12-31)
+
+- **G1 — GitHub activity panel** ✅: build-time snapshot script
+  (`scripts/fetch-github-activity.mjs` → `src/lib/github-activity.ts`),
+  `GitHubActivity.svelte` rendered on home between 03 and 04 (contribution
+  heatmap, stats, "Created N commits in M repositories" bars, recent activity,
+  snapshot date), workflow refresh step + daily `schedule` cron.
+- **G2 — Video preview slot** ✅: commented `TODO(video previews)` `<video>`
+  block in `ProjectCard.svelte`, `static/videos/projects/` drop-in directory
+  with README + `.gitkeep`, `.preview :global(video)` CSS ready.
+- **G3 — Hosting answer + docs** ✅: `DEPLOYMENT.md` updated (static-only
+  fit, Pages limits, LFS caveat, schedule caveat), README/KNOWLEDGE/TESTING/
+  PROGRESS/MODEL_HANDOFF updated, full QA re-run.
+
 ### Second-pass scope decisions
 
 - Sea sits to the right of the **coastal leg** (the finale); the earlier

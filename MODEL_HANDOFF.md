@@ -30,18 +30,34 @@ shift 7` in `src/lib/scene/settings.ts`), "Tune scene" panel with five
       golden sand, coral car, ~190 wildflower clusters along the road, violet
       night grade), recoloured poster / SVG previews / favicon, icon-only
       mobile tuner.
-    - Final commit (this one) — SmoothScroll `lastSetY` resync after snaps,
-      second-pass QA and docs (`DESIGN.md`, `README.md`, `PRODUCT.md`,
-      `KNOWLEDGE.md`, `PLAN.md`, `TESTING.md` Q1–Q10, `PROGRESS.md`).
+    - `781da43` — SmoothScroll `lastSetY` resync after snaps, second-pass QA
+      and docs (`DESIGN.md`, `README.md`, `PRODUCT.md`, `KNOWLEDGE.md`,
+      `PLAN.md`, `TESTING.md` Q1–Q10, `PROGRESS.md`).
+  - Third pass (owner follow-up, 2026-12-31), final commit on the branch:
+    - GitHub activity panel — `scripts/fetch-github-activity.mjs` writes
+      `src/lib/github-activity.ts` (369 days, 81 contributions, 40 commits in
+      `workout-tracker`, recent events) and `GitHubActivity.svelte` renders it
+      on home between 03 and 04; `.github/workflows/deploy.yml` gained a daily
+      `schedule` cron and a refresh step before the checks (push to `main`
+      still builds + deploys under `/portfolio/`).
+    - Video preview slot — commented `TODO(video previews)` `<video>` block in
+      `ProjectCard.svelte` + `static/videos/projects/` (`.gitkeep`, README
+      with naming/ffmpeg/LFS notes); cards unchanged until the owner uncomments
+      after adding clips.
+    - Docs updated (`DEPLOYMENT.md`, `README.md`, `DESIGN.md`, `KNOWLEDGE.md`,
+      `PLAN.md`, `TESTING.md` G1–G7, `PROGRESS.md`).
 - Final evidence: check 0/0, 17 tests, lint 0, both builds green, BASE_PATH
   crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed, 18/18 route×viewport
-  sweep clean, snap/trail/tuner/animation probes in `TESTING.md` Q1–Q10.
+  sweep clean, snap/trail/tuner/animation/GitHub-panel probes in `TESTING.md`
+  Q1–Q10 and G1–G7.
 
 ## Current task
 
-None — second pass delivered on the branch. Next human step: owner glance at
-the Tuner defaults / colours, then merge. Do not push/deploy without explicit
-approval.
+None — third pass (GitHub panel, video slot, docs) delivered on the branch.
+Next human steps: review, merge `feat/pastel-journey-redesign` → `main`, push
+to GitHub, set Settings → Pages → Source = GitHub Actions once (see
+`DEPLOYMENT.md`); after that every push to `main` deploys and the daily cron
+refreshes the GitHub snapshot. Do not push/deploy without explicit approval.
 
 ## Next task (optional follow-ups)
 
@@ -50,12 +66,19 @@ approval.
   defaults, snap feel (headless timing is distorted by software WebGL).
 - If the owner prefers the tuner hidden for visitors, gate the `.scene-tuner`
   markup behind a query flag or build env in `JourneyScene.svelte`.
-- Merge `feat/pastel-journey-redesign` → `main`, then push/Pages when approved.
+- Drop 20s clips into `static/videos/projects/<slug>.mp4` and uncomment the
+  `TODO(video previews)` block in `ProjectCard.svelte` (instructions also in
+  `static/videos/projects/README.md`).
+- First deploy: push to GitHub, enable Pages (GitHub Actions source), confirm
+  the workflow refreshes the snapshot and deploys `/portfolio/`; scheduled
+  runs only start once the workflow is on `main`.
 
 ## Outstanding issues / owner-only items
 
 - `MISSING_INFO.md` items unchanged (case-study approvals, contact posture,
   local-project demos, push + Pages).
+- Deploy workflow was not executed here (no remote); it is validated by static
+  review, `npm ci --dry-run` and local runs of the snapshot script.
 - Accepted quirks: three logs one caught `console.error` when WebGL is
   unavailable (poster still renders); settle snaps need JS (no-JS shows the
   plain static stacks/lists); tuner overrides live in localStorage per device.

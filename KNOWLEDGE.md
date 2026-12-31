@@ -72,8 +72,15 @@
   thank-you-note-threejs (GitHub remote), react-chat-app, etc.
 - GitHub: https://github.com/codeabider.
 
+- `scripts/fetch-github-activity.mjs` → `src/lib/github-activity.ts`: build-time snapshot of the public GitHub profile (contribution calendar from `https://github.com/users/<login>/contributions` HTML — per-day `data-date`/`data-level` + tooltip counts; profile + public events from the REST API; commit counts per recently active repo from `/repos/:owner/:repo/commits?since=`). Rendered by `GitHubActivity.svelte` on home between 03 and 04. No runtime API calls on the page. Workflow runs it before `npm run check` on push/dispatch/daily cron (default branch only), tolerates failure by keeping the committed snapshot.
+- `static/videos/projects/` (+ `.gitkeep`, README) is the drop-in directory for optional 20-second card clips; the `<video>` markup is a commented `TODO(video previews)` block in `ProjectCard.svelte` (and `.preview :global(video)` CSS is already in place).
+
 ## Gotchas
 
+- ESLint rule `svelte/prefer-svelte-reactivity` flags `new Map()` / `new Set()` inside `.svelte` scripts — use plain arrays/objects for non-reactive lookups in components (the node script under `scripts/` is not linted by that rule).
+- `src/lib/github-activity.ts` is generated — don't hand-edit; rerun `node scripts/fetch-github-activity.mjs`. It is a `.ts` module (not JSON) because the repo tsconfig doesn't enable `resolveJsonModule`.
+- The public events API's PushEvent payload no longer includes commit counts (`size`/`commits` missing), so the script counts commits via the per-repo commits endpoint for repos active in the last 30 days (≤5 repos, 1 request each).
+- Mobile heatmap: `.cal-inner` gets `min-width: 560px` inside a horizontal `.cal-scroll`, and onMount jumps to the far right (most recent weeks); desktop is fluid 100%.
 - The three.js chunk is large; keep `import('$lib/scene/journey')` dynamic and do not import `$lib/scene/journey` types at runtime (type-only imports are erased).
 - Svelte prunes CSS selectors it cannot see in markup: runtime classes (`is-live`, `is-on`) must be written as `:global(.is-live)` / `:global(.is-on)` in component styles or they are removed (and `svelte-check` warns). `class:` directives are deprecated in this Svelte version — use class strings.
 - `roadBag.quad` winding matters: faces are culled if wound clockwise viewed from above. Current order: `(p0, p1, p2, p3)` with p0→p1 across the road to the right, p2 along travel.

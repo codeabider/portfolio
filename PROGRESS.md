@@ -787,3 +787,42 @@ build` green; crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed; 18/18
   Outfit, coastal scene + tuner, stacks/trail/snap), `README.md`,
   `PRODUCT.md`, `KNOWLEDGE.md`, `PLAN.md`, `TESTING.md` (Q1–Q10 + review),
   `MODEL_HANDOFF.md`.
+
+## Third pass — GitHub activity panel + video preview slot (2026-12-31)
+
+- `scripts/fetch-github-activity.mjs` (new, no deps): fetches the public
+  contribution calendar (`github.com/users/codeabider/contributions` — 369
+  day cells with level + tooltip count), profile (37 public repos, joined 2016) and public events from the GitHub REST API; counts commits for repos
+  active in the last 30 days via `/repos/:owner/:repo/commits?since=` (the
+  events feed no longer carries commit counts). Writes the typed snapshot
+  `src/lib/github-activity.ts` (generated header, do not edit). Keeps the
+  previous snapshot and exits 0 when GitHub is unreachable/rate-limits
+  (`--strict` opts into failure). Latest local run: 369 days · 81
+  contributions · 40 commits in `codeabider/workout-tracker` · 2 recent
+  activity rows.
+- `.github/workflows/deploy.yml`: added daily `schedule` (`17 4 * * *`) and a
+  `Refresh GitHub activity snapshot` step (before check/test/lint/build, with
+  `GITHUB_TOKEN` and `continue-on-error: true`). Push to `main` still
+  builds + deploys to Pages under `/portfolio/`.
+- `GitHubActivity.svelte` (new) on the home page between 03 and 04:
+  "GitHub — live from the profile" card with "81 contributions in the last
+  year", stats sub-line, 53-week heatmap (teal ramp, month + weekday labels,
+  Less→More legend, per-cell tooltips, aria-label summary), "Created 40
+  commits in 1 repository · last 30 days" with a teal→plum bar, recent
+  activity rows (coral dots ×N counts), "github.com/codeabider ↗" pill and a
+  snapshot-date footnote. Fluid desktop heatmap; on phones the calendar keeps
+  ~9px cells in a horizontal scroller auto-scrolled to the latest weeks.
+- Video slot: `TODO(video previews)` commented `<video autoplay muted loop
+playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
+  (WebM + MP4 sources from `withBase('/videos/projects/<slug>.…')`), matching
+  `.preview :global(video)` CSS, new `static/videos/projects/` directory with
+  `.gitkeep` + README (naming, ffmpeg recipe, size/LFS notes). No clips yet;
+  cards render exactly as before.
+- Verified (CDP): desktop panel 733×583, 371 cells, labels Jan–Dec, 0
+  console errors/overflow; mobile 390×844 heatmap scrolls to Jul–Dec, 0
+  overflow; check 0/0, lint 0, 17 tests, both builds green, BASE_PATH crawl
+  clean, 18/18 sweep clean. `npm ci --dry-run` clean. Workflow not executable
+  here (no remote).
+- Docs: `DEPLOYMENT.md` (schedule, snapshot step, what Pages can host + limits
+  - LFS caveat), `README.md`, `DESIGN.md`, `KNOWLEDGE.md`, `PLAN.md`,
+    `TESTING.md` (G1–G7), `MODEL_HANDOFF.md`.

@@ -13,9 +13,49 @@
 <article class="card project-card">
   <div class="preview">
     {#if preview}
+      <!--
+        TODO(video previews): swap the still illustration/screenshot for a
+        short muted screen-recording clip once the videos are ready.
+
+        1. Drop the clips in `static/videos/projects/` named by project slug,
+           e.g. `static/videos/projects/workout-tracker.mp4` (20s, H.264 MP4,
+           720p–1080p, no audio track needed since it autoplays muted).
+           Optional WebM sibling: `workout-tracker.webm`.
+        2. Uncomment the <video> block below and delete (or keep as a
+           `poster`-only fallback) the <img> right after it. The poster and
+           the no-JS fallback can reuse the existing preview image via
+           `withBase(preview.src)`.
+        3. Add `preload="metadata"` (already set) and keep `muted` +
+           `playsinline` so iOS/Safari autoplay works; `loop` makes the 20s
+           clip repeat while the card is hovered/focused or simply on screen.
+        4. The same snippet works for the large preview on
+           `src/routes/projects/[slug]/+page.svelte`.
+        5. Optional nicety: gate autoplay on
+           `window.matchMedia('(prefers-reduced-motion: reduce)').matches`
+           and leave the poster image showing for reduced-motion visitors.
+      -->
+      <!--
+      <video
+        class="preview-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={withBase(preview.src)}
+        width={preview.width}
+        height={preview.height}
+        aria-label={preview.alt}
+      >
+        <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
+        <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />
+      </video>
+      -->
       <img
         src={withBase(preview.src)}
-        srcset={preview.srcSmall ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w` : undefined}
+        srcset={preview.srcSmall
+          ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w`
+          : undefined}
         sizes="(max-width: 720px) 100vw, 480px"
         width={preview.width}
         height={preview.height}
@@ -31,9 +71,9 @@
       <span>{project.timeframe}</span>
     </div>
     {#if level === 2}
-      <h2 class="card-title"><a class="title-link" href={href}>{project.title}</a></h2>
+      <h2 class="card-title"><a class="title-link" {href}>{project.title}</a></h2>
     {:else}
-      <h3 class="card-title"><a class="title-link" href={href}>{project.title}</a></h3>
+      <h3 class="card-title"><a class="title-link" {href}>{project.title}</a></h3>
     {/if}
     <p class="desc">{project.description}</p>
     <div class="tags" aria-label="Technologies">
@@ -48,10 +88,14 @@
     <div class="links">
       <span class="affordance" aria-hidden="true">View project →</span>
       {#if project.demoUrl}
-        <a class="text-link" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+        <a class="text-link" href={project.demoUrl} target="_blank" rel="noopener noreferrer"
+          >Live demo ↗</a
+        >
       {/if}
       {#if project.repoUrl}
-        <a class="text-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="text-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
       {/if}
     </div>
   </div>
@@ -72,7 +116,8 @@
     background: var(--bg-2);
     flex: none;
   }
-  .preview img {
+  .preview img,
+  .preview :global(video) {
     width: 100%;
     height: 100%;
     object-fit: cover;

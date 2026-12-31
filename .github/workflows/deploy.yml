@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ['main']
+  # Daily refresh of the GitHub activity snapshot. Scheduled runs use the
+  # workflow on the default branch; pushes keep it fresh on every deploy too.
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +28,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Refresh the public GitHub activity snapshot before building so the
+      # home-page contributions panel stays current. The script keeps the
+      # previous snapshot and exits 0 if GitHub is unreachable or rate-limits.
+      - name: Refresh GitHub activity snapshot
+        run: node scripts/fetch-github-activity.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
       - run: npm run check
       - run: npm run test
       - run: npm run lint

@@ -48,9 +48,12 @@ src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
-  lib/components/       # Seo, Reveal, SettleSnap, JourneyScene, CursorRing,
-                        # ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail,
-                        # SmoothScroll, ScrollProgress, …
+  lib/components/       # Seo, Reveal, SettleSnap, JourneyScene, GitHubActivity,
+                        # CursorRing, ProjectCard, Lightbox, ArchitectureDiagram,
+                        # CopyEmail, SmoothScroll, ScrollProgress, …
+  lib/github-activity.ts # generated snapshot of the public GitHub profile
+scripts/
+  fetch-github-activity.mjs # build-time refresh of the snapshot (Actions)
   lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
   lib/scene/settings.ts # camera defaults/limits for the Tune scene panel
   lib/scroll/           # SmoothScroll/settle-snap coordination (bus, snap)
@@ -59,6 +62,7 @@ src/
 static/
   favicon.svg  og-image.png  .nojekyll  robots.txt
   images/projects/<slug>/   # screenshots / original SVG illustrations
+  videos/projects/          # optional 20s preview clips (see README there)
 .github/workflows/deploy.yml  # GitHub Pages (check → test → lint → build → deploy)
 ```
 

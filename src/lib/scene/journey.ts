@@ -586,11 +586,6 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   const shadowGeo = new THREE.CircleGeometry(1, 18);
   const cloudShadowMesh = new THREE.InstancedMesh(shadowGeo, cloudShadowMat, CLOUDS);
   cloudShadowMesh.frustumCulled = false;
-  {
-    const m = new THREE.Matrix4();
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
-    for (let i = 0; i < CLOUDS; i++) m.compose(new THREE.Vector3(0, -50, 0), q, new THREE.Vector3(1, 1, 1)), cloudShadowMesh.setMatrixAt(i, m);
-  }
   scene.add(cloudMesh, cloudShadowMesh);
 
   // ----------------------------------------------------------- fireflies

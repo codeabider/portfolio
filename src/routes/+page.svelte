@@ -213,9 +213,9 @@
     background: linear-gradient(
       90deg,
       var(--bg) 0%,
-      var(--bg) 60%,
-      color-mix(in srgb, var(--bg) 80%, transparent) 82%,
-      transparent 100%
+      var(--bg) 56%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 78%,
+      transparent 94%
     );
   }
   .col {

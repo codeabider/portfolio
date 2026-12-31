@@ -3,12 +3,16 @@
 // is a few KB of code plus three.js. The module is loaded lazily by
 // JourneyScene.svelte and exposes one factory.
 import * as THREE from 'three';
+import { clampSetting, DEFAULT_JOURNEY_SETTINGS, type JourneySettings } from './settings';
 
-const ROUTE_END_Z = -512;
+const ROUTE_END_Z = -520;
 const ROAD_HALF = 2.6;
 const ROAD_LIFT = 0.15;
 const CAR_LIFT = 0.19;
-const SAND_DEPTH = 44;
+// Coastal finale: sea sits to the right (+X) of the road with a sand beach between.
+const COAST_Z = -430;
+const BEACH_INLAND = 30;
+const SEA_BASE_X = 15;
 
 // [x, z] control points, from the country lane to the beach lookout.
 const ROUTE_POINTS: [number, number][] = [
@@ -26,11 +30,11 @@ const ROUTE_POINTS: [number, number][] = [
   [-12, -342],
   [-1, -372],
   [11, -398],
-  [16, -430],
-  [11, -458],
-  [4, -480],
-  [0, -496],
-  [0, ROUTE_END_Z]
+  [10, -424],
+  [4, -444],
+  [1, -466],
+  [0, -490],
+  [1, ROUTE_END_Z]
 ];
 
 // Pastel material palette (faceted lighting does the rest).
@@ -212,8 +216,13 @@ function smooth(e0: number, e1: number, x: number) {
 function clamp01(x: number) {
   return Math.min(1, Math.max(0, x));
 }
-function seaEdge(x: number) {
-  return -526 + 0.12 * x;
+// Shoreline x at a given z: far outside the map north of the hills, sweeping
+// in from the right as the road reaches the coast, then running parallel to
+// the final coastal leg with a gentle wave.
+function seaEdgeX(z: number) {
+  if (z >= -350) return 102;
+  if (z >= COAST_Z) return SEA_BASE_X + 78 * (1 - smooth(-350, COAST_Z, z));
+  return SEA_BASE_X + 1.8 * Math.sin(z * 0.07);
 }
 function roadBase(u: number) {
   return 0.75 + 0.32 * Math.sin(u * 13 + 0.4) + 0.16 * Math.sin(u * 29 + 1.2);
@@ -254,11 +263,17 @@ class TriBag {
 export type JourneyOptions = {
   /** Reduced motion: no ambient animation, render only when progress changes. */
   reduced?: boolean;
+  /** Initial camera settings (defaults to the owner-approved framing). */
+  settings?: JourneySettings;
   /** Called after the first frame has been drawn. */
   onReady?: () => void;
 };
 
-export type JourneyController = { dispose: () => void };
+export type JourneyController = {
+  /** Update camera framing live; values are clamped to the supported ranges. */
+  setSettings: (next: Partial<JourneySettings>) => void;
+  dispose: () => void;
+};
 
 export function createJourney(
   canvas: HTMLCanvasElement,
@@ -323,27 +338,27 @@ export function createJourney(
     );
   }
   function terrainHeight(x: number, z: number, nearArg?: { dist: number; y: number }) {
-    const d = z - seaEdge(x);
+    const d = seaEdgeX(z) - x;
     if (d < 0) return Math.max(-3.2, -0.45 + d * 0.2);
     const near = nearArg ?? nearest(x, z);
     let h: number;
-    if (d < SAND_DEPTH) {
-      const t = d / SAND_DEPTH;
+    if (d < BEACH_INLAND) {
+      const t = d / BEACH_INLAND;
       h = -0.25 + t * 1.35 + 0.09 * Math.sin(x * 0.21 + z * 0.17) * t;
     } else {
       let land: number;
       if (z > -148) land = 1.0 + hills(x, z) * 0.5;
       else if (z > -322) land = 1.15 + hills(x, z) * 0.85;
-      else if (z > -452) {
+      else if (z > COAST_Z) {
         const away = smooth(8, 38, near.dist);
         land =
           1.1 +
           hills(x, z) * 0.7 +
           away * 6.2 * (0.55 + 0.45 * Math.sin(x * 0.08 + z * 0.05 + 1.1));
       } else land = 1.0 + hills(x, z) * 0.5;
-      if (d < SAND_DEPTH + 10) {
+      if (d < BEACH_INLAND + 10) {
         const bh = -0.25 + 1.35 + 0.09 * Math.sin(x * 0.21 + z * 0.17);
-        h = bh + (land - bh) * smooth(0, 1, (d - SAND_DEPTH) / 10);
+        h = bh + (land - bh) * smooth(0, 1, (d - BEACH_INLAND) / 10);
       } else h = land;
     }
     const k = smooth(5.6, 11.5, near.dist) * smooth(-2, 2, d);
@@ -351,12 +366,12 @@ export function createJourney(
   }
 
   function groundColor(cx: number, cz: number, roadDist: number) {
-    const d = cz - seaEdge(cx);
+    const d = seaEdgeX(cz) - cx;
     const ix = Math.round(cx / 2.7);
     const iz = Math.round(cz / 2.7);
     if (d < 0) return pick(PAL.seabed, hash2(ix, iz));
-    if (d < SAND_DEPTH) {
-      return pick(d < 9 ? PAL.sandWet : PAL.sandDry, hash2(ix, iz));
+    if (d < BEACH_INLAND) {
+      return pick(d < 8 ? PAL.sandWet : PAL.sandDry, hash2(ix, iz));
     }
     if (cz > -148) {
       if (roadDist < 12) return pick(PAL.meadow, hash2(ix, iz));
@@ -365,7 +380,7 @@ export function createJourney(
       return pick(PAL.meadow, hash2(ix, iz));
     }
     if (cz > -322) return pick(PAL.forest, hash2(ix, iz));
-    if (cz > -452) {
+    if (cz > COAST_Z) {
       const patch = hash2(Math.floor(cx / 7) + 5, Math.floor(cz / 7) + 3);
       if (patch > 0.73) return pick(PAL.flowers, hash2(ix, iz));
       return pick(PAL.hills, hash2(ix, iz));
@@ -434,18 +449,21 @@ export function createJourney(
   scene.add(groundMesh);
 
   // ----------------------------------------------------------------- sea
-  const seaGeo = new THREE.PlaneGeometry(240, 196, 30, 26);
+  const SEA_CX = 56;
+  const SEA_CZ = -515;
+  const seaGeo = new THREE.PlaneGeometry(132, 392, 26, 30);
   seaGeo.rotateX(-Math.PI / 2);
   const seaPos = seaGeo.attributes.position as THREE.BufferAttribute;
-  const seaCenterZ = -608;
   {
     const colors = new Float32Array(seaPos.count * 3);
     for (let i = 0; i < seaPos.count; i++) {
-      const wz = seaPos.getZ(i) + seaCenterZ;
-      const deep = smooth(-530, -640, wz) * -1 + 1; // 1 near shore → 0 far out
-      const c = new THREE.Color(PAL.seaDeep).lerp(C(PAL.seaShallow), smooth(0.15, 0.95, deep));
+      const wx = seaPos.getX(i) + SEA_CX;
+      const wz = seaPos.getZ(i) + SEA_CZ;
+      // 0 at the waterline → 1 out at sea (east of the shoreline).
+      const deep = smooth(1, 30, wx - seaEdgeX(wz));
+      const c = C(PAL.seaShallow).lerp(C(PAL.seaDeep), smooth(0.06, 0.85, deep));
       // quantise a touch so low-poly facets read as colour tiles
-      const n = (hash2(Math.round(seaPos.getX(i) / 8), Math.round(wz / 8)) - 0.5) * 0.08;
+      const n = (hash2(Math.round(wx / 8), Math.round(wz / 8)) - 0.5) * 0.08;
       colors[i * 3] = Math.min(1, Math.max(0, c.r + n * 0.4));
       colors[i * 3 + 1] = Math.min(1, Math.max(0, c.g + n));
       colors[i * 3 + 2] = Math.min(1, Math.max(0, c.b + n));
@@ -456,7 +474,7 @@ export function createJourney(
     seaGeo,
     new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })
   );
-  seaMesh.position.set(0, 0.02, seaCenterZ);
+  seaMesh.position.set(SEA_CX, 0.02, SEA_CZ);
   seaMesh.frustumCulled = false;
   scene.add(seaMesh);
 
@@ -555,7 +573,7 @@ export function createJourney(
     while (out.length < count && guard++ < count * 40) {
       const x = (r() * 2 - 1) * opts.xSpread;
       const z = zMin + r() * (zMax - zMin);
-      const d = z - seaEdge(x);
+      const d = seaEdgeX(z) - x;
       if (d < opts.minD) continue;
       const near = nearest(x, z);
       if (near.dist < opts.minRoad) continue;
@@ -666,12 +684,15 @@ export function createJourney(
   {
     const r = mulberry32(77);
     let guard = 0;
-    while (palmSpots.length < 11 && guard++ < 800) {
-      const x = (r() * 2 - 1) * 30;
-      const z = -472 - r() * 44;
-      const d = z - seaEdge(x);
+    while (palmSpots.length < 14 && guard++ < 3000) {
+      const z = -436 - r() * 82;
+      // Most palms line the strip between the road and the sea; a few sit
+      // on the landward side of the road.
+      const d = r() < 0.78 ? 4.6 + r() * 5.2 : 11 + r() * 8;
+      const x = seaEdgeX(z) - d;
       const near = nearest(x, z);
-      if (d < 15 || d > 40 || near.dist < 6.8) continue;
+      if (near.dist < 5.4) continue;
+      if (palmSpots.some((p) => Math.hypot(p.x - x, p.z - z) < 4.2)) continue;
       palmSpots.push({ x, z, s: 0.85 + r() * 0.35 });
     }
   }
@@ -729,13 +750,14 @@ export function createJourney(
   {
     const r = mulberry32(99);
     let guard = 0;
-    while (umbrellaSpots.length < 10 && guard++ < 900) {
-      const x = (r() * 2 - 1) * 30;
-      const z = -486 - r() * 32;
-      const d = z - seaEdge(x);
+    while (umbrellaSpots.length < 11 && guard++ < 3000) {
+      const z = -438 - r() * 76;
+      const d = 4.8 + r() * 4.6; // the sand strip between road and waterline
+      const x = seaEdgeX(z) - d;
       const near = nearest(x, z);
-      if (d < 12 || d > 36 || near.dist < 7.5) continue;
+      if (near.dist < 5.6) continue;
       if (palmSpots.some((p) => Math.hypot(p.x - x, p.z - z) < 4)) continue;
+      if (umbrellaSpots.some((p) => Math.hypot(p.x - x, p.z - z) < 4.5)) continue;
       umbrellaSpots.push({ x, z, s: 0.85 + r() * 0.25, tint: r(), rot: r() * Math.PI });
     }
   }
@@ -765,7 +787,7 @@ export function createJourney(
     (p, d) => d.scale.set(p.s, p.s, p.s)
   );
   const towelItems: Placement[] = umbrellaSpots.map((p, i) => ({
-    x: p.x + 1.6 * p.s,
+    x: p.x - 1.6 * p.s,
     y: terrainHeight(p.x + 1.6 * p.s, p.z + 0.6),
     z: p.z + 0.6,
     s: p.s,
@@ -841,7 +863,7 @@ export function createJourney(
   {
     const r = mulberry32(303);
     for (let i = 0; i < FIRE_N; i++) {
-      const z = -60 - r() * 440;
+      const z = -60 - r() * 360;
       const x = (r() * 2 - 1) * 26;
       fireBase[i * 3] = x;
       fireBase[i * 3 + 1] = Math.max(terrainHeight(x, z), 0.8) + 1.6 + r() * 2.2;
@@ -1000,17 +1022,19 @@ export function createJourney(
   }
 
   // -------------------------------------------------------------- camera
-  const CAM_H = 44;
-  const CAM_BACK = 15;
-  const CAM_LOOK = -4;
-  // Narrow viewports (the full-screen mobile stage) pull the camera up and
-  // look further ahead so the car sits in the upper third above the copy.
+  // Owner-tunable framing (see settings.ts + the Scene tuner in JourneyScene).
+  const settings: JourneySettings = { ...DEFAULT_JOURNEY_SETTINGS, ...(options.settings ?? {}) };
+  // Narrow viewports (the full-screen mobile stage) pull the camera up so the
+  // horizontal view stays wide and the car rides in the upper third.
   let camK = 1;
-  function placeCamera(px: number, pz: number) {
-    const cx = px * 0.5;
-    camera.position.set(cx, CAM_H * camK, pz + CAM_BACK * camK);
+  let narrow = false;
+  function placeCamera(px: number, pz: number, p: number) {
+    // On the coastal finale the camera drifts right so the road stays on the
+    // left, the beach runs through the middle and the sea fills the right.
+    const cx = px * 0.5 + settings.shift * smooth(0.62, 0.9, p);
+    camera.position.set(cx, settings.height * camK, pz + settings.back * camK);
     // On the tall mobile stage aim behind the car so it rides in the top band.
-    camera.lookAt(cx, 0.4, pz + (camK > 1 ? -CAM_LOOK * camK * 1.5 : CAM_LOOK));
+    camera.lookAt(cx, 0.4, pz + (narrow ? -settings.look * camK * 1.45 : settings.look));
   }
 
   // --------------------------------------------------------------- state
@@ -1041,7 +1065,9 @@ export function createJourney(
     height = Math.max(1, Math.round(r.height));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camK = Math.min(1.75, Math.max(1, 0.95 / camera.aspect));
+    camK = Math.min(1.9, Math.max(1, 0.92 / camera.aspect));
+    narrow = camera.aspect < 0.8;
+    camera.fov = settings.fov;
     camera.updateProjectionMatrix();
   }
 
@@ -1077,7 +1103,7 @@ export function createJourney(
     const cy = roadBase(p) + CAR_LIFT;
     car.group.position.set(tmpV.x, cy, tmpV.z);
     car.group.rotation.y = Math.atan2(-tmpT.x, -tmpT.z);
-    placeCamera(tmpV.x, tmpV.z);
+    placeCamera(tmpV.x, tmpV.z, p);
 
     // Night-driven materials.
     car.beamMat.opacity = cur.night * 0.26;
@@ -1106,7 +1132,7 @@ export function createJourney(
     if (!reduced) {
       for (let i = 0; i < seaPos.count; i++) {
         const sx = seaPos.getX(i);
-        const sz = seaPos.getZ(i) + seaCenterZ;
+        const sz = seaPos.getZ(i) + SEA_CZ;
         seaPos.setY(
           i,
           0.04 + 0.13 * Math.sin(sx * 0.16 + time * 0.85) + 0.08 * Math.sin(sz * 0.23 - time * 0.6)
@@ -1195,6 +1221,17 @@ export function createJourney(
   }, 600);
 
   return {
+    setSettings(next: Partial<JourneySettings>) {
+      (Object.keys(settings) as (keyof JourneySettings)[]).forEach((key) => {
+        const v = next[key];
+        if (typeof v === 'number') settings[key] = clampSetting(key, v);
+      });
+      camera.fov = settings.fov;
+      camera.updateProjectionMatrix();
+      if (disposed) return;
+      if (reduced) paint(elapsed);
+      // The rAF loop picks the new framing up on its next frame otherwise.
+    },
     dispose() {
       disposed = true;
       if (raf) cancelAnimationFrame(raf);

@@ -1,20 +1,65 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { JourneyController } from '$lib/scene/journey';
+  import {
+    DEFAULT_JOURNEY_SETTINGS,
+    JOURNEY_LIMITS,
+    sanitizeJourneySettings,
+    type JourneySettings
+  } from '$lib/scene/settings';
 
   // Fixed, decorative backdrop for the home page. The three.js world is
   // loaded lazily and fades in over the static poster; without JavaScript,
   // with reduced motion before load, or if WebGL is unavailable, the poster
-  // is the permanent, useful composition.
+  // is the permanent, useful composition. A small "Tune scene" panel exposes
+  // the camera framing (persisted in localStorage; defaults are the approved
+  // framing: camera up, zoomed out, coastal sea on the right).
+  const STORE_KEY = 'journey-settings';
+  const FIELDS: { key: keyof JourneySettings; label: string; hint: string }[] = [
+    { key: 'height', label: 'Camera height', hint: 'further up = wider view' },
+    { key: 'back', label: 'Tilt back', hint: 'camera distance behind the car' },
+    { key: 'look', label: 'Look ahead', hint: 'negative = down the road' },
+    { key: 'fov', label: 'Zoom (FOV)', hint: 'lower = closer' },
+    { key: 'shift', label: 'Coast drift', hint: 'pan right at the sea' }
+  ];
+
   let stage: HTMLDivElement | undefined = $state();
   let canvas: HTMLCanvasElement | undefined = $state();
   let live = $state(false);
+  let tunerOpen = $state(false);
+  let settings = $state<JourneySettings>({ ...DEFAULT_JOURNEY_SETTINGS });
+  let controller: JourneyController | undefined;
+
+  function persist() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(settings));
+    } catch {
+      /* storage unavailable: tweaks still apply for this page view */
+    }
+  }
+  function apply() {
+    controller?.setSettings(settings);
+    persist();
+  }
+  function resetSettings() {
+    settings = { ...DEFAULT_JOURNEY_SETTINGS };
+    apply();
+  }
+  function setField(key: keyof JourneySettings, raw: string) {
+    settings[key] = Number(raw);
+    apply();
+  }
 
   onMount(() => {
     const st = stage;
     const cv = canvas;
     if (!st || !cv) return;
-    let controller: JourneyController | undefined;
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) settings = sanitizeJourneySettings(JSON.parse(raw));
+    } catch {
+      /* keep defaults */
+    }
     let cancelled = false;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const onLost = (event: Event) => {
@@ -31,6 +76,7 @@
         if (cancelled) return;
         controller = mod.createJourney(cv, st, {
           reduced,
+          settings: { ...settings },
           onReady: () => {
             if (!cancelled) live = true;
           }
@@ -44,6 +90,7 @@
       window.clearTimeout(timer);
       cv.removeEventListener('webglcontextlost', onLost);
       controller?.dispose();
+      controller = undefined;
     };
   });
 </script>
@@ -154,6 +201,54 @@
   <div class="orb orb-sun"></div>
   <div class="orb orb-moon"></div>
   <div class="veil"></div>
+</div>
+
+<div class="scene-tuner">
+  <div id="scene-tuner-panel" class="tuner-panel" hidden={!tunerOpen}>
+    <p class="tuner-title">Scene framing</p>
+    {#each FIELDS as field}
+      <label class="tuner-row" for={`tuner-${field.key}`}>
+        <span class="tuner-name">{field.label}<small>{field.hint}</small></span>
+        <output>{settings[field.key]}</output>
+      </label>
+      <input
+        id={`tuner-${field.key}`}
+        type="range"
+        min={JOURNEY_LIMITS[field.key].min}
+        max={JOURNEY_LIMITS[field.key].max}
+        step={JOURNEY_LIMITS[field.key].step}
+        value={settings[field.key]}
+        oninput={(event) => setField(field.key, event.currentTarget.value)}
+      />
+    {/each}
+    <div class="tuner-actions">
+      <button type="button" class="tuner-reset" onclick={resetSettings}>Reset to defaults</button>
+      <span class="tuner-note">Saved on this device</span>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="tuner-toggle"
+    aria-expanded={tunerOpen}
+    aria-controls="scene-tuner-panel"
+    onclick={() => (tunerOpen = !tunerOpen)}
+  >
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+      <circle cx="15" cy="7" r="2.2" />
+      <circle cx="9" cy="17" r="2.2" />
+    </svg>
+    <span>Tune scene</span>
+  </button>
 </div>
 
 <style>
@@ -335,6 +430,122 @@
         var(--bg) 100%
       );
       transition: background-color var(--dur-2) var(--ease-out);
+    }
+  }
+
+  /* Scene framing tuner (camera defaults + owner tweaks) */
+  .scene-tuner {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+  .scene-tuner > * {
+    pointer-events: auto;
+  }
+  .tuner-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out);
+  }
+  .tuner-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tuner-panel {
+    width: min(280px, calc(100vw - 2rem));
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    padding: 0.95rem 1rem 0.9rem;
+  }
+  .tuner-panel[hidden] {
+    display: none;
+  }
+  .tuner-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+  .tuner-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.55rem;
+    font-size: 0.84rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .tuner-name small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .tuner-row output {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+  .tuner-panel input[type='range'] {
+    display: block;
+    width: 100%;
+    margin: 0.3rem 0 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .tuner-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+  .tuner-reset {
+    min-height: 34px;
+    padding: 0 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--control-bg);
+    color: var(--ink);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .tuner-reset:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tuner-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .scene-tuner {
+      right: 0.75rem;
+      bottom: 0.75rem;
     }
   }
 </style>

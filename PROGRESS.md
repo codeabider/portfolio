@@ -621,3 +621,40 @@
   `PRODUCT.md`, `KNOWLEDGE.md` (stack, scene architecture, gotchas),
   `PLAN.md` (milestones + scope decisions), `TESTING.md` (P1–P12 statuses +
   review log), `MODEL_HANDOFF.md`.
+
+## Pastel Journey — second pass (owner review notes 1–8, 2026-12-31)
+
+Owner notes: (1) sea/beach on the right of the road, camera further up /
+zoomed out + UI controls to tweak, (2) 03 featured projects as 2-per-row
+pinned steps like 02, (3) stacks snap smoothly instead of resting half-faded,
+(4) experience numbering descending, (5) trail hinting at the next experience
+below, (6) same init/scroll animation on Work + Experience as About +
+Contact, (7) all 4 tabs fade cards in/out and settle snapped, (8) lighter,
+more controlled wheel glide.
+
+### N1 — Coastal finale, zoomed-out camera, Scene tuner
+
+- `src/lib/scene/settings.ts` (three-free): `JourneySettings` (height, back,
+  look, fov, shift), limits, defaults `{ height: 88, back: 28, look: -6,
+  fov: 36, shift: 7 }`, sanitizer/clamp helpers.
+- `journey.ts`: route re-routed so the last leg runs along the coast (hills
+  ≈ z −430, then a coastal lane around x 0–4 to z −520); the sea now sits to
+  the **right (+X)** of that road — `seaEdgeX(z)` gates the shoreline in from
+  the right between z −350 and −430 and then runs parallel with a gentle
+  wave; beach is 30 units inland; sea mesh re-centred to the east side with
+  shallow→deep colour by distance from the shoreline; palms (14) and beach
+  umbrellas/towels (11) scattered on the strip between road and water;
+  camera defaults raised/zoomed out; camera drifts right by `shift` on the
+  finale so the composition is road left, beach middle, sea right;
+  `createJourney(..., { settings })` + controller `setSettings()` added.
+- `JourneyScene.svelte`: "Tune scene" pill (bottom-right) toggling a compact
+  panel with five live sliders (Camera height 50–140, Tilt back 0–60, Look
+  ahead −24–24, Zoom/FOV 26–50, Coast drift 0–24), numeric read-outs, Reset
+  to defaults; settings persist in `localStorage['journey-settings']`.
+- Paper wash narrowed (transparent by 94% of the 66vw column) so the car is
+  never veiled at the finale.
+- Verified (CDP 1440×900): frames at p=0, .42, .62, .8, .9, 1 show the
+  zoomed-out country road, sunset descent onto the beach and the night
+  finale with the car on the coastal road, sea filling the right side, moon,
+  palms, umbrellas and headlight beams; tuner opens, slider changes persist
+  across reload and Reset restores defaults (88/28/−6/36/7); 0 console errors.

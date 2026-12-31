@@ -1,55 +1,59 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/outfit';
 
-/* "Pastel Journey" — day is the default; night is opt-in via
-   <html data-theme="night"> (set in app.html before paint, toggled in the
-   header). Every component reads these semantic tokens, never raw colour. */
+/* "Butter & Plum" (Pastel Journey v2) — day is the default; night is opt-in
+   via <html data-theme="night"> (set in app.html before paint, toggled in the
+   header). Every component reads these semantic tokens, never raw colour.
+   Palette inspired by a soft butter-cream page, deep plum type/buttons, with
+   coral, teal and pastel scene colour. */
 :root {
   color-scheme: light;
-  --bg: #fbf5ec;
-  --bg-2: #f4eadf;
-  --surface: #fffbf6;
-  --surface-2: #faf1e7;
-  --surface-3: #f1e4d8;
-  --ink: #2e2a3f;
-  --ink-2: #4c4763;
-  --muted: #6a6482;
-  --accent: #b4503a;
-  --accent-hover: #9c4330;
-  --accent-2: #6d5ba8;
-  --accent-ink: #fff9f3;
+  --bg: #fbf4dc;
+  --bg-2: #f5ebcd;
+  --surface: #fff9ea;
+  --surface-2: #fbf2da;
+  --surface-3: #f3e6c6;
+  --ink: #3b1e45;
+  --ink-2: #553360;
+  --muted: #6e5478;
+  --accent: #4a2255;
+  --accent-hover: #5e2e6b;
+  --accent-2: #177377;
+  --accent-ink: #fff8e6;
+  --coral: #b54b37;
+  --coral-pop: #e9836c;
   --warn: #8a5a12;
   --warn-border: rgba(138, 90, 18, 0.5);
-  --border: rgba(46, 42, 63, 0.12);
-  --border-strong: rgba(46, 42, 63, 0.26);
-  --header-bg: rgba(251, 245, 236, 0.82);
-  --mobile-nav-bg: rgba(251, 245, 236, 0.97);
-  --control-bg: rgba(255, 251, 246, 0.72);
-  --badge-bg: rgba(255, 251, 246, 0.72);
-  --backdrop: rgba(46, 42, 63, 0.55);
-  --overlay-bg: rgba(38, 32, 52, 0.74);
-  --overlay-ink: #fff8f1;
-  --focus-ring: rgba(180, 80, 58, 0.22);
-  --lift-shadow: rgba(180, 80, 58, 0.18);
-  --shadow: 0 22px 50px rgba(92, 60, 48, 0.12);
-  --shadow-lift: 0 30px 70px rgba(92, 60, 48, 0.18);
-  --ambient-a: rgba(255, 205, 180, 0.55);
-  --ambient-b: rgba(214, 205, 245, 0.5);
-  --ambient-c: rgba(205, 235, 221, 0.42);
+  --border: rgba(59, 30, 69, 0.14);
+  --border-strong: rgba(59, 30, 69, 0.3);
+  --header-bg: rgba(251, 244, 220, 0.84);
+  --mobile-nav-bg: rgba(251, 244, 220, 0.97);
+  --control-bg: rgba(255, 249, 234, 0.78);
+  --badge-bg: rgba(255, 249, 234, 0.78);
+  --backdrop: rgba(59, 30, 69, 0.6);
+  --overlay-bg: rgba(45, 24, 54, 0.78);
+  --overlay-ink: #fff8e9;
+  --focus-ring: rgba(74, 34, 85, 0.22);
+  --lift-shadow: rgba(74, 34, 85, 0.2);
+  --shadow: 0 22px 46px rgba(74, 34, 85, 0.13);
+  --shadow-lift: 0 30px 64px rgba(74, 34, 85, 0.2);
+  --ambient-a: rgba(255, 214, 170, 0.5);
+  --ambient-b: rgba(214, 205, 245, 0.42);
+  --ambient-c: rgba(196, 235, 225, 0.42);
   --grain-opacity: 0.035;
-  --cursor-ring: rgba(109, 91, 168, 0.6);
-  --cursor-ring-hover: rgba(180, 80, 58, 0.14);
-  --cursor-dot: #b4503a;
+  --cursor-ring: rgba(74, 34, 85, 0.55);
+  --cursor-ring-hover: rgba(233, 131, 108, 0.18);
+  --cursor-dot: #d9634c;
   /* Pastel surfaces also reused by the scene poster and decorative pieces. */
-  --pastel-peach: #ffd9c7;
-  --pastel-rose: #f7c6d0;
-  --pastel-butter: #f9e7b5;
-  --pastel-mint: #cdebdd;
-  --pastel-sky: #c9e4f5;
-  --pastel-lilac: #dcd3f6;
-  --pastel-sand: #f6e3c3;
-  --on-pastel: #2e2a3f;
+  --pastel-peach: #ffd9c2;
+  --pastel-rose: #f8c8c6;
+  --pastel-butter: #fbe9b0;
+  --pastel-mint: #c9ecd8;
+  --pastel-sky: #c2e4f2;
+  --pastel-lilac: #dcd2f5;
+  --pastel-sand: #f5ddb0;
+  --on-pastel: #3b1e45;
   --radius: 20px;
   --radius-sm: 12px;
   --radius-lg: 28px;
@@ -60,8 +64,7 @@
   --space-5: 4rem;
   --space-6: 6rem;
   --space-7: 8rem;
-  --font-display:
-    'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-display: 'Outfit Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
   --max: 1120px;
@@ -76,45 +79,47 @@
 
 :root[data-theme='night'] {
   color-scheme: dark;
-  --bg: #16152b;
-  --bg-2: #1c1a36;
-  --surface: #211f3e;
-  --surface-2: #282547;
-  --surface-3: #343059;
-  --ink: #f7f1e8;
-  --ink-2: #dad3e8;
-  --muted: #ada5c6;
-  --accent: #f4a58f;
-  --accent-hover: #f8b9a6;
-  --accent-2: #c7b8f7;
-  --accent-ink: #2a1a1e;
+  --bg: #1d1329;
+  --bg-2: #241834;
+  --surface: #2a1d3d;
+  --surface-2: #332547;
+  --surface-3: #40305a;
+  --ink: #fbf2e2;
+  --ink-2: #e3d3e6;
+  --muted: #b6a3c2;
+  --accent: #f6ce8e;
+  --accent-hover: #f9dca8;
+  --accent-2: #86d9d2;
+  --accent-ink: #2a1630;
+  --coral: #f29a82;
+  --coral-pop: #f29a82;
   --warn: #f1c27d;
   --warn-border: rgba(241, 194, 125, 0.5);
-  --border: rgba(242, 232, 255, 0.14);
-  --border-strong: rgba(242, 232, 255, 0.3);
-  --header-bg: rgba(22, 21, 43, 0.82);
-  --mobile-nav-bg: rgba(22, 21, 43, 0.97);
-  --control-bg: rgba(40, 37, 71, 0.72);
-  --badge-bg: rgba(33, 31, 62, 0.72);
-  --backdrop: rgba(10, 9, 22, 0.88);
-  --focus-ring: rgba(244, 165, 143, 0.3);
+  --border: rgba(251, 242, 226, 0.16);
+  --border-strong: rgba(251, 242, 226, 0.32);
+  --header-bg: rgba(29, 19, 41, 0.84);
+  --mobile-nav-bg: rgba(29, 19, 41, 0.97);
+  --control-bg: rgba(51, 37, 71, 0.74);
+  --badge-bg: rgba(42, 29, 61, 0.74);
+  --backdrop: rgba(12, 7, 20, 0.9);
+  --focus-ring: rgba(246, 206, 142, 0.28);
   --lift-shadow: rgba(0, 0, 0, 0.45);
   --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
   --shadow-lift: 0 30px 70px rgba(0, 0, 0, 0.55);
-  --ambient-a: rgba(244, 165, 143, 0.16);
-  --ambient-b: rgba(160, 145, 240, 0.2);
-  --ambient-c: rgba(120, 200, 210, 0.12);
+  --ambient-a: rgba(246, 206, 142, 0.14);
+  --ambient-b: rgba(160, 130, 235, 0.2);
+  --ambient-c: rgba(120, 200, 200, 0.12);
   --grain-opacity: 0.05;
-  --cursor-ring: rgba(199, 184, 247, 0.66);
-  --cursor-ring-hover: rgba(244, 165, 143, 0.2);
-  --cursor-dot: #f4a58f;
-  --pastel-peach: #f0b49b;
-  --pastel-rose: #e3a3b4;
-  --pastel-butter: #ecd591;
-  --pastel-mint: #9fd3bd;
-  --pastel-sky: #9cc6e6;
-  --pastel-lilac: #b3a4ea;
-  --pastel-sand: #e6caa0;
+  --cursor-ring: rgba(134, 217, 210, 0.6);
+  --cursor-ring-hover: rgba(246, 206, 142, 0.18);
+  --cursor-dot: #f6ce8e;
+  --pastel-peach: #f0b79e;
+  --pastel-rose: #e3a6b3;
+  --pastel-butter: #efd291;
+  --pastel-mint: #9bd3be;
+  --pastel-sky: #9cc7e4;
+  --pastel-lilac: #b4a6ea;
+  --pastel-sand: #e5c99f;
 }
 
 *,
@@ -203,27 +208,27 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 560;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
   margin: 0 0 1rem;
   text-wrap: balance;
   color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(2.9rem, 7.2vw, 5.5rem);
-  letter-spacing: -0.028em;
-  line-height: 0.98;
+  font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+  letter-spacing: -0.032em;
+  line-height: 1.02;
 }
 h2 {
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  letter-spacing: -0.022em;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  letter-spacing: -0.028em;
 }
 h3 {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 600;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.018em;
 }
 
 p {

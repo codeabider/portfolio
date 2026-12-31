@@ -310,7 +310,7 @@
     position: relative;
   }
   .hero h1 {
-    font-size: clamp(2.9rem, 5.6vw, 4.9rem);
+    font-size: clamp(2.7rem, 5.2vw, 4.5rem);
     margin-bottom: 0.9rem;
   }
   .role {
@@ -335,8 +335,8 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--accent-2);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 20%, transparent);
+    background: var(--coral-pop);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral-pop) 24%, transparent);
   }
   .hero .lead {
     max-width: 50ch;
@@ -368,7 +368,7 @@
     width: 2px;
     height: 13px;
     border-radius: 2px;
-    background: var(--accent);
+    background: var(--coral-pop);
     animation: cue-fall 2.2s var(--ease-out) infinite;
   }
   @keyframes cue-fall {
@@ -476,9 +476,9 @@
   .trail-dot.is-now {
     width: 9px;
     height: 9px;
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+    background: var(--coral-pop);
+    border-color: var(--coral-pop);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral-pop) 22%, transparent);
   }
   .trail-line {
     flex: 0 1 30px;
@@ -490,7 +490,7 @@
   }
   .trail-arrow {
     display: inline-block;
-    color: var(--accent);
+    color: var(--coral-pop);
     animation: trail-bob 1.8s var(--ease-out) infinite;
   }
   @keyframes trail-bob {

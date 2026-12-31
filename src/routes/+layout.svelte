@@ -43,7 +43,7 @@
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', night ? '#16152b' : '#fbf5ec');
+      ?.setAttribute('content', night ? '#1d1329' : '#fbf4dc');
   }
 
   function closeMenu(returnFocus = true) {
@@ -250,7 +250,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--coral-pop);
   }
   .desktop-nav {
     margin-left: auto;

@@ -39,24 +39,24 @@ const ROUTE_POINTS: [number, number][] = [
 
 // Pastel material palette (faceted lighting does the rest).
 const PAL = {
-  meadow: ['#9ccf92', '#a8d69b', '#93c78c', '#b3dba3'],
-  fields: ['#f2d896', '#f4c9b3', '#d9c9f1', '#bfe2c5', '#f3bfca', '#f0d39a'],
-  forest: ['#74b894', '#7fc09b', '#69ad8b', '#88c6a1'],
-  hills: ['#a5cb92', '#b2d39c', '#99c28c'],
-  flowers: ['#d6c8f0', '#f2c4d0', '#f5dfa8', '#c9e2c8'],
-  coast: ['#a9d09c', '#b7d7a4', '#9ec796'],
-  sandDry: ['#f8e6c6', '#f4ddb8', '#f9e9cd', '#f2d9b2'],
-  sandWet: ['#e9cda6', '#e4c59e', '#edd3ae'],
-  seabed: ['#79c6d1', '#84ccd5', '#70bdcb'],
-  seaShallow: '#b6ebe2',
-  seaMid: '#8ad8db',
-  seaDeep: '#69c4d8',
-  road: '#c8c1d8',
-  roadLine: '#fff8eb',
-  dash: '#ffe7a3',
-  pine: ['#6fb892', '#7cc49c', '#64ad8a', '#8ad0a8', '#76bd97'],
-  roundTree: ['#8fca9b', '#9dd4a8', '#84c193'],
-  blossom: ['#f3b6c9', '#eac5f0', '#f7cfbe'],
+  meadow: ['#8fcb88', '#9dd494', '#84c280', '#a9da9c'],
+  fields: ['#f5d88c', '#f6c8b0', '#d9c8f3', '#b9e2c4', '#f5bcc7', '#f2d596'],
+  forest: ['#69b38c', '#74ba94', '#5da884', '#7fc09a'],
+  hills: ['#9fca8d', '#acd298', '#93c188'],
+  flowers: ['#d9c6f4', '#f5bfc9', '#f7d992', '#bfe3c4'],
+  coast: ['#a3ce96', '#b1d6a0', '#98c78f'],
+  sandDry: ['#f8e3bd', '#f4dab0', '#fae9c7', '#f1d6a8'],
+  sandWet: ['#e7c99d', '#e2c294', '#ebd0a6'],
+  seabed: ['#5fc3c9', '#6acbd1', '#56b8c0'],
+  seaShallow: '#a6ede2',
+  seaMid: '#7fdcd8',
+  seaDeep: '#3fc4cf',
+  road: '#b7b4c3',
+  roadLine: '#fff8ea',
+  dash: '#fff6e4',
+  pine: ['#6fb88f', '#7cc49a', '#64ad88', '#8ad0a2', '#76bd95'],
+  roundTree: ['#8fca96', '#9dd4a3', '#84c190'],
+  blossom: ['#f3b3c6', '#eac2ee', '#f7ccb8'],
   trunk: '#b98a6c',
   palmTrunk: '#c99a76',
   palmFrond: ['#7cc59a', '#72bc92', '#88cda2'],
@@ -155,24 +155,24 @@ const DAY_KEYS: DayKey[] = [
   },
   {
     p: 0.9,
-    dir: '#bcc4ff',
+    dir: '#c7b9ff',
     di: 1.45,
-    sky: '#9aa2ec',
-    gnd: '#6d6ab0',
+    sky: '#a58ff0',
+    gnd: '#7a5fb8',
     hi: 1.35,
-    bg: '#232350',
+    bg: '#241738',
     dawn: 0,
     dusk: 0.2,
     night: 0.9
   },
   {
     p: 1.0,
-    dir: '#ccd3ff',
+    dir: '#d0c4ff',
     di: 1.55,
-    sky: '#99a1ee',
-    gnd: '#6a67b2',
+    sky: '#a693f2',
+    gnd: '#775dbb',
     hi: 1.45,
-    bg: '#16152e',
+    bg: '#1b1029',
     dawn: 0,
     dusk: 0,
     night: 1
@@ -679,6 +679,48 @@ export function createJourney(
     (p) => pick(PAL.rock, p.tint)
   );
 
+  // Wildflower beds along the road (echoing pastel garden borders).
+  {
+    const flowerCols = ['#f27d6c', '#f6c95f', '#6fb7e8', '#f39ab8', '#fff7ea', '#a98be6'];
+    const r = mulberry32(404);
+    const items: Placement[] = [];
+    for (let i = 0; i < 190; i++) {
+      const u = r();
+      curve.getPointAt(u, tmpV);
+      curve.getTangentAt(u, tmpT);
+      const len = Math.hypot(tmpT.x, tmpT.z) || 1;
+      const nx = -tmpT.z / len;
+      const nz = tmpT.x / len;
+      const side = r() < 0.5 ? -1 : 1;
+      const lat = (3.9 + r() * 3.6) * side;
+      const cx = tmpV.x + nx * lat;
+      const cz = tmpV.z + nz * lat;
+      if (seaEdgeX(cz) - cx < 5) continue;
+      const gy = terrainHeight(cx, cz);
+      const n = 2 + Math.floor(r() * 4);
+      for (let k = 0; k < n; k++) {
+        items.push({
+          x: cx + (r() - 0.5) * 2.2,
+          y: gy,
+          z: cz + (r() - 0.5) * 2.2,
+          s: 0.55 + r() * 0.6,
+          rot: r() * 6.28,
+          tint: r()
+        });
+      }
+    }
+    instanced(
+      new THREE.IcosahedronGeometry(0.42, 0),
+      new THREE.MeshLambertMaterial({ flatShading: true }),
+      items,
+      () => 0.02,
+      (p, d) => {
+        d.scale.set(p.s, p.s * 0.7, p.s);
+      },
+      (p) => pick(flowerCols, p.tint)
+    );
+  }
+
   // Palms near the beach + hillside.
   const palmSpots: { x: number; z: number; s: number }[] = [];
   {
@@ -898,9 +940,9 @@ export function createJourney(
     const g = new THREE.Group();
     const lam = (hex: string, extra: Partial<THREE.MeshLambertMaterialParameters> = {}) =>
       new THREE.MeshLambertMaterial({ color: hex, flatShading: true, ...extra });
-    const body = lam('#f0816b');
+    const body = lam('#ef8a76');
     const cream = lam('#fff3e2');
-    const glass = lam('#3f3959', { emissive: new THREE.Color('#3f3959'), emissiveIntensity: 0.25 });
+    const glass = lam('#3b2a4a', { emissive: new THREE.Color('#3b2a4a'), emissiveIntensity: 0.25 });
     const tire = lam('#39344e');
     const add = (
       geo: THREE.BufferGeometry,
@@ -922,7 +964,7 @@ export function createJourney(
     const shadow = add(
       new THREE.CircleGeometry(1, 18),
       new THREE.MeshBasicMaterial({
-        color: '#241f3d',
+        color: '#2a1533',
         transparent: true,
         opacity: 0.24,
         depthWrite: false

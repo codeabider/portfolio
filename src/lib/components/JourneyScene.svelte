@@ -100,13 +100,13 @@
     <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" focusable="false">
       <defs>
         <linearGradient id="pj-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffd7c2" />
-          <stop offset="0.5" stop-color="#ffe9d5" />
-          <stop offset="1" stop-color="#f8e4c8" />
+          <stop offset="0" stop-color="#f9dcc2" />
+          <stop offset="0.5" stop-color="#fcefd5" />
+          <stop offset="1" stop-color="#f8ead0" />
         </linearGradient>
         <linearGradient id="pj-sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#7fd0d8" />
-          <stop offset="1" stop-color="#bcece3" />
+          <stop offset="0" stop-color="#4fc6cb" />
+          <stop offset="1" stop-color="#93e4dd" />
         </linearGradient>
       </defs>
       <rect width="600" height="600" fill="url(#pj-bg)" />
@@ -117,80 +117,80 @@
       />
       <path
         d="M0 122 C70 104 160 128 250 114 C380 94 480 132 600 110 V140 C480 160 380 124 250 144 C160 158 70 134 0 150 Z"
-        fill="#a8e4de"
+        fill="#7fdcd8"
         opacity="0.7"
       />
       <path
         d="M0 132 C70 116 160 142 250 128 C380 108 480 146 600 126 V168 C470 186 380 148 250 170 C160 186 70 160 0 178 Z"
-        fill="#f8e8cd"
+        fill="#f1dcb8"
       />
       <!-- Patchwork fields -->
-      <path d="M0 190 L162 158 L238 292 L0 322 Z" fill="#f3d998" />
-      <path d="M162 158 L392 128 L498 238 L238 292 Z" fill="#c2e3c7" />
-      <path d="M392 128 L600 150 L600 322 L498 238 Z" fill="#f3c4d0" />
-      <path d="M0 322 L238 292 L318 452 L0 498 Z" fill="#d9c9f1" />
-      <path d="M498 238 L600 322 L600 502 L424 456 Z" fill="#a9d69c" />
-      <path d="M318 452 L424 456 L600 502 L534 600 L250 600 Z" fill="#b5dba5" />
-      <path d="M238 292 L498 238 L424 456 L318 452 Z" fill="#a0d093" />
+      <path d="M0 190 L162 158 L238 292 L0 322 Z" fill="#f2d78f" />
+      <path d="M162 158 L392 128 L498 238 L238 292 Z" fill="#c4e6cf" />
+      <path d="M392 128 L600 150 L600 322 L498 238 Z" fill="#f6c8c8" />
+      <path d="M0 322 L238 292 L318 452 L0 498 Z" fill="#dcd0f5" />
+      <path d="M498 238 L600 322 L600 502 L424 456 Z" fill="#a9d9a2" />
+      <path d="M318 452 L424 456 L600 502 L534 600 L250 600 Z" fill="#9ad3a0" />
+      <path d="M238 292 L498 238 L424 456 L318 452 Z" fill="#9ad3a0" />
       <!-- Trees -->
       <g>
         <rect x="64" y="228" width="6" height="18" rx="2" fill="#b98a6c" />
-        <circle cx="67" cy="214" r="20" fill="#8fca9b" />
-        <circle cx="50" cy="196" r="12" fill="#f3b6c9" />
+        <circle cx="67" cy="214" r="20" fill="#8fca96" />
+        <circle cx="50" cy="196" r="12" fill="#f3b3c6" />
         <rect x="478" y="196" width="6" height="18" rx="2" fill="#b98a6c" />
-        <circle cx="481" cy="182" r="18" fill="#6fb892" />
-        <polygon points="548,214 568,258 528,258" fill="#7cc49c" />
+        <circle cx="481" cy="182" r="18" fill="#6fb88f" />
+        <polygon points="548,214 568,258 528,258" fill="#7cc49a" />
         <rect x="544" y="256" width="8" height="14" rx="2" fill="#b98a6c" />
         <polygon points="30,352 52,400 8,400" fill="#79c29b" />
         <rect x="25" y="398" width="9" height="14" rx="2" fill="#b98a6c" />
-        <polygon points="88,360 108,404 68,404" fill="#8ad0a8" />
-        <circle cx="420" cy="332" r="17" fill="#eac5f0" />
+        <polygon points="88,360 108,404 68,404" fill="#8ad0a4" />
+        <circle cx="420" cy="332" r="17" fill="#eac2ee" />
         <rect x="417" y="344" width="6" height="15" rx="2" fill="#b98a6c" />
-        <circle cx="474" cy="392" r="21" fill="#9dd4a8" />
-        <circle cx="520" cy="428" r="15" fill="#7cc49c" />
-        <polygon points="540,462 560,506 520,506" fill="#6fb892" />
-        <circle cx="446" cy="516" r="18" fill="#f7cfbe" />
-        <circle cx="62" cy="478" r="16" fill="#8fca9b" />
-        <circle cx="104" cy="522" r="22" fill="#84c193" />
-        <circle cx="192" cy="548" r="14" fill="#f3b6c9" />
+        <circle cx="474" cy="392" r="21" fill="#9dd4a3" />
+        <circle cx="520" cy="428" r="15" fill="#7cc49a" />
+        <polygon points="540,462 560,506 520,506" fill="#6fb88f" />
+        <circle cx="446" cy="516" r="18" fill="#f7ccb8" />
+        <circle cx="62" cy="478" r="16" fill="#8fca96" />
+        <circle cx="104" cy="522" r="22" fill="#84c190" />
+        <circle cx="192" cy="548" r="14" fill="#f3b3c6" />
       </g>
       <!-- Winding country road -->
       <path
         d="M330 640 C312 548 196 520 236 430 C270 352 404 372 380 276 C360 194 260 182 336 96"
         fill="none"
-        stroke="#cfc8dd"
+        stroke="#c3bfcd"
         stroke-width="52"
         stroke-linecap="round"
       />
       <path
         d="M330 640 C312 548 196 520 236 430 C270 352 404 372 380 276 C360 194 260 182 336 96"
         fill="none"
-        stroke="#ffe7a3"
+        stroke="#fff6e4"
         stroke-width="3.5"
         stroke-dasharray="18 16"
         stroke-linecap="round"
       />
       <!-- Car, top view, parked at the start of the journey -->
       <g transform="translate(304 508) rotate(6)">
-        <ellipse cx="6" cy="10" rx="36" ry="60" fill="#2b2447" opacity="0.16" />
-        <rect x="-33" y="-44" width="10" height="24" rx="4" fill="#39344e" />
-        <rect x="23" y="-44" width="10" height="24" rx="4" fill="#39344e" />
-        <rect x="-33" y="22" width="10" height="24" rx="4" fill="#39344e" />
-        <rect x="23" y="22" width="10" height="24" rx="4" fill="#39344e" />
-        <rect x="-31" y="-60" width="62" height="120" rx="17" fill="#f0816b" />
-        <rect x="-22" y="-64" width="18" height="10" rx="4" fill="#ffe9a8" />
-        <rect x="4" y="-64" width="18" height="10" rx="4" fill="#ffe9a8" />
-        <rect x="-22" y="55" width="18" height="9" rx="4" fill="#f26d7d" />
-        <rect x="4" y="55" width="18" height="9" rx="4" fill="#f26d7d" />
-        <rect x="-6" y="-60" width="12" height="34" rx="4" fill="#fff3e2" />
-        <rect x="-23" y="-19" width="46" height="50" rx="11" fill="#3f3959" />
-        <rect x="-17" y="-13" width="34" height="38" rx="8" fill="#fff3e2" />
-        <rect x="-5" y="-13" width="10" height="38" fill="#f0816b" />
-        <rect x="-25" y="62" width="50" height="9" rx="4" fill="#fff3e2" />
+        <ellipse cx="6" cy="10" rx="36" ry="60" fill="#2a1533" opacity="0.16" />
+        <rect x="-33" y="-44" width="10" height="24" rx="4" fill="#3a2c4e" />
+        <rect x="23" y="-44" width="10" height="24" rx="4" fill="#3a2c4e" />
+        <rect x="-33" y="22" width="10" height="24" rx="4" fill="#3a2c4e" />
+        <rect x="23" y="22" width="10" height="24" rx="4" fill="#3a2c4e" />
+        <rect x="-31" y="-60" width="62" height="120" rx="17" fill="#ef8a76" />
+        <rect x="-22" y="-64" width="18" height="10" rx="4" fill="#ffe6a6" />
+        <rect x="4" y="-64" width="18" height="10" rx="4" fill="#ffe6a6" />
+        <rect x="-22" y="55" width="18" height="9" rx="4" fill="#e5677a" />
+        <rect x="4" y="55" width="18" height="9" rx="4" fill="#e5677a" />
+        <rect x="-6" y="-60" width="12" height="34" rx="4" fill="#fff4e2" />
+        <rect x="-23" y="-19" width="46" height="50" rx="11" fill="#3b2a4a" />
+        <rect x="-17" y="-13" width="34" height="38" rx="8" fill="#fff4e2" />
+        <rect x="-5" y="-13" width="10" height="38" fill="#ef8a76" />
+        <rect x="-25" y="62" width="50" height="9" rx="4" fill="#fff4e2" />
       </g>
       <!-- Soft sun -->
-      <circle cx="118" cy="84" r="30" fill="#fff3d2" opacity="0.95" />
-      <circle cx="118" cy="84" r="52" fill="#ffe0a6" opacity="0.28" />
+      <circle cx="118" cy="84" r="30" fill="#fff1c4" opacity="0.95" />
+      <circle cx="118" cy="84" r="52" fill="#ffe2a0" opacity="0.28" />
     </svg>
   </div>
   <canvas bind:this={canvas} class="webgl"></canvas>
@@ -231,6 +231,7 @@
     class="tuner-toggle"
     aria-expanded={tunerOpen}
     aria-controls="scene-tuner-panel"
+    aria-label="Tune scene framing"
     onclick={() => (tunerOpen = !tunerOpen)}
   >
     <svg
@@ -325,9 +326,9 @@
     opacity: var(--night);
     background: linear-gradient(
       180deg,
-      rgba(30, 26, 104, 0.62) 0%,
-      rgba(44, 34, 118, 0.4) 55%,
-      rgba(30, 22, 92, 0.56) 100%
+      rgba(58, 28, 104, 0.6) 0%,
+      rgba(86, 46, 134, 0.4) 55%,
+      rgba(52, 26, 98, 0.56) 100%
     );
     mix-blend-mode: multiply;
   }
@@ -546,6 +547,15 @@
     .scene-tuner {
       right: 0.75rem;
       bottom: 0.75rem;
+    }
+    /* Icon-only on phones so it never sits over hero buttons or cards. */
+    .tuner-toggle {
+      width: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+    .tuner-toggle span {
+      display: none;
     }
   }
 </style>

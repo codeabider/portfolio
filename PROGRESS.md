@@ -727,3 +727,45 @@ more controlled wheel glide.
   fight. Measured (CDP /about/): single 120px tick → lands exactly at 120;
   parallel burst of 10×120px (1200px requested) → settles at ~765px
   (0.85 × 900); 25×160px burst → still ≈ one viewport.
+
+### N5 — "Butter & Plum" palette + Outfit type + scene colour refresh (inspiration image)
+
+Owner supplied an inspiration reference (butter-cream page, deep plum type and
+pill button, rounded geometric sans, pastel clay-like 3D scene with a coral
+car, white-dashed grey road, turquoise sea on the right, flower beds): keep
+the layout and unboxed scene, adopt the colours/fonts/scene tones.
+
+- Fonts: `@fontsource-variable/outfit` replaces `@fontsource-variable/fraunces`
+  as `--font-display` (600 weight, tight tracking; fallbacks Avenir Next /
+  Segoe UI / system-ui). Inter body + JetBrains Mono micro-labels unchanged.
+  Heading scale retuned for Outfit; home hero `clamp(2.7rem, 5.2vw, 4.5rem)`.
+- Day tokens: bg `#fbf4dc`, bg-2 `#f5ebcd`, surface `#fff9ea` → `#f3e6c6`;
+  ink `#3b1e45`, ink-2 `#553360`, muted `#6e5478`; accent (primary buttons,
+  links) deep plum `#4a2255` with hover `#5e2e6b` and cream ink `#fff8e6`;
+  accent-2 teal `#177377` (numbers/secondary marks); new `--coral` `#b54b37`
+  (text-safe) and `--coral-pop` `#e9836c` (dots/cues/arrow); pastels warmed
+  (`#ffd9c2`, `#f8c8c6`, `#fbe9b0`, `#c9ecd8`, `#c2e4f2`, `#dcd2f5`, `#f5ddb0`).
+  All text/accent pairs re-checked ≥ 4.7:1 (ink 13.1, muted 6.0, accent 11.6,
+  accent-ink on accent 12.0, teal 5.1, coral 4.74).
+- Night tokens: deep aubergine ground `#1d1329` / surfaces `#2a1d3d` →
+  `#40305a`, cream ink `#fbf2e2`, butter-gold accent `#f6ce8e` (ink `#2a1630`),
+  teal accent-2 `#86d9d2`; app.html + toggle theme-color updated.
+- Scene (`journey.ts`): palette warmed/refreshed — turquoise sea (`#a6ede2` →
+  `#3fc4cf`), grey road `#b7b4c3` with white edge lines and white dashes, paler
+  golden sand, richer pastel greens, coral car `#ef8a76` with plum glass; new
+  instanced wildflower beds (≈190 clusters, 6 colours) scattered along both
+  road edges (skipping water). Night lighting shifted from blue to violet
+  (`#c7b9ff`/`#a58ff0`/`#7a5fb8` → `#d0c4ff`/`#a693f2`/`#775dbb`) and the
+  `.grade-night` veil to plum-indigo so the coast reads as violet dusk with a
+  blue sea.
+- Poster SVG recoloured to the same tones; 7 project-preview SVGs remapped
+  (plum primary, teal secondary, cream panels, plum-tint borders); favicon
+  redrawn (peach→lilac tile, plum HB, coral dot). Monogram dot, positioning
+  dot, cue dot, trail "now" dot and trail arrow moved to `--coral-pop`.
+- Tuner button becomes icon-only (40px, aria-label) on ≤900px so it no longer
+  overlaps hero buttons on phones.
+- Verified (CDP): home hero / XP / work row / coast / finale + night-theme hero
+  screenshots reviewed; 18/18 route×viewport sweep clean (0 overflow, 1 H1,
+  0 missing alt, 0 console errors, Outfit on every H1); no-JS (poster, mobile
+  header/nav, cursor hidden), reduced motion and WebGL-off fallbacks still
+  pass; check 0/0, lint 0, 17 tests, build green.

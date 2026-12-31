@@ -77,14 +77,102 @@ type DayKey = {
 
 // Time-of-day keys along page progress: sunrise → day → sunset → night.
 const DAY_KEYS: DayKey[] = [
-  { p: 0.0, dir: '#ffd0a4', di: 2.05, sky: '#ffe3cf', gnd: '#c7b4e2', hi: 1.55, bg: '#f7d9cf', dawn: 1, dusk: 0, night: 0 },
-  { p: 0.16, dir: '#ffe2c4', di: 2.15, sky: '#fff0e1', gnd: '#d4e2d2', hi: 1.85, bg: '#e6edf0', dawn: 0.5, dusk: 0, night: 0 },
-  { p: 0.3, dir: '#fff6e9', di: 2.1, sky: '#e8f5ff', gnd: '#d3e9d8', hi: 2.0, bg: '#dceff5', dawn: 0, dusk: 0, night: 0 },
-  { p: 0.58, dir: '#fff2df', di: 2.05, sky: '#eaf4ff', gnd: '#d6e8d8', hi: 1.95, bg: '#e0eef3', dawn: 0, dusk: 0, night: 0 },
-  { p: 0.7, dir: '#ffc59a', di: 2.1, sky: '#ffe0d2', gnd: '#c2aedd', hi: 1.55, bg: '#f2d1ce', dawn: 0, dusk: 0.7, night: 0.04 },
-  { p: 0.8, dir: '#ffa98d', di: 1.95, sky: '#f4c6d8', gnd: '#a193cf', hi: 1.45, bg: '#d6b0c9', dawn: 0, dusk: 1, night: 0.36 },
-  { p: 0.9, dir: '#bcc4ff', di: 1.45, sky: '#9aa2ec', gnd: '#6d6ab0', hi: 1.35, bg: '#232350', dawn: 0, dusk: 0.2, night: 0.9 },
-  { p: 1.0, dir: '#ccd3ff', di: 1.55, sky: '#99a1ee', gnd: '#6a67b2', hi: 1.45, bg: '#16152e', dawn: 0, dusk: 0, night: 1 }
+  {
+    p: 0.0,
+    dir: '#ffd0a4',
+    di: 2.05,
+    sky: '#ffe3cf',
+    gnd: '#c7b4e2',
+    hi: 1.55,
+    bg: '#f7d9cf',
+    dawn: 1,
+    dusk: 0,
+    night: 0
+  },
+  {
+    p: 0.16,
+    dir: '#ffe2c4',
+    di: 2.15,
+    sky: '#fff0e1',
+    gnd: '#d4e2d2',
+    hi: 1.85,
+    bg: '#e6edf0',
+    dawn: 0.5,
+    dusk: 0,
+    night: 0
+  },
+  {
+    p: 0.3,
+    dir: '#fff6e9',
+    di: 2.1,
+    sky: '#e8f5ff',
+    gnd: '#d3e9d8',
+    hi: 2.0,
+    bg: '#dceff5',
+    dawn: 0,
+    dusk: 0,
+    night: 0
+  },
+  {
+    p: 0.58,
+    dir: '#fff2df',
+    di: 2.05,
+    sky: '#eaf4ff',
+    gnd: '#d6e8d8',
+    hi: 1.95,
+    bg: '#e0eef3',
+    dawn: 0,
+    dusk: 0,
+    night: 0
+  },
+  {
+    p: 0.7,
+    dir: '#ffc59a',
+    di: 2.1,
+    sky: '#ffe0d2',
+    gnd: '#c2aedd',
+    hi: 1.55,
+    bg: '#f2d1ce',
+    dawn: 0,
+    dusk: 0.7,
+    night: 0.04
+  },
+  {
+    p: 0.8,
+    dir: '#ffa98d',
+    di: 1.95,
+    sky: '#f4c6d8',
+    gnd: '#a193cf',
+    hi: 1.45,
+    bg: '#d6b0c9',
+    dawn: 0,
+    dusk: 1,
+    night: 0.36
+  },
+  {
+    p: 0.9,
+    dir: '#bcc4ff',
+    di: 1.45,
+    sky: '#9aa2ec',
+    gnd: '#6d6ab0',
+    hi: 1.35,
+    bg: '#232350',
+    dawn: 0,
+    dusk: 0.2,
+    night: 0.9
+  },
+  {
+    p: 1.0,
+    dir: '#ccd3ff',
+    di: 1.55,
+    sky: '#99a1ee',
+    gnd: '#6a67b2',
+    hi: 1.45,
+    bg: '#16152e',
+    dawn: 0,
+    dusk: 0,
+    night: 1
+  }
 ];
 
 function mulberry32(seed: number) {
@@ -134,12 +222,23 @@ function roadBase(u: number) {
 class TriBag {
   pos: number[] = [];
   col: number[] = [];
-  tri(a: [number, number, number], b: [number, number, number], c: [number, number, number], hex: string) {
+  tri(
+    a: [number, number, number],
+    b: [number, number, number],
+    c: [number, number, number],
+    hex: string
+  ) {
     const k = C(hex);
     this.pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
     for (let i = 0; i < 3; i++) this.col.push(k.r, k.g, k.b);
   }
-  quad(a: [number, number, number], b: [number, number, number], c: [number, number, number], d: [number, number, number], hex: string) {
+  quad(
+    a: [number, number, number],
+    b: [number, number, number],
+    c: [number, number, number],
+    d: [number, number, number],
+    hex: string
+  ) {
     this.tri(a, b, c, hex);
     this.tri(a, c, d, hex);
   }
@@ -161,7 +260,11 @@ export type JourneyOptions = {
 
 export type JourneyController = { dispose: () => void };
 
-export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, options: JourneyOptions = {}): JourneyController {
+export function createJourney(
+  canvas: HTMLCanvasElement,
+  stage: HTMLElement,
+  options: JourneyOptions = {}
+): JourneyController {
   const reduced = Boolean(options.reduced);
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -233,7 +336,10 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       else if (z > -322) land = 1.15 + hills(x, z) * 0.85;
       else if (z > -452) {
         const away = smooth(8, 38, near.dist);
-        land = 1.1 + hills(x, z) * 0.7 + away * 6.2 * (0.55 + 0.45 * Math.sin(x * 0.08 + z * 0.05 + 1.1));
+        land =
+          1.1 +
+          hills(x, z) * 0.7 +
+          away * 6.2 * (0.55 + 0.45 * Math.sin(x * 0.08 + z * 0.05 + 1.1));
       } else land = 1.0 + hills(x, z) * 0.5;
       if (d < SAND_DEPTH + 10) {
         const bh = -0.25 + 1.35 + 0.09 * Math.sin(x * 0.21 + z * 0.17);
@@ -300,7 +406,12 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       const x0 = GX(ix);
       const x1 = GX(ix + 1);
       const cx = (x0 + x1) / 2;
-      const rd = (rdist[iz * gw + ix]! + rdist[iz * gw + ix + 1]! + rdist[(iz + 1) * gw + ix]! + rdist[(iz + 1) * gw + ix + 1]!) / 4;
+      const rd =
+        (rdist[iz * gw + ix]! +
+          rdist[iz * gw + ix + 1]! +
+          rdist[(iz + 1) * gw + ix]! +
+          rdist[(iz + 1) * gw + ix + 1]!) /
+        4;
       const hex = groundColor(cx, cz, rd);
       const a: [number, number, number] = [x0, H(ix, iz), z0];
       const b: [number, number, number] = [x1, H(ix + 1, iz), z0];
@@ -315,7 +426,10 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       }
     }
   }
-  const groundMesh = new THREE.Mesh(ground.geometry(), new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  const groundMesh = new THREE.Mesh(
+    ground.geometry(),
+    new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })
+  );
   groundMesh.frustumCulled = false;
   scene.add(groundMesh);
 
@@ -338,7 +452,10 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
     }
     seaGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   }
-  const seaMesh = new THREE.Mesh(seaGeo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  const seaMesh = new THREE.Mesh(
+    seaGeo,
+    new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })
+  );
   seaMesh.position.set(0, 0.02, seaCenterZ);
   seaMesh.frustumCulled = false;
   scene.add(seaMesh);
@@ -398,8 +515,16 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       const a1 = ((s + 2) / segs) * Math.PI * 2;
       const r = 4.4;
       const c: [number, number, number] = [end.x, end.y, end.z];
-      const pa: [number, number, number] = [end.x + Math.cos(a0) * r, end.y, end.z + Math.sin(a0) * r];
-      const pb: [number, number, number] = [end.x + Math.cos(a1) * r, end.y, end.z + Math.sin(a1) * r];
+      const pa: [number, number, number] = [
+        end.x + Math.cos(a0) * r,
+        end.y,
+        end.z + Math.sin(a0) * r
+      ];
+      const pb: [number, number, number] = [
+        end.x + Math.cos(a1) * r,
+        end.y,
+        end.z + Math.sin(a1) * r
+      ];
       roadBag.tri(c, pb, pa, PAL.road);
     }
   }
@@ -407,7 +532,10 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   const roadMesh = new THREE.Mesh(roadBag.geometry(), roadMat);
   roadMesh.frustumCulled = false;
   scene.add(roadMesh);
-  const dashMesh = new THREE.Mesh(dashBag.geometry(), new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const dashMesh = new THREE.Mesh(
+    dashBag.geometry(),
+    new THREE.MeshLambertMaterial({ vertexColors: true })
+  );
   dashMesh.frustumCulled = false;
   scene.add(dashMesh);
 
@@ -415,7 +543,12 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   const dummy = new THREE.Object3D();
   type Placement = { x: number; y: number; z: number; s: number; rot: number; tint: number };
 
-  function scatter(count: number, zMin: number, zMax: number, opts: { minRoad: number; minD: number; xSpread: number; seed: number; minZ?: number }) {
+  function scatter(
+    count: number,
+    zMin: number,
+    zMax: number,
+    opts: { minRoad: number; minD: number; xSpread: number; seed: number; minZ?: number }
+  ) {
     const r = mulberry32(opts.seed);
     const out: Placement[] = [];
     let guard = 0;
@@ -426,12 +559,26 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       if (d < opts.minD) continue;
       const near = nearest(x, z);
       if (near.dist < opts.minRoad) continue;
-      out.push({ x, y: terrainHeight(x, z, near), z, s: 0.8 + r() * 0.6, rot: r() * Math.PI * 2, tint: r() });
+      out.push({
+        x,
+        y: terrainHeight(x, z, near),
+        z,
+        s: 0.8 + r() * 0.6,
+        rot: r() * Math.PI * 2,
+        tint: r()
+      });
     }
     return out;
   }
 
-  function instanced(geo: THREE.BufferGeometry, mat: THREE.Material, items: Placement[], yOff: (p: Placement) => number, scaleFn: (p: Placement, d: THREE.Object3D) => void, colorFn?: (p: Placement) => string) {
+  function instanced(
+    geo: THREE.BufferGeometry,
+    mat: THREE.Material,
+    items: Placement[],
+    yOff: (p: Placement) => number,
+    scaleFn: (p: Placement, d: THREE.Object3D) => void,
+    colorFn?: (p: Placement) => string
+  ) {
     const mesh = new THREE.InstancedMesh(geo, mat, items.length);
     items.forEach((p, i) => {
       dummy.position.set(p.x, p.y + yOff(p), p.z);
@@ -461,8 +608,21 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   ];
   const pineCone = new THREE.ConeGeometry(1.12, 3.0, 6);
   const pineTrunk = new THREE.CylinderGeometry(0.2, 0.28, 1.0, 5);
-  instanced(pineCone, foliageMat, pines, () => 1.95, (p, d) => d.scale.set(p.s, p.s * 1.05, p.s), (p) => pick(PAL.pine, p.tint));
-  instanced(pineTrunk, trunkMat, pines, () => 0.45, (p, d) => d.scale.set(p.s, p.s, p.s));
+  instanced(
+    pineCone,
+    foliageMat,
+    pines,
+    () => 1.95,
+    (p, d) => d.scale.set(p.s, p.s * 1.05, p.s),
+    (p) => pick(PAL.pine, p.tint)
+  );
+  instanced(
+    pineTrunk,
+    trunkMat,
+    pines,
+    () => 0.45,
+    (p, d) => d.scale.set(p.s, p.s, p.s)
+  );
 
   // Round (and blossom) trees — country lanes, hills and a few at the coast.
   const roundTrees = [
@@ -472,13 +632,34 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   ];
   const blob = new THREE.IcosahedronGeometry(1.4, 0);
   const roundTrunk = new THREE.CylinderGeometry(0.22, 0.3, 1.3, 5);
-  instanced(blob, foliageMat, roundTrees, () => 2.0, (p, d) => d.scale.set(p.s, p.s * 1.05, p.s), (p) => (p.tint > 0.62 ? pick(PAL.blossom, (p.tint - 0.62) / 0.38) : pick(PAL.roundTree, p.tint / 0.62)));
-  instanced(roundTrunk, trunkMat, roundTrees, () => 0.55, (p, d) => d.scale.set(p.s, p.s, p.s));
+  instanced(
+    blob,
+    foliageMat,
+    roundTrees,
+    () => 2.0,
+    (p, d) => d.scale.set(p.s, p.s * 1.05, p.s),
+    (p) =>
+      p.tint > 0.62 ? pick(PAL.blossom, (p.tint - 0.62) / 0.38) : pick(PAL.roundTree, p.tint / 0.62)
+  );
+  instanced(
+    roundTrunk,
+    trunkMat,
+    roundTrees,
+    () => 0.55,
+    (p, d) => d.scale.set(p.s, p.s, p.s)
+  );
 
   // Rocks in the hills.
   const rocks = scatter(34, -450, -322, { minRoad: 5.6, minD: 50, xSpread: 40, seed: 31 });
   const rockGeo = new THREE.DodecahedronGeometry(0.9, 0);
-  instanced(rockGeo, rockMat, rocks, () => 0.28, (p, d) => d.scale.set(p.s * 1.15, p.s * 0.8, p.s), (p) => pick(PAL.rock, p.tint));
+  instanced(
+    rockGeo,
+    rockMat,
+    rocks,
+    () => 0.28,
+    (p, d) => d.scale.set(p.s * 1.15, p.s * 0.8, p.s),
+    (p) => pick(PAL.rock, p.tint)
+  );
 
   // Palms near the beach + hillside.
   const palmSpots: { x: number; z: number; s: number }[] = [];
@@ -494,11 +675,24 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       palmSpots.push({ x, z, s: 0.85 + r() * 0.35 });
     }
   }
-  const palmTrunks: Placement[] = palmSpots.map((p, i) => ({ x: p.x, y: terrainHeight(p.x, p.z), z: p.z, s: p.s, rot: i, tint: 0 }));
-  instanced(new THREE.CylinderGeometry(0.16, 0.3, 3.3, 6), new THREE.MeshLambertMaterial({ flatShading: true, color: PAL.palmTrunk }), palmTrunks, () => 1.65, (p, d) => {
-    d.rotation.set(0, p.rot, 0.09);
-    d.scale.set(p.s, p.s, p.s);
-  });
+  const palmTrunks: Placement[] = palmSpots.map((p, i) => ({
+    x: p.x,
+    y: terrainHeight(p.x, p.z),
+    z: p.z,
+    s: p.s,
+    rot: i,
+    tint: 0
+  }));
+  instanced(
+    new THREE.CylinderGeometry(0.16, 0.3, 3.3, 6),
+    new THREE.MeshLambertMaterial({ flatShading: true, color: PAL.palmTrunk }),
+    palmTrunks,
+    () => 1.65,
+    (p, d) => {
+      d.rotation.set(0, p.rot, 0.09);
+      d.scale.set(p.s, p.s, p.s);
+    }
+  );
   const frondGeo = new THREE.ConeGeometry(0.36, 2.5, 4);
   const fronds = new THREE.InstancedMesh(frondGeo, foliageMat, palmSpots.length * 7);
   {
@@ -545,20 +739,60 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       umbrellaSpots.push({ x, z, s: 0.85 + r() * 0.25, tint: r(), rot: r() * Math.PI });
     }
   }
-  const umbItems: Placement[] = umbrellaSpots.map((p) => ({ x: p.x, y: terrainHeight(p.x, p.z), z: p.z, s: p.s, rot: p.rot, tint: p.tint }));
-  instanced(new THREE.ConeGeometry(1.55, 0.62, 8), foliageMat, umbItems, () => 2.0, (p, d) => {
-    d.scale.set(p.s, p.s, p.s);
-  }, (p) => pick(PAL.umbrella, p.tint));
-  instanced(new THREE.CylinderGeometry(0.05, 0.05, 2.0, 5), trunkMat, umbItems, () => 1.0, (p, d) => d.scale.set(p.s, p.s, p.s));
-  const towelItems: Placement[] = umbrellaSpots.map((p, i) => ({ x: p.x + 1.6 * p.s, y: terrainHeight(p.x + 1.6 * p.s, p.z + 0.6), z: p.z + 0.6, s: p.s, rot: p.rot + 0.3, tint: (i % 4) / 4 }));
-  instanced(new THREE.BoxGeometry(1.05, 0.06, 2.0), new THREE.MeshLambertMaterial({ flatShading: true }), towelItems, () => 0.05, (p, d) => d.scale.set(p.s, 1, p.s), (p) => pick(['#fff1e0', '#f9cfd3', '#d9cdf3', '#c9e8dd'], p.tint));
+  const umbItems: Placement[] = umbrellaSpots.map((p) => ({
+    x: p.x,
+    y: terrainHeight(p.x, p.z),
+    z: p.z,
+    s: p.s,
+    rot: p.rot,
+    tint: p.tint
+  }));
+  instanced(
+    new THREE.ConeGeometry(1.55, 0.62, 8),
+    foliageMat,
+    umbItems,
+    () => 2.0,
+    (p, d) => {
+      d.scale.set(p.s, p.s, p.s);
+    },
+    (p) => pick(PAL.umbrella, p.tint)
+  );
+  instanced(
+    new THREE.CylinderGeometry(0.05, 0.05, 2.0, 5),
+    trunkMat,
+    umbItems,
+    () => 1.0,
+    (p, d) => d.scale.set(p.s, p.s, p.s)
+  );
+  const towelItems: Placement[] = umbrellaSpots.map((p, i) => ({
+    x: p.x + 1.6 * p.s,
+    y: terrainHeight(p.x + 1.6 * p.s, p.z + 0.6),
+    z: p.z + 0.6,
+    s: p.s,
+    rot: p.rot + 0.3,
+    tint: (i % 4) / 4
+  }));
+  instanced(
+    new THREE.BoxGeometry(1.05, 0.06, 2.0),
+    new THREE.MeshLambertMaterial({ flatShading: true }),
+    towelItems,
+    () => 0.05,
+    (p, d) => d.scale.set(p.s, 1, p.s),
+    (p) => pick(['#fff1e0', '#f9cfd3', '#d9cdf3', '#c9e8dd'], p.tint)
+  );
 
   // Hay bales in the country fields.
   const bales = scatter(12, -130, 10, { minRoad: 8, minD: 60, xSpread: 36, seed: 41 });
-  instanced(new THREE.CylinderGeometry(0.6, 0.6, 0.9, 8), new THREE.MeshLambertMaterial({ flatShading: true, color: '#f6d88e' }), bales, () => 0.32, (p, d) => {
-    d.rotation.set(Math.PI / 2, p.rot, 0);
-    d.scale.set(p.s, p.s, p.s);
-  });
+  instanced(
+    new THREE.CylinderGeometry(0.6, 0.6, 0.9, 8),
+    new THREE.MeshLambertMaterial({ flatShading: true, color: '#f6d88e' }),
+    bales,
+    () => 0.32,
+    (p, d) => {
+      d.rotation.set(Math.PI / 2, p.rot, 0);
+      d.scale.set(p.s, p.s, p.s);
+    }
+  );
 
   // ------------------------------------------------------------- clouds
   const CLOUDS = 6;
@@ -579,10 +813,23 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       puffList: puffs
     };
   });
-  const cloudMat = new THREE.MeshLambertMaterial({ flatShading: true, transparent: true, opacity: 0.88 });
-  const cloudMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.35, 0), cloudMat, CLOUDS * PUFFS);
+  const cloudMat = new THREE.MeshLambertMaterial({
+    flatShading: true,
+    transparent: true,
+    opacity: 0.88
+  });
+  const cloudMesh = new THREE.InstancedMesh(
+    new THREE.IcosahedronGeometry(1.35, 0),
+    cloudMat,
+    CLOUDS * PUFFS
+  );
   cloudMesh.frustumCulled = false;
-  const cloudShadowMat = new THREE.MeshBasicMaterial({ color: '#2b2447', transparent: true, opacity: 0.11, depthWrite: false });
+  const cloudShadowMat = new THREE.MeshBasicMaterial({
+    color: '#2b2447',
+    transparent: true,
+    opacity: 0.11,
+    depthWrite: false
+  });
   const shadowGeo = new THREE.CircleGeometry(1, 18);
   const cloudShadowMesh = new THREE.InstancedMesh(shadowGeo, cloudShadowMat, CLOUDS);
   cloudShadowMesh.frustumCulled = false;
@@ -603,7 +850,14 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
   }
   const fireGeo = new THREE.BufferGeometry();
   fireGeo.setAttribute('position', new THREE.BufferAttribute(fireBase.slice(), 3));
-  const fireMat = new THREE.PointsMaterial({ color: '#ffe7a0', size: 0.34, sizeAttenuation: true, transparent: true, opacity: 0, depthWrite: false });
+  const fireMat = new THREE.PointsMaterial({
+    color: '#ffe7a0',
+    size: 0.34,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false
+  });
   const fireflies = new THREE.Points(fireGeo, fireMat);
   fireflies.frustumCulled = false;
   scene.add(fireflies);
@@ -626,7 +880,16 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
     const cream = lam('#fff3e2');
     const glass = lam('#3f3959', { emissive: new THREE.Color('#3f3959'), emissiveIntensity: 0.25 });
     const tire = lam('#39344e');
-    const add = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) => {
+    const add = (
+      geo: THREE.BufferGeometry,
+      mat: THREE.Material,
+      x: number,
+      y: number,
+      z: number,
+      rx = 0,
+      ry = 0,
+      rz = 0
+    ) => {
       const m = new THREE.Mesh(geo, mat);
       m.position.set(x, y, z);
       m.rotation.set(rx, ry, rz);
@@ -634,11 +897,30 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       return m;
     };
     // Shadow pool
-    const shadow = add(new THREE.CircleGeometry(1, 18), new THREE.MeshBasicMaterial({ color: '#241f3d', transparent: true, opacity: 0.24, depthWrite: false }), 0.18, 0.02, 0.25, -Math.PI / 2, 0, 0);
+    const shadow = add(
+      new THREE.CircleGeometry(1, 18),
+      new THREE.MeshBasicMaterial({
+        color: '#241f3d',
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false
+      }),
+      0.18,
+      0.02,
+      0.25,
+      -Math.PI / 2,
+      0,
+      0
+    );
     shadow.scale.set(1.5, 2.7, 1);
     // Wheels (visible at the corners from above)
     const wheel = new THREE.CylinderGeometry(0.38, 0.38, 0.3, 10);
-    for (const [wx, wz] of [[-1.02, -1.32], [1.02, -1.32], [-1.02, 1.36], [1.02, 1.36]] as const) {
+    for (const [wx, wz] of [
+      [-1.02, -1.32],
+      [1.02, -1.32],
+      [-1.02, 1.36],
+      [1.02, 1.36]
+    ] as const) {
       add(wheel, tire, wx, 0.38, wz, 0, 0, Math.PI / 2);
     }
     // Lower body, hood and trunk
@@ -687,7 +969,17 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
     gnd: new THREE.Color(k.gnd),
     bg: new THREE.Color(k.bg)
   }));
-  const cur = { dir: new THREE.Color(), sky: new THREE.Color(), gnd: new THREE.Color(), bg: new THREE.Color(), di: 2, hi: 1.6, dawn: 1, dusk: 0, night: 0 };
+  const cur = {
+    dir: new THREE.Color(),
+    sky: new THREE.Color(),
+    gnd: new THREE.Color(),
+    bg: new THREE.Color(),
+    di: 2,
+    hi: 1.6,
+    dawn: 1,
+    dusk: 0,
+    night: 0
+  };
   function sampleDay(p: number) {
     let i = 0;
     while (i < DAY_KEYS.length - 2 && p > DAY_KEYS[i + 1]!.p) i++;
@@ -800,7 +1092,12 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
         const bx = fireBase[i * 3]!;
         const by = fireBase[i * 3 + 1]!;
         const bz = fireBase[i * 3 + 2]!;
-        fpos.setXYZ(i, bx + Math.sin(time * 0.6 + i * 1.7) * 0.9, by + Math.sin(time * 0.9 + i * 2.3) * 0.35, bz + Math.cos(time * 0.5 + i) * 0.9);
+        fpos.setXYZ(
+          i,
+          bx + Math.sin(time * 0.6 + i * 1.7) * 0.9,
+          by + Math.sin(time * 0.9 + i * 2.3) * 0.35,
+          bz + Math.cos(time * 0.5 + i) * 0.9
+        );
       }
       fpos.needsUpdate = true;
     }
@@ -810,7 +1107,10 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
       for (let i = 0; i < seaPos.count; i++) {
         const sx = seaPos.getX(i);
         const sz = seaPos.getZ(i) + seaCenterZ;
-        seaPos.setY(i, 0.04 + 0.13 * Math.sin(sx * 0.16 + time * 0.85) + 0.08 * Math.sin(sz * 0.23 - time * 0.6));
+        seaPos.setY(
+          i,
+          0.04 + 0.13 * Math.sin(sx * 0.16 + time * 0.85) + 0.08 * Math.sin(sz * 0.23 - time * 0.6)
+        );
       }
       seaPos.needsUpdate = true;
     }
@@ -818,7 +1118,7 @@ export function createJourney(canvas: HTMLCanvasElement, stage: HTMLElement, opt
     // Cloud drift + ground shadows.
     for (let c = 0; c < CLOUDS; c++) {
       const def = cloudDefs[c]!;
-      const cx = (((def.x0 + 75 + (reduced ? 0 : time * def.speed)) % 150) + 150) % 150 - 75;
+      const cx = ((((def.x0 + 75 + (reduced ? 0 : time * def.speed)) % 150) + 150) % 150) - 75;
       for (let k = 0; k < PUFFS; k++) {
         const puff = def.puffList[k]!;
         cloudP.set(cx + puff.ox, def.y + puff.oy, def.z + puff.oz);

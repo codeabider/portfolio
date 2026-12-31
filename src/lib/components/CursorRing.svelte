@@ -20,6 +20,7 @@
       wrap.style.display = 'none';
       return;
     }
+    wrap.classList.add('is-on');
     let x = -100;
     let y = -100;
     let dx = -100;
@@ -69,19 +70,29 @@
   });
 </script>
 
-<div bind:this={root} class="cursor-pebble {hover ? 'is-hover' : ''} {active ? 'is-active' : ''}" aria-hidden="true">
+<div
+  bind:this={root}
+  class="cursor-pebble {hover ? 'is-hover' : ''} {active ? 'is-active' : ''}"
+  aria-hidden="true"
+>
   <span class="cursor-ring"></span>
   <span bind:this={dot} class="cursor-dot"></span>
 </div>
 
 <style>
+  /* Hidden until JS confirms a fine pointer without reduced motion, so
+     nothing is ever painted at the unpositioned top-left corner. */
   .cursor-pebble {
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 200;
     pointer-events: none;
     will-change: transform;
+  }
+  .cursor-pebble:global(.is-on) {
+    display: block;
   }
   .cursor-ring,
   .cursor-dot {

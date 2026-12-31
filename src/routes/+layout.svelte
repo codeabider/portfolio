@@ -76,7 +76,8 @@
     </a>
     <nav class="desktop-nav" aria-label="Primary">
       {#each nav as item}
-        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a
+        >
       {/each}
     </nav>
     <button
@@ -87,12 +88,33 @@
       title={night ? 'Switch to day theme' : 'Switch to night theme'}
     >
       {#if night}
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          <path
+            d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"
+          />
         </svg>
       {:else}
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
         </svg>
       {/if}
@@ -107,11 +129,29 @@
       onclick={() => (menuOpen = !menuOpen)}
     >
       {#if menuOpen}
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <path d="M4 4l12 12M16 4L4 16" />
         </svg>
       {:else}
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <path d="M3 6h14M3 10h14M3 14h9" />
         </svg>
       {/if}
@@ -122,7 +162,11 @@
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
     <div class="wrap">
       {#each nav as item}
-        <a href={item.href} onclick={() => closeMenu(false)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+        <a
+          href={item.href}
+          onclick={() => closeMenu(false)}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
           {item.label}
         </a>
       {/each}
@@ -143,7 +187,10 @@
       <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </nav>
-    <p class="copyright">© {new Date().getFullYear()} {profile.name}. Built with SvelteKit · static site.</p>
+    <p class="copyright">
+      © {new Date().getFullYear()}
+      {profile.name}. Built with SvelteKit · static site.
+    </p>
   </div>
 </footer>
 
@@ -312,7 +359,8 @@
     }
   }
   @media (scripting: none) {
-    .menu-btn {
+    .menu-btn,
+    .theme-btn {
       display: none;
     }
   }
@@ -321,10 +369,12 @@
       display: block;
     }
     /* Without JS the nav is always open: let the header flow above the page
-       instead of staying fixed over (and hiding) the hero. */
+       instead of staying fixed over (and hiding) the hero. It stays a
+       positioned element so it paints above the fixed home scene. */
     .site-header {
-      position: static;
+      position: relative;
       height: auto;
+      z-index: 10;
     }
     main {
       padding-top: 0;

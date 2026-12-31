@@ -1,9 +1,11 @@
 # Portfolio — Harshdeep Bilaiya
 
 A static, prerendered portfolio for a senior frontend engineer who also builds
-practical local-first AI systems. Design: **Signal City** — obsidian-blue
-surfaces, electric cyan signal, a sparing magenta spark, huge Space Grotesk
-display type; full system in [DESIGN.md](DESIGN.md).
+practical local-first AI systems. Design: **Pastel Journey** — warm cream
+paper, terracotta + iris accents, Fraunces display serif, an optional night
+theme, and a scroll-driven low-poly road-trip scene (sunrise country lane →
+daytime forest → sunset hills → moonlit beach) on the home page; full system
+in [DESIGN.md](DESIGN.md).
 
 Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 
@@ -13,9 +15,12 @@ Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
 - `@sveltejs/adapter-static` — every route prerendered, `404.html` fallback
 - Content layer: typed TypeScript files in `content/` (one file per project /
   case study, Markdown bodies rendered with `marked`)
-- Self-hosted fonts (no runtime Google Fonts requests): Space Grotesk variable
-  in `static/fonts/`, Inter Variable and JetBrains Mono Variable via
-  `@fontsource-variable/*`
+- Self-hosted fonts (no runtime Google Fonts requests, all via
+  `@fontsource-variable/*`): Fraunces Variable (display), Inter Variable
+  (body), JetBrains Mono Variable (labels)
+- `three` (tree-shaken, lazily imported as its own ~143 KB gzip chunk) for the
+  procedural home-page journey scene; a static SVG poster is the no-JS /
+  reduced-motion-before-load / WebGL-failure fallback
 - Vitest content-integrity tests, `svelte-check`, ESLint
 
 ## Quick start
@@ -42,14 +47,14 @@ src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
-  lib/components/       # Seo, Reveal, SignalField, AutoGallery, Parallax,
-                        # CursorRing, ProjectCard, Lightbox, ArchitectureDiagram,
-                        # CopyEmail, …
+  lib/components/       # Seo, Reveal, JourneyScene, CursorRing, ProjectCard,
+                        # Lightbox, ArchitectureDiagram, CopyEmail, SmoothScroll,
+                        # ScrollProgress, …
+  lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
   routes/               # /, /projects, /projects/[slug], /experience,
                         # /experience/[slug], /about, /contact, +error
 static/
   favicon.svg  og-image.png  .nojekyll  robots.txt
-  fonts/                    # Space Grotesk variable (latin + latin-ext)
   images/projects/<slug>/   # screenshots / original SVG illustrations
 .github/workflows/deploy.yml  # GitHub Pages (check → test → lint → build → deploy)
 ```

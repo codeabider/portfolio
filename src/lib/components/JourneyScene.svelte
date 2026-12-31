@@ -64,9 +64,19 @@
       </defs>
       <rect width="600" height="600" fill="url(#pj-bg)" />
       <!-- Sea + foam at the top of the frame -->
-      <path d="M0 0 H600 V118 C480 140 380 100 250 122 C160 136 70 112 0 132 Z" fill="url(#pj-sea)" />
-      <path d="M0 122 C70 104 160 128 250 114 C380 94 480 132 600 110 V140 C480 160 380 124 250 144 C160 158 70 134 0 150 Z" fill="#a8e4de" opacity="0.7" />
-      <path d="M0 132 C70 116 160 142 250 128 C380 108 480 146 600 126 V168 C470 186 380 148 250 170 C160 186 70 160 0 178 Z" fill="#f8e8cd" />
+      <path
+        d="M0 0 H600 V118 C480 140 380 100 250 122 C160 136 70 112 0 132 Z"
+        fill="url(#pj-sea)"
+      />
+      <path
+        d="M0 122 C70 104 160 128 250 114 C380 94 480 132 600 110 V140 C480 160 380 124 250 144 C160 158 70 134 0 150 Z"
+        fill="#a8e4de"
+        opacity="0.7"
+      />
+      <path
+        d="M0 132 C70 116 160 142 250 128 C380 108 480 146 600 126 V168 C470 186 380 148 250 170 C160 186 70 160 0 178 Z"
+        fill="#f8e8cd"
+      />
       <!-- Patchwork fields -->
       <path d="M0 190 L162 158 L238 292 L0 322 Z" fill="#f3d998" />
       <path d="M162 158 L392 128 L498 238 L238 292 Z" fill="#c2e3c7" />
@@ -198,17 +208,32 @@
   }
   .grade-dawn {
     opacity: var(--dawn);
-    background: linear-gradient(155deg, rgba(255, 164, 140, 0.55) 0%, rgba(255, 206, 158, 0.34) 40%, transparent 74%);
+    background: linear-gradient(
+      155deg,
+      rgba(255, 164, 140, 0.55) 0%,
+      rgba(255, 206, 158, 0.34) 40%,
+      transparent 74%
+    );
     mix-blend-mode: soft-light;
   }
   .grade-dusk {
     opacity: var(--dusk);
-    background: linear-gradient(205deg, rgba(255, 128, 112, 0.55) 0%, rgba(188, 120, 226, 0.42) 50%, transparent 84%);
+    background: linear-gradient(
+      205deg,
+      rgba(255, 128, 112, 0.55) 0%,
+      rgba(188, 120, 226, 0.42) 50%,
+      transparent 84%
+    );
     mix-blend-mode: soft-light;
   }
   .grade-night {
     opacity: var(--night);
-    background: linear-gradient(180deg, rgba(30, 26, 104, 0.62) 0%, rgba(44, 34, 118, 0.4) 55%, rgba(30, 22, 92, 0.56) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(30, 26, 104, 0.62) 0%,
+      rgba(44, 34, 118, 0.4) 55%,
+      rgba(30, 22, 92, 0.56) 100%
+    );
     mix-blend-mode: multiply;
   }
   .stars {
@@ -247,7 +272,12 @@
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     opacity: var(--sun-o);
-    background: radial-gradient(circle, #fff6dc 0 36%, #ffe1a8 37% 64%, rgba(255, 198, 152, 0.75) 65% 100%);
+    background: radial-gradient(
+      circle,
+      #fff6dc 0 36%,
+      #ffe1a8 37% 64%,
+      rgba(255, 198, 152, 0.75) 65% 100%
+    );
     box-shadow:
       0 0 36px 12px rgba(255, 216, 170, 0.6),
       0 0 110px 46px rgba(255, 194, 148, 0.36);
@@ -297,7 +327,13 @@
     }
     .veil {
       display: block;
-      background: linear-gradient(180deg, transparent 0%, transparent 28%, var(--bg) 58%, var(--bg) 100%);
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 28%,
+        var(--bg) 58%,
+        var(--bg) 100%
+      );
       transition: background-color var(--dur-2) var(--ease-out);
     }
   }

@@ -1,36 +1,39 @@
 ---
 name: Harshdeep Bilaiya — Portfolio
-description: Apple-product polish × cyberpunk: obsidian-blue surfaces, electric cyan signal, huge Space Grotesk type.
+description: Relaxed pastel road-trip — warm cream paper, terracotta + iris accents, Fraunces display serif, a scroll-driven low-poly journey scene and an opt-in night theme.
 colors:
-  obsidian: '#05070d'
-  obsidian-2: '#070c18'
-  surface: '#0b1222'
-  surface-2: '#101a30'
-  surface-3: '#18263f'
-  ink: '#f4f7ff'
-  ink-2: '#c6d2ea'
-  muted: '#9db1d4'
-  muted-dim: '#8ba0c4'
-  signal-cyan: '#2fe6ff'
-  signal-cyan-bright: '#6df0ff'
-  spark-magenta: '#ff4fd8'
-  caution-amber: '#ffb454'
-  accent-ink: '#03212b'
-  border: 'rgba(180, 205, 255, 0.14)'
-  border-strong: 'rgba(180, 205, 255, 0.28)'
+  bg: '#fbf5ec'
+  bg-2: '#f4eadf'
+  surface: '#fffbf6'
+  surface-2: '#faf1e7'
+  surface-3: '#f1e4d8'
+  ink: '#2e2a3f'
+  ink-2: '#4c4763'
+  muted: '#6a6482'
+  accent: '#b4503a'
+  accent-hover: '#9c4330'
+  accent-2: '#6d5ba8'
+  accent-ink: '#fff9f3'
+  warn: '#8a5a12'
+  pastel-peach: '#ffd9c7'
+  pastel-rose: '#f7c6d0'
+  pastel-butter: '#f9e7b5'
+  pastel-mint: '#cdebdD'
+  pastel-sky: '#c9e4f5'
+  pastel-lilac: '#dcd3f6'
+  pastel-sand: '#f6e3c3'
+  night-bg: '#16152b'
+  night-surface: '#211f3e'
+  night-ink: '#f7f1e8'
+  night-accent: '#f4a58f'
+  night-accent-2: '#c7b8f7'
 typography:
   display:
-    fontFamily: 'Space Grotesk, Inter Variable, system-ui, sans-serif'
-    fontSize: 'clamp(2.9rem, 7.5vw, 5.5rem)'
-    fontWeight: 700
-    lineHeight: '1.02'
-    letterSpacing: '-0.03em'
-  headline:
-    fontFamily: 'Space Grotesk, Inter Variable, system-ui, sans-serif'
-    fontSize: 'clamp(2rem, 4.5vw, 3.4rem)'
-    fontWeight: 700
-    lineHeight: '1.02'
-    letterSpacing: '-0.035em'
+    fontFamily: 'Fraunces Variable, Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif'
+    fontSize: 'clamp(2.9rem, 7.2vw, 5.5rem)'
+    fontWeight: 560
+    lineHeight: '0.98–1.05'
+    letterSpacing: '-0.02em to -0.028em'
   body:
     fontFamily: 'Inter Variable, system-ui, sans-serif'
     fontSize: '1.0625rem'
@@ -41,12 +44,11 @@ typography:
     fontSize: '0.8125rem'
     fontWeight: 400
     lineHeight: '1.4'
-    letterSpacing: '0.14em'
+    letterSpacing: '0.12–0.14em'
 rounded:
-  xs: '4px'
-  sm: '10px'
-  md: '18px'
-  lg: '26px'
+  sm: '12px'
+  md: '20px'
+  lg: '28px'
   pill: '999px'
 spacing:
   '1': '0.5rem'
@@ -58,26 +60,21 @@ spacing:
   '7': '8rem'
 components:
   button-primary:
-    backgroundColor: '{colors.signal-cyan}'
+    backgroundColor: '{colors.accent}'
     textColor: '{colors.accent-ink}'
     rounded: '{rounded.pill}'
-    padding: '0.7rem 1.4rem'
-  button-primary-hover:
-    backgroundColor: '{colors.signal-cyan-bright}'
-    textColor: '{colors.accent-ink}'
-    rounded: '{rounded.pill}'
-    padding: '0.7rem 1.4rem'
+    padding: '0.7rem 1.5rem'
   button-secondary:
-    backgroundColor: '{colors.surface-2}'
+    backgroundColor: 'rgba(255, 251, 246, 0.72)'
     textColor: '{colors.ink}'
     rounded: '{rounded.pill}'
-    padding: '0.7rem 1.4rem'
+    padding: '0.7rem 1.5rem'
   card:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.ink}'
     rounded: '{rounded.md}'
   badge:
-    backgroundColor: '{colors.obsidian}'
+    backgroundColor: 'rgba(255, 251, 246, 0.72)'
     textColor: '{colors.ink-2}'
     rounded: '{rounded.pill}'
     padding: '0.3rem 0.65rem'
@@ -85,137 +82,171 @@ components:
 
 ## Overview
 
-The visual world is **"Signal City"**: an Apple-style product site dropped into a
-cyberpunk night — deep obsidian-blue fields, one electric cyan signal, a sparing
-magenta spark, and type at product-launch scale. It replaces the former
-"Ink & signal" identity (ink-green, ivory, Fraunces serif, lime accent) entirely.
+The visual world is **"Pastel Journey"**: a calm, classy road-trip in pastel
+light. Day is the default — warm cream paper with terracotta and iris accents
+and a Fraunces serif — and a night theme is one click away (moon/sun toggle in
+the header, remembered in `localStorage`, applied before first paint). It
+replaces the former "Signal City" cyberpunk identity entirely.
 
-The physical scene: a recruiter or peer engineer scanning on a phone or laptop,
-often at night, in limited time. Dark surfaces keep the site calm at a glance;
-the cyan is reserved for what is current, actionable, or alive. Motion is
-scroll storytelling — an inertial wheel glide on fine pointers, pinned/sticky
-framing, horizontal snap galleries, staggered reveals and subtle parallax.
-Touch, keyboard, scrollbar and programmatic scrolling are never intercepted,
-and none of this animates for `prefers-reduced-motion`.
+The home page is the signature piece: a fixed, scroll-driven, top-down
+low-poly world rides along the right 58vw while copy scrolls in a 66vw left
+column that feathers into the scene. A coral car travels from a country lane
+through a forest, wildflower hills and finally a beach lookout while the light
+goes sunrise → day → sunset → night (moon, stars, headlights, fireflies). On
+phones the scene spans the viewport behind 70vw centred copy, with frosted
+paper plates where text would otherwise sit on the picture.
 
-Typography is the personality: Space Grotesk (self-hosted variable font,
-weights 300–700) at huge, tight sizes for display; Inter Variable for body;
-JetBrains Mono only for data, labels, numerals and code. Headings use
-`text-wrap: balance`; body copy uses `text-wrap: pretty` and a 64ch measure
-(`--measure`, in the 62–70ch band).
+Typography is the personality: Fraunces Variable (self-hosted, weights
+100–900, used at 560–600) for display, headings and card titles; Inter
+Variable for body; JetBrains Mono for eyebrows, labels, meta and numerals.
+Headings use `text-wrap: balance`; body copy uses `text-wrap: pretty` and a 64ch
+measure (`--measure`).
 
 ## Colors
 
-- **Obsidian `#05070d` / `#070c18`** — page ground and header/footer fields.
-- **Surfaces `#0b1222` → `#18263f`** — cards, side panels, inputs; always tinted
-  blue, never grey.
-- **Ink `#f4f7ff`, ink-2 `#c6d2ea`, muted `#9db1d4`, muted-dim `#8ba0c4`** — text
-  ramp; all verified ≥ 5.7:1 against every surface token (muted-dim only on
-  surfaces, never on accent).
-- **Signal cyan `#2fe6ff`** — primary actions, current nav, focus rings, selection,
-  data accents, and the one accent badge meaning "live" (on project detail
-  headers). Provenance/kind labels (`Screenshot`, project kind) and the
-  `Local-only` note stay neutral outline badges. Text on cyan is always
-  `--accent-ink` `#03212b`.
-- **Spark magenta `#ff4fd8`** — punctuation only: monogram dot, one pulse path in
-  the hero canvas, a few section glows. Never a body-text color on light.
-- **Caution amber `#ffb454`** — draft / review notices only.
-- **Borders** — translucent blue `rgba(180,205,255,.14/.28)`, full borders only;
-  no one-sided accent bars.
+Every component reads semantic tokens from `src/app.css`; raw colour appears
+only inside the token blocks and the scene palette.
+
+- **Day ground `#fbf5ec` / `#f4eadf`** — warm cream paper with soft peach,
+  lilac and mint ambient radial washes and 3.5% grain.
+- **Surfaces `#fffbf6` → `#f1e4d8`** — cards, panels, inputs; warm tints, never
+  grey.
+- **Ink `#2e2a3f`, ink-2 `#4c4763`, muted `#6a6482`** — text ramp; checked
+  ≥ 5.1:1 on ground and surface tokens.
+- **Accent terracotta `#b4503a`** — links, primary buttons, current nav,
+  eyebrows, focus rings, selection. Text on accent is `#fff9f3` (4.84:1).
+- **Secondary iris `#6d5ba8`** — quiet punctuation: numbers, tag dots, footer
+  dot, scroll-progress gradient end. Contrast ≥ 5.2:1 on day grounds.
+- **Pastels peach / rose / butter / mint / sky / lilac / sand** — scene
+  palette, monogram gradient, contact-panel wash, default state of decorative
+  art. They are surfaces, not text colours, except via `--on-pastel` (#2e2a3f).
+- **Warn `#8a5a12`** — draft / review notices only.
+- **Night theme** (`:root[data-theme='night']`): ground `#16152b`, surfaces
+  `#211f3e` → `#343059`, ink `#f7f1e8`, accent peach `#f4a58f` (accent-ink
+  `#2a1a1e`), secondary lilac `#c7b8f7`. All text/accent pairs checked
+  ≥ 6.7:1. `color-scheme` switches with the theme.
+- **Borders** — translucent ink `rgba(46,42,63,.12/.26)` day,
+  `rgba(242,232,255,.14/.30)` night.
 
 ## Typography
 
-Display: Space Grotesk 700, `clamp(2.9rem, 7.5vw, 5.5rem)`, letter-spacing
-−0.03em, line-height 1.02, balanced wraps. Headlines: same family,
-`clamp(2rem, 4.5vw, 3.4rem)`. Body: Inter Variable 1.0625rem / 1.65, measure
-capped at 64ch (`--measure`) for prose, lists and leads. Labels, badges and
-eyebrows: JetBrains Mono, uppercase, tracked; tags and metadata strips stay
-mono in mixed case — minimum 13px (14px at ≤720px). Numerals in timelines and
-flow steps are mono data, intentionally.
+Display: Fraunces Variable 560, `clamp(2.9rem, 7.2vw, 5.5rem)` (home hero
+`clamp(2.9rem, 5.6vw, 4.9rem)` so the name holds one line beside the scene),
+tracking −0.02 to −0.028em, line-height 0.98–1.05. Headlines:
+`clamp(2rem, 4.2vw, 3.25rem)`. Card/section titles: Fraunces 600, 1.25–2.05rem.
+Body: Inter Variable 1.0625rem / 1.65, measure ≤ 64ch. Labels, eyebrows,
+badges, meta strips: JetBrains Mono, uppercase and tracked; minimum 13px
+(14px ≤720px mobile).
+
+## The Pastel Journey scene
+
+- **Engine:** `src/lib/scene/journey.ts` (procedural three.js, no external
+  models or textures), lazily imported by `JourneyScene.svelte` after first
+  paint. ~143 KB gzip separate chunk; never blocks first render.
+- **World:** faceted terrain (country field quilt → forest → wildflower hills
+  → sand beach → sea), winding lilac-grey road ribbon with cream edge lines
+  and butter dashes ending on a round beach lookout pad, instanced pastel
+  pines, round/blossom trees, rocks, palms, beach umbrellas, towels, hay
+  bales, drifting puffy clouds with ground shadows, an animated low-poly sea,
+  and night fireflies. The coral car (`#f0816b`, cream roof + stripe, dark
+  glass, wheels, glowing headlights/taillights, beams at night) follows the
+  arc-length route.
+- **Camera:** 44 units above the road, 15 behind, looking 4 ahead (`camK`
+  rises on narrow stages so the car rides in the upper third above mobile
+  copy).
+- **Time of day:** eight keys over page scroll progress drive hemisphere and
+  directional light colour/intensity, background, beam/firefly opacity and
+  cloud colour, plus CSS variables (`--dawn`, `--dusk`, `--night`, sun/moon
+  arc) for the DOM grading layers, stars grid, sun and moon orbs.
+- **Fallbacks:** the SVG poster (sunrise fields, winding road, sea, parked
+  car) is always painted underneath. No JS → poster. Reduced motion → scene
+  renders on scroll only, no ambient loop, no cloud/sea/firefly animation, and
+  the home experience stack stays a plain list. WebGL failure / context loss →
+  poster (`is-live` removed).
+- **Grading:** `.grade-dawn` / `.grade-dusk` soft-light washes, `.grade-night`
+  multiply indigo veil, star dots and orb glows, all `pointer-events: none`,
+  inside the `aria-hidden` stage.
 
 ## Layout
 
-- Max content 1120px, wide galleries 1280px; generous vertical rhythm
-  (sections 6rem desktop / 2.5rem mobile, more space above headings than below).
-- Apple-style storytelling: sticky proof framing on the home timeline,
-  horizontal `scroll-snap` galleries with a labelled `Auto-scroll` toggle
-  (auto-start only on fine pointers and wide screens; touch/narrow starts
-  still; any manual scroll/drag turns it off; reduced motion keeps it off),
-  staggered section reveals (children cascade 70ms apart; only when JS is on
-  and motion is allowed), parallax drift via transform-only `--drift-y` (≤18px).
-- No visual scrollbars anywhere (`scrollbar-width: none`, `::-webkit-scrollbar`
-  hidden) — wheel, touch and keyboard scrolling are untouched.
-- Fine circuit-grid backdrop (`.grid-bg`) and blurred radial glows on display
-  sections; subtle fixed film grain at 4% opacity.
+- Inner pages keep the 1120px `.wrap`; home copy uses a 66vw left column with
+  the header gutter (`max(1.25rem, (100vw − 1120px)/2)`) and a fixed paper
+  wash that feathers the scene in over the column's last third.
+- Home sections: 01 hero (eyebrow, name, role, positioning tag, lead, both
+  CTAs, "Scroll — the journey begins" cue), 02 highlights as a single pinned
+  card per viewport (100svh steps, sticky at 27vh, `--xp-o` cross-fade driven
+  by scroll; plain list without JS/reduced motion), 03 featured projects as a
+  two-column grid (two cards per row, two rows), 04 AI list, 05 contact panel.
+  Home footer is confined to the left 70vw on desktop (right-fading) so the
+  night scene reaches the bottom edge; transparent on phones.
+- Mobile (≤900px): scene full-viewport fixed behind; hero and XP copy 70vw
+  centred, section headers/AI list 84vw frosted paper plates with blur, work
+  cards 86vw single column; footer transparent over the stage's background
+  veil.
+- Inner pages: `.block` sections (6rem desktop / 2.5rem mobile), 1120px wrap,
+  unchanged reading flow and scroll behaviour.
+- No visual scrollbars anywhere (`scrollbar-width: none`,
+  `::-webkit-scrollbar` hidden); wheel, touch and keyboard scrolling untouched.
 
 ## Elevation & Depth
 
-Cards: `0 24px 60px rgba(0,0,0,.55)` on hover, lifting −4px with a border
-brighten. Buttons: soft cyan-tinted shadow on hover. Focus: 2px cyan outline
-+ 3px offset + `rgba(47,230,255,.18)` ring. No zero-offset colored halos and
-no hard offset shadows. Glows are blurred radial washes, never rings.
+Cards: `0 22px 50px rgba(92,60,48,.12)` (hover lifts −4px and border
+brightens); large panels and pinned cards use the same warm shadow; night
+theme swaps to black at 45–55%. Buttons lift with a soft terracotta shadow.
+Focus: 2px terracotta (peach at night) outline + 3px offset + a translucent
+`--focus-ring` halo. No hard offset shadows, no gradient text.
 
 ## Shapes
 
-Pills (999px) for buttons, badges, tags, chips. Cards 18px, inner controls
-10px, large feature panels 26px. Icon buttons are 44px circles minimum.
+Pills (999px) for buttons, badges, tags, filter chips. Cards 20px, inner
+controls 12px, feature panels / XP cards / lightbox 26–28px, monogram 12px.
+Icon buttons are 44px circles.
 
 ## Components
 
-- **Header:** fixed glass bar (68px), cyan monogram with magenta dot, underline
-  sweep on nav hover, current page in cyan. Mobile menu is always in the DOM:
-  CSS shows it with `.menu-open`, and `@media (scripting: none)` shows it and
-  hides the button so no-JS visitors can navigate.
-- **Buttons:** `.btn` secondary (surface tint, border) and `.btn-primary`
-  (cyan fill, dark ink), min-height 3rem, lift on hover.
-- **Cards:** gradient surface, full border; project cards use a metadata strip
-  (categories, timeframe) above the title and a status strip (status, kind,
-  local-only note) below the tags — never overlay badges on images. Only real
-  screenshots get a neutral HTML `Screenshot` badge; illustrations carry their
-  baked-in "Illustrative preview" caption and the page caption below the
-  image. One stretched title link per card; demo/repo links stay clickable
-  above it; the focus ring is drawn on the card.
-- **Badges/tags:** mono pills, 13px desktop / 14px mobile, `white-space: nowrap`,
-  `align-self: flex-start`. Draft uses amber; a neutral badge is used for
-  "Local-only · no public repo".
-- **Lightbox:** full-bleed dialog on phones (image spans the full viewport
-  width and the dialog hugs the content, no empty letterbox bands; in
-  landscape the image shrinks inside its box with `object-fit: contain`);
-  on desktop the dialog widens up to 1400px so it is larger than the 1120px
-  inline preview; ≥44px circular SVG controls, counter/arrows only for
-  multi-image galleries, caption below the image carries the kind label,
-  focus trap + inert background + scroll lock.
-- **Gallery / illustrations:** original SVG previews use the Signal City
-  palette (obsidian panels, ink text, cyan signal, amber caution); no lime,
-  ivory, olive or copper remains.
-- **Cursor ring:** fine-pointer, non-reduced-motion supplement only; native
-  cursor always visible. Hidden on touch.
-- **Scroll progress line:** 2px cyan line fixed across the very top of the
-  viewport, scaleX-driven from scroll position; hidden when a page does not
-  scroll; decorative.
-- **Wheel glide (`SmoothScroll`):** wheel/trackpad input is eased into an
-  inertial momentum scroll (~200ms time constant, exact landing on target) on
-  fine pointers only. Touch panning, keyboard scrolling, scrollbar drags,
-  anchor jumps, SvelteKit navigation, horizontal gallery gestures, zoom and
-  the lightbox-locked page are never intercepted; reduced motion disables it.
-- **Two-way section fade (`Reveal`):** content brightens entering from below
-  (26px travel over a 140–320px edge zone) and dims as it leaves above, fully
-  scroll-linked and reversible. Content already on screen when the page loads
-  never fades in (the first viewport is never half-dimmed); child cascades
-  fire once on first visibility; without JS or with reduced motion everything
-  is static and visible.
-- **Selection / focus / caret:** cyan selection with dark ink, cyan focus ring,
-  cyan text caret.
+- **Header:** fixed 68px glass bar (`--header-bg`, blur, hairline border):
+  pastel-gradient monogram with terracotta dot, Fraunces wordmark, underline
+  sweep nav, 44px round theme toggle (moon in day, sun at night, label
+  "Switch to night/day theme"), 44px menu button on phones. Mobile nav is
+  always in the DOM; no-JS shows it and hides both buttons, with the header
+  static/relative above the fixed scene.
+- **Buttons:** `.btn` (control-bg tint, border) and `.btn-primary` (terracotta
+  fill, cream ink), pill, min-height 3rem, lift on hover.
+- **Cards:** warm gradient surface, full border, Fraunces title. Project cards
+  keep the metadata strip above the title, status strip below tags, one
+  stretched title link, clickable demo/repo links and the focus ring on the
+  card. Only real screenshots carry the HTML `Screenshot` badge.
+- **Badges/tags:** mono pills, 13px desktop / 14px mobile, `nowrap`,
+  `align-self: flex-start`; accent badge reserved for Live status.
+- **Lightbox:** unchanged behaviour; theme-token backdrop (`--backdrop`),
+  controls on `--control-bg`; full-bleed on phones; ≥44px SVG controls;
+  focus trap, inert background, scroll lock.
+- **Illustrations / favicon:** original SVG previews recoloured to the Pastel
+  Journey palette (cream panels, ink text, terracotta signal, amber caution);
+  no Signal City cyan/magenta/obsidian remains. `og-image.png` is the one
+  remaining asset from the old world (not part of the site UI).
+- **Cursor ("pastel pebble"):** small terracotta dot inside a trailing iris
+  ring; opens and tints on interactive targets, shrinks on press; fine
+  pointers without reduced motion only, starts `display: none` until JS
+  activates it; native cursor always visible.
+- **Scroll progress line:** 2px iris→terracotta gradient at the very top.
+- **Wheel glide (`SmoothScroll`)** and **two-way section fade (`Reveal`)** on
+  inner pages are unchanged (wheel-only inertial glide ~200ms on fine
+  pointers; scroll-linked brighten/dim; no-JS and reduced motion static).
 
 ## Do's and Don'ts
 
-- Do lead with employer credibility on the home page; keep AI as the applied
-  second act. Do label illustrations, drafts and local-only projects honestly.
-- Do keep every functional label ≥12px (13–14px in this system), body measure
-  62–70ch, and touch targets ≥44px.
-- Don't restore lime, ivory, Fraunces, or "Personal project" artwork overlays.
-- Don't use gradient text, glass as mere decoration, one-sided accent bars,
-  or emoji/unicode glyphs as icons (authored SVG only).
+- Do keep day as the default and night as an opt-in persisted toggle.
+- Do preserve copy, links and buttons; the only home copy changes of this
+  redesign are the scroll cue, the 03 lead ("scroll for the full set") and the
+  XP card index labels.
+- Do keep every functional label ≥13px (14px on mobile), body measure
+  62–70ch and touch targets ≥44px.
+- Don't reintroduce Signal City cyan/magenta/obsidian, Space Grotesk, or the
+  removed SignalField / AutoGallery / Parallax components.
+- Don't load three.js eagerly, block first paint on the scene, or leave the
+  scene without its poster fallback.
 - Don't invent metrics, links, roles or outcomes; don't publish phone, resume
   PDF, proprietary code or internal screenshots.
-- Don't animate for reduced-motion users, and don't hide content when JS is off.
+- Don't animate for reduced-motion users, and don't hide content when JS is
+  off.

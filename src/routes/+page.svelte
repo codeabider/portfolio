@@ -7,7 +7,12 @@
   import { withBase } from '$lib/paths';
 
   // Frontend-forward first, then applied AI — the positioning, in order.
-  const featuredOrder = ['workout-tracker', 'birthday-card', 'magical-companion', 'local-ai-observer'];
+  const featuredOrder = [
+    'workout-tracker',
+    'birthday-card',
+    'magical-companion',
+    'local-ai-observer'
+  ];
   const featured = featuredOrder
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p && p.featured));
@@ -71,7 +76,9 @@
       <p class="eyebrow">01 — {profile.location}</p>
       <h1 id="hero-h">{profile.name}</h1>
       <p class="role">{profile.headline}</p>
-      <p class="positioning-tag"><span class="tag-dot" aria-hidden="true"></span>Frontend-first, AI applied</p>
+      <p class="positioning-tag">
+        <span class="tag-dot" aria-hidden="true"></span>Frontend-first, AI applied
+      </p>
       <p class="lead">{profile.positioning}</p>
       <div class="ctas">
         <a class="btn btn-primary" href={withBase('/projects/')}>View selected work</a>
@@ -89,8 +96,13 @@
     <div class="col sec-head">
       <p class="eyebrow">02 — Professional highlights</p>
       <h2 id="proof-h">A decade in BFS &amp; enterprise</h2>
-      <p class="lead">Enterprise frontend first — banking platforms, migrations, micro-frontends and accessibility work, then AI applied on top.</p>
-      <p class="more"><a class="btn" href={withBase('/experience/')}>Full experience timeline</a></p>
+      <p class="lead">
+        Enterprise frontend first — banking platforms, migrations, micro-frontends and accessibility
+        work, then AI applied on top.
+      </p>
+      <p class="more">
+        <a class="btn" href={withBase('/experience/')}>Full experience timeline</a>
+      </p>
     </div>
     <ol class="xp-stack" bind:this={xpStack}>
       {#each profile.highlights as highlight, i}
@@ -98,7 +110,12 @@
           <div class="col xp-pin">
             <article class="xp-card">
               <div class="xp-top">
-                <span class="xp-num" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(profile.highlights.length).padStart(2, '0')}</span>
+                <span class="xp-num" aria-hidden="true"
+                  >{String(i + 1).padStart(2, '0')} / {String(profile.highlights.length).padStart(
+                    2,
+                    '0'
+                  )}</span
+                >
                 <p class="t-company">{highlight.company}</p>
               </div>
               <h3>{highlight.title}</h3>
@@ -117,14 +134,18 @@
       <div class="sec-head">
         <p class="eyebrow">03 — Selected work</p>
         <h2 id="featured-h">Featured projects</h2>
-        <p class="lead">Two frontend-forward builds and two applied-AI systems — scroll for the full set.</p>
+        <p class="lead">
+          Two frontend-forward builds and two applied-AI systems — scroll for the full set.
+        </p>
       </div>
       <div class="work-grid">
         {#each featured as project (project.slug)}
           <ProjectCard {project} />
         {/each}
       </div>
-      <p class="more"><a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a></p>
+      <p class="more">
+        <a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a>
+      </p>
     </div>
   </section>
 
@@ -134,7 +155,10 @@
       <div class="sec-head">
         <p class="eyebrow">04 — AI, applied</p>
         <h2 id="ai-h">Local-first AI, built and measured</h2>
-        <p class="lead">Not a researcher — an engineer who ships AI features that run privately on the user's machine and can be evaluated honestly. The builds not featured above:</p>
+        <p class="lead">
+          Not a researcher — an engineer who ships AI features that run privately on the user's
+          machine and can be evaluated honestly. The builds not featured above:
+        </p>
       </div>
       <div class="ai-list">
         {#each aiFocus as item, i}
@@ -157,7 +181,10 @@
       <div class="contact-panel">
         <p class="eyebrow">05 — Contact</p>
         <h2 id="contact-h">Let's talk about frontend — or local AI.</h2>
-        <p class="lead">Open to conversations with engineering managers, staff engineers and teams building AI products.</p>
+        <p class="lead">
+          Open to conversations with engineering managers, staff engineers and teams building AI
+          products.
+        </p>
         <div class="ctas">
           <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
           <a class="btn" href={`mailto:${profile.email}`}>Email directly</a>

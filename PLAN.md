@@ -125,7 +125,7 @@ case studies and projects, and deploy to GitHub Pages at
    faster-whisper/Kokoro + wake phrase). [AI Agents, RAG] — local project.
 2. `local-ai-observer` — Local AI Observer — private local voice + vision
    assistant (Svelte 5 + FastAPI + Ollama vision + Moonshine STT + Kokoro TTS
-   + macOS camera + WebSockets + SQLite). [AI Agents, Full Stack].
+   - macOS camera + WebSockets + SQLite). [AI Agents, Full Stack].
 3. `workout-buddy` — Workout Buddy — local-first AI workout coach: MediaPipe
    Pose Landmarker in-browser + deterministic TS rep engine + Ollama coach.
    [AI Agents, Frontend].
@@ -165,6 +165,7 @@ case studies and projects, and deploy to GitHub Pages at
 ## Milestones & acceptance criteria
 
 ### M1 — Scaffold, content layer, docs ✅ (2026-12-30, commit 5f9c5c6)
+
 - SvelteKit + TS + adapter-static scaffold, design tokens, fonts, favicon,
   base-path helper, 404, SEO component.
 - Typed content (`content/profile.ts`, 8 projects, 4 experience roles + 4 case
@@ -174,6 +175,7 @@ case studies and projects, and deploy to GitHub Pages at
   `npm run build` work; `BASE_PATH=/portfolio npm run build` emits all routes.
 
 ### M2 — Pages & components ✅ (2026-12-30)
+
 - Layout/header/footer, home, project gallery + filters, project details,
   experience + case studies, about/skills, contact, 404.
 - Components: hero signal canvas, reveal, project card, gallery/lightbox,
@@ -183,6 +185,7 @@ case studies and projects, and deploy to GitHub Pages at
   accessible; content matches brief.
 
 ### M3 — Assets & visual polish ✅ (2026-12-30)
+
 - Real screenshots (headless Chrome) for deployed projects; original abstract
   SVG illustrations for local AI projects; OG image; favicon; image `srcset`
   for screenshots where produced.
@@ -191,6 +194,7 @@ case studies and projects, and deploy to GitHub Pages at
   overflow; no console errors; AA contrast.
 
 ### M4 — Verification & docs ✅ (2026-12-30, review + 2 remediation cycles; see PROGRESS.md)
+
 - Vitest content tests; svelte-check; lint; production build with and without
   `BASE_PATH`; local static serve of `build/` under `/portfolio/` verifying
   direct URLs and 404 fallback; visual screenshots of final site (desktop +
@@ -246,14 +250,14 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
   surfaces; Fraunces Variable display + Inter Variable body + JetBrains Mono
   labels. Night theme via `data-theme="night"` on `<html>` (localStorage,
   day default) swapping the same semantic tokens.
-- **M1 — Design foundation:** day/night token sets, fonts, theme toggle in the
+- **M1 — Design foundation** ✅ (`b1912ac`, 2026-12-31): day/night token sets, fonts, theme toggle in the
   shell, cursor, header/footer, shared components (cards, buttons, badges,
   lightbox, diagrams, chips) and all inner pages restyled through tokens only.
   Acceptance: check/test/lint/build green; day + night screenshots of
   `/experience/`, `/about/`, `/contact/`, `/projects/`, project + case study,
   404; no hardcoded old-palette hex/rgba outside tokens; theme persists across
   navigation; no overflow at 390/1440.
-- **M2 — 3D journey scene:** procedural low-poly Three.js world (terrain,
+- **M2 — 3D journey scene** ✅ (`388575f`, `dfec8a0`): procedural low-poly Three.js world (terrain,
   winding road ribbon, car, trees, fields, hills, beach, sea, sun/moon,
   clouds, stars) driven by home scroll progress; sunrise → day → sunset →
   night; sky/lighting keys; static SVG poster for no-JS, reduced motion,
@@ -261,7 +265,7 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
   390; sampled scroll positions show car travel + time-of-day change; no
   console errors; frame loop pauses when hidden/offscreen; reduced-motion and
   no-JS show the poster; dynamic chunk split in build.
-- **M3 — Home journey layout:** hero 01 with scroll cue, 02 single-card
+- **M3 — Home journey layout** ✅ (`cbabc5a`): hero 01 with scroll cue, 02 single-card
   experience stack, 03 two-up featured project grid (4 projects, 2 rows),
   04 AI list, 05 contact band + footer; fixed scene right on desktop / top on
   mobile; copy preserved. Remove now-unused SignalField/AutoGallery/Parallax.
@@ -269,12 +273,30 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
   visible at a time; 2 cards per row; scene progress spans page; 390 mobile
   composed (no overlap collisions, no horizontal overflow); reduced motion
   and no-JS keep all content visible.
-- **M4 — Polish, QA, docs:** illustration/SVG palette consistency where
+- **M4 — Polish, QA, docs** ✅ (final commits on the branch, 2026-12-31): illustration/SVG palette consistency where
   cheap, favicon, docs (DESIGN, PLAN, PROGRESS, TESTING, KNOWLEDGE,
   MODEL_HANDOFF, README if needed), full regression (check, 17 tests, lint,
   build, BASE_PATH build + crawl, CDP sweep of routes × viewports, day/night,
   no-JS, reduced motion), self-review + one remediation pass.
 
+### Scope decisions (recorded during delivery)
+
+- Home 03 is a 2-column grid (2 cards per row, 2 rows); its lead changed from
+  "scroll the gallery, or let it drift" to "scroll for the full set" because
+  the horizontal gallery + auto-scroll controls no longer exist. A scroll cue
+  ("Scroll — the journey begins") and `01 / 04` XP indices are the only added
+  copy. Everything else is verbatim.
+- The home footer is confined to the left column on desktop (transparent on
+  mobile) so the night beach scene remains visible to the bottom edge.
+- Mobile scene: fixed full-viewport behind copy; hero/XP copy 70vw centred,
+  section plates 84vw frosted, project cards 86vw single column.
+- Reduced motion keeps the scroll-scrubbed scene (no ambient animation) and
+  falls back to a plain visible XP list; no-JS and WebGL failure use the SVG
+  poster.
+- `og-image.png` remains the previous Signal City art (owner follow-up);
+  everything in the site UI and the SVG previews/favicon is Pastel Journey.
+
 ### Commands
+
 `npm run check`, `npm run test`, `npm run lint`, `npm run build`,
 `BASE_PATH=/portfolio npm run build`, headless Chrome CDP probes.

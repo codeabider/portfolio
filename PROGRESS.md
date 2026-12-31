@@ -1,9 +1,11 @@
 # Progress
 
 ## Current milestone
+
 **"Signal City" redesign complete (2026-12-31)** — replaces the accepted "Ink & signal" build (`331ccb1`). Redesign M1 (foundation + shell), M2 (home), M3 (projects gallery + detail + lightbox), M4 (Experience, case studies, About, Contact, 404) and M5 (site-wide QA, cleanup, docs, fresh critique) are done. Fresh dual-agent re-critique: **32/40** (was 28/40), 0 P0; its 1 P1, 1 P2 and 10 P3 findings were fixed and re-verified (see `CRITIQUE.md` bottom and "Re-critique fixes" below). Checks green on the final tree; nothing pushed or deployed — owner actions only. See the redesign entries at the bottom of this file and `MODEL_HANDOFF.md`.
 
 ## Log
+
 - 2026-12-30 — Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
   (`resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf`), local
   project folders in `/Users/harshdeep/Documents/webdev`, and the public
@@ -11,6 +13,7 @@
   `PLAN.md`.
 
 ## Verification (2026-12-30)
+
 - `npm run check` — 0 errors, 0 warnings.
 - `npm run test` — 12 passed (content integrity: 8 projects, unique slugs, required fields, valid categories, related slugs exist, gallery files exist, illustrations labelled, honest links, 4 case studies newest-first all needsReview, profile links, no phone/TODO/lorem/PDF, og-image 1200×630).
 - `npm run lint` — exit 0.
@@ -23,9 +26,11 @@
 - Assets: 1 real screenshot (birthday-card, `?for=Alex` scene, +720px variant); 7 original SVG illustrations (local AI projects + workout-tracker/thank-you, whose live UIs gate behind sign-in/name input).
 
 ## Blockers
+
 - None (owner review of case studies and optional asset upgrades tracked in MISSING_INFO.md).
 
 ## Remediation cycle 2 — final (2026-12-30)
+
 - `prefixBase` now takes an explicit base (`basePath = base` default) and uses
   `/\b(href|src)="\/(?!\/)[^"]*"/g`, so bare `href="/"` is prefixed too.
   Tests exercise the `/portfolio` branch (`/x` → `/portfolio/x`, `/` →
@@ -37,6 +42,7 @@
   BASE_PATH build green, 0 unprefixed internal links.
 
 ## Remediation cycle 1 — verification evidence (2026-12-30)
+
 - `npm run check` 0 errors / 0 warnings; `npm run test` 14 passed (2 files);
   `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build`
   both succeed (17 routes + 404.html, no unprefixed internal links).
@@ -53,6 +59,7 @@
   see `git log` after `70a61f4`.
 
 ## Remediation cycle 1 (2026-12-30)
+
 - [High] Projects filter: SvelteKit `goto(replaceState)` + URL-derived reactive
   filter (no native history.replaceState, no onMount seed). Lightbox: enabled-only
   focus trap, background `inert`, body scroll lock with restore, trigger focus
@@ -66,11 +73,13 @@
 - Commit: see `git log` (remediation cycle 1). Verification below.
 
 ## Log (continued)
+
 - 2026-12-30 — M1 committed: `5f9c5c6 feat: scaffold SvelteKit portfolio with typed content layer`.
 - 2026-12-30 — M2–M4 committed: `25ce54d feat: complete all routes, assets, docs and GitHub Pages workflow` (includes check/test/lint/build fixes and the "All 8" + Reveal-fallback fixes).
 - 2026-12-30 — Final verification as recorded above. git status clean at end of session.
 
 ## Final acceptance — orchestrator (2026-12-30)
+
 - Independent review (`reviewer`): 1 High (projects filter history/state), 2 Medium (lightbox focus trap/inert/scroll lock; tests blocking documented workflow), plus Lows. All fixed by implementer in remediation cycles 1–2; focused re-review of the delta confirmed all prior findings resolved; the 2 new Lows in the delta were fixed in cycle 2.
 - Final verification re-run by orchestrator on HEAD `331ccb1`: `npm run check` 0/0; `npm run test` 16 passed (content 12 + markdown 4); `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build` succeed; link crawl 17 routes + 404.html, 0 broken routes/assets, 0 unprefixed internal URLs; no PDF/phone in `build/`; `resume/` ignored and untracked; `git status` clean.
 - CDP (real-time, `/portfolio` build): filter RAG → project → Back shows Projects + 2 cards + RAG pressed with `?category=RAG`; Work link unfilters; lightbox opens on Close with scroll locked + background inert (skip-link included), Tab/Shift+Tab trapped, Esc restores focus/inert/scroll; JS-disabled `/about/` reveals at opacity 1; `<name>` renders as code text; nav `aria-current` on detail pages; canonical/OG from `profile.siteUrl`.
@@ -78,9 +87,11 @@
 - Total commits: 8 on `main` (`5f9c5c6`, `25ce54d`, `9851610`, `70a61f4`, `e190b43`, `a2a285e`, `a30c58a`, `331ccb1`) + this docs commit. Nothing pushed or deployed.
 
 ## Next steps
+
 - Owner: review case studies (clear `needsReview` where approved — tests no longer require them to stay true), optionally supply article URLs / local-project demos; then push to `codeabider/portfolio` and enable GitHub Pages (see DEPLOYMENT.md). Remaining owner decisions are listed in MISSING_INFO.md.
 
 ## Impeccable init (2026-12-30)
+
 - Captured durable product truth in `PRODUCT.md` (schema 1, platform `web`) from repo docs plus owner interview. Owner answers: all four listed audiences are intended together (not narrowed to one); positioning is **frontend-first, AI applied**; all proposed evidence, privacy, honest-link, review-flag, and no-push/no-deploy constraints confirmed.
 - Build-path default for future new landing/showcase surfaces: **code-first** (owner choice), saved in `.impeccable/config.json` as `{"buildPath":"code"}`.
 - Added `TESTING.md` assembled from recorded M1–M4 evidence (automated checks, browser scenarios, remediation history; B10 bfcache remains not verified) to complete the five project docs.
@@ -88,6 +99,7 @@
 - `DESIGN.md` was intentionally not created; recording or replacing the visual world belongs to `document`/`new-work`.
 
 ## Impeccable critique — handoff target (2026-12-30)
+
 - Dual-pass critique of the whole portfolio (independent design review + independent detector/browser evidence), docs-only: no site code, content, tests, or build changed. Committed report/evidence/handoff target in `CRITIQUE.md` (`f5adc11`); Impeccable archive at `.impeccable/critique/2026-12-30T14-05-26Z__src-routes.md` (gitignored runtime state).
 - Result: design health 28/40, acceptable (one Fix-first issue caps the band); 24 findings — 1 Fix first (home order buries employer credibility; first employer ~4.8 desktop / ~7.9 mobile screens down), 11 Worth fixing, 12 Polish. New from detector: 10.88px functional labels on 5 pages (58 instances) and long lines on 4 more page types (17 instances); heading skip/stragglers matched review.
 - Detector/browser evidence: source scan 0 findings on 19 files (regex-only caveat); 14 URL scans (7 valid pages × 2 viewports) → 167 raw findings across 10 rules; 404 URL scans refused by detector; overlay succeeded on 5 pages; 16 align + 16 optical runs → 0 confirmed misses (9 align hits all false positives after 1x crop inspection); 16 screenshots; 0 console errors/warnings, 0 failed requests, 0 horizontal overflow.
@@ -95,6 +107,7 @@
 - Next: fixes deferred to a fresh session/model; start from `CRITIQUE.md` + `PRODUCT.md` and see `MODEL_HANDOFF.md`.
 
 ## Redesign M1 — Foundation + shell (2026-12-30)
+
 - Replaced "Ink & signal" with "Signal City": obsidian-blue surfaces,
   electric cyan `#2fe6ff` + magenta spark `#ff4fd8`, Space Grotesk display
   (self-hosted variable, fetched via impeccable font-fetch, served from
@@ -127,6 +140,7 @@
 - Next: M2 home redesign.
 
 ## Redesign M2 — Home (2026-12-30)
+
 - New order: hero (compact, "Frontend-first, AI applied" positioning tag,
   no duplicated meta strip) → 02 proof/timeline (sticky intro on desktop,
   first employer UBS visible in the first viewport on desktop) → 03 featured
@@ -150,6 +164,7 @@
 - Next: M3 projects gallery + detail + lightbox.
 
 ## Redesign M3 — Projects gallery + detail + lightbox (2026-12-31)
+
 - **ProjectCard** (finishes the interrupted uncommitted change): `level` prop
   (index cards render `<h2>`, home/related stay `<h3>`); overlay badges removed;
   metadata strip (categories · timeframe), status strip (status, `Screenshot`
@@ -216,6 +231,7 @@
 - Next: M4 — Experience + case studies + About + Contact + 404.
 
 ## Redesign M4 — Experience, case studies, About, Contact, 404 (2026-12-31)
+
 - **Token cleanup:** `--sage`, `--copper`, old green-black rgba borders and
   the lime accent shadow are gone from `src/`; all remaining pages/components
   now use `--muted` / `--muted-dim` / `--warn` and the Signal City surface
@@ -268,6 +284,7 @@
 - Next: M5 — site-wide QA, cleanup, docs and fresh critique.
 
 ## Redesign M5 — Site-wide QA, cleanup, docs (2026-12-31)
+
 - **Automated checks (final tree):** `npm run check` 0 errors / 0 warnings;
   `npm run test` 16 passed (2 files); `npm run lint` exit 0; `npm run build`
   and `BASE_PATH=/portfolio npm run build` succeed. BASE_PATH crawl: 8 routes
@@ -325,6 +342,7 @@
   and `fix: address Signal City re-critique findings`.
 
 ## Re-critique fixes (2026-12-31, after the dual-agent re-critique)
+
 - **F1 (P1) — no-JS mobile header covered the hero:** in
   `@media (scripting: none) and (max-width: 720px)` the header is now
   `position: static` and `main` has `padding-top: 0`. Verified at 390×844 with
@@ -381,6 +399,7 @@
 - Commit: see `fix: address Signal City re-critique findings`.
 
 ## Writing & talk links from the resume (2026-12-31)
+
 - Owner reported the Medium article links and the UINXT talk link were missing
   from the page and exist in the shared resume PDF. Extracted the six link
   annotations from the gitignored
@@ -415,6 +434,7 @@
 - Commit: see `feat: link Medium articles and UINXT talk from About`.
 
 ## Scroll feel upgrade — smooth glide + scroll story (2026-12-31)
+
 - Owner asked for a fancier "slide scroll" feel. Options (smooth glide,
   slide-snap sections, both, animations only) were offered; owner chose
   **smooth glide + scroll story**, which keeps free-wheel reading and the
@@ -564,3 +584,40 @@
   at p=0/.20/.36/.62/.76/.86/1 — 0 overflow, car at top-centre in the hero,
   XP card readable, frosted AI plate legible, still one card per step; no
   console errors. check 0/0, lint 0, build green.
+
+## Pastel Journey M4 — Palette consistency, fallback fixes, QA and docs (2026-12-31)
+
+- Palette consistency: all 7 original SVG project previews recoloured from the
+  Signal City hex/rgba set to the Pastel Journey tokens (cream panels, ink
+  text, terracotta signal, iris/amber sparingly; geometry and baked-in
+  "illustrative preview" labels unchanged); `favicon.svg` redrawn as a
+  pastel peach→lilac tile with serif HB and terracotta dot. Grep for every
+  old token in `src/ content/ tests/ static/` is clean. `og-image.png` is the
+  one asset left in the old style (owner follow-up).
+- Dead code removed after M3: `.snap-gallery`, `.grid-bg`, `.glow`, `.drift`
+  CSS and `--grid-line`/token remnants; new files formatted with Prettier.
+- QA (CDP, built site + preview server):
+  - 9 routes × 2 viewports (1440×900, 390×844) = 18/18 clean: 0 overflow,
+    1 H1, 0 images without alt, Fraunces on every H1, 0 console errors.
+  - Theme toggle (M1) re-checked; night-theme home screenshots at hero and
+    sunset section reviewed; lightbox open/focus/backdrop/Escape-focus-return
+    OK; inner-page wheel glide + Reveal still working.
+  - Reduced motion: scroll-only scene render (no ambient loop), plain XP list
+    (4 cards opacity 1 stacked), cue animation none.
+  - No-JS: poster shown, copy + all XP cards visible, mobile nav open.
+  - WebGL disabled: poster stays, hero intact (three logs one caught error).
+  - `BASE_PATH=/portfolio` build + static server crawl: 8 routes 200, 404 for
+    unknown, 9 unique assets 200, 0 unprefixed URLs.
+- Self-review (structured same-model review, not independent) found and the
+  single remediation pass fixed: (High) no-JS mobile header hidden under the
+  fixed scene → header `position: relative; z-index: 10`; (Medium) no-JS
+  cursor ring at top-left → hidden until JS adds `.is-on`; (Medium) inert
+  theme toggle in no-JS → hidden under `scripting: none`; (Low) dead CSS;
+  (Low) Prettier drift; (Low) old-palette SVGs. Accepted: night-theme hero
+  orb haze; three's WebGL-unavailable console.error. Details in `TESTING.md`.
+  Second review pass re-ran check/lint/test/build, BASE_PATH crawl, the
+  18-combo sweep, no-JS probes and reduced-motion checks: all clean.
+- Docs updated: `DESIGN.md` (Pastel Journey system), `README.md`,
+  `PRODUCT.md`, `KNOWLEDGE.md` (stack, scene architecture, gotchas),
+  `PLAN.md` (milestones + scope decisions), `TESTING.md` (P1–P12 statuses +
+  review log), `MODEL_HANDOFF.md`.

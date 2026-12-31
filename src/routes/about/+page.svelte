@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
@@ -13,31 +14,37 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal stagger>
+    <Reveal stagger snap>
       <p class="eyebrow">01 — About</p>
       <h1>Frontend depth, AI close by.</h1>
       <p class="lead">{profile.summary}</p>
       <div class="intro">
         <p>
-          What I do best is take a frontend that has to work for real people in regulated, high-volume products and
-          make it faster, more accessible and easier for a team to change — leading framework migrations (Angular 13
-          → 18, Svelte 3 → 5 in production), splitting a monolith into micro-frontends, and building shared component
-          libraries that other teams adopt.
+          What I do best is take a frontend that has to work for real people in regulated,
+          high-volume products and make it faster, more accessible and easier for a team to change —
+          leading framework migrations (Angular 13 → 18, Svelte 3 → 5 in production), splitting a
+          monolith into micro-frontends, and building shared component libraries that other teams
+          adopt.
         </p>
         <p>
-          I am as interested in the tooling and training that make teams faster as in the features themselves: a
-          Node.js mock server that cut related frontend effort by ~20%, Angular training for 15+ engineers, and a
-          Svelte &amp; SvelteKit webinar supporting internal adoption.
+          I am as interested in the tooling and training that make teams faster as in the features
+          themselves: a Node.js mock server that cut related frontend effort by ~20%, Angular
+          training for 15+ engineers, and a Svelte &amp; SvelteKit webinar supporting internal
+          adoption.
         </p>
       </div>
     </Reveal>
 
-    <Reveal stagger>
-      <section class="about-section" aria-labelledby="skills-h">
+    <section class="about-section" aria-labelledby="skills-h">
+      <Reveal stagger snap>
         <h2 id="skills-h">Skills</h2>
-        <p class="lead">Grouped by what they are for — no percentages, just what I have actually shipped.</p>
-        <div class="skills">
-          {#each profile.skillGroups as group}
+        <p class="lead">
+          Grouped by what they are for — no percentages, just what I have actually shipped.
+        </p>
+      </Reveal>
+      <div class="skills">
+        {#each profile.skillGroups as group, i}
+          <Reveal stagger snap delay={(i % 2) * 70}>
             <article class="card skill-card">
               <h3>{group.title}</h3>
               <ul>
@@ -46,26 +53,30 @@
               {#if group.evidence}
                 <p class="evidence">
                   Evidence:
-                  {#each group.evidence as link, i}
-                    <a href={withBase(link.href)}>{link.label}</a>{i < group.evidence.length - 1 ? ' · ' : ''}
+                  {#each group.evidence as link, j}
+                    <a href={withBase(link.href)}>{link.label}</a>{j < group.evidence.length - 1
+                      ? ' · '
+                      : ''}
                   {/each}
                 </p>
               {/if}
             </article>
-          {/each}
-        </div>
-      </section>
-    </Reveal>
+          </Reveal>
+        {/each}
+      </div>
+    </section>
 
     <div class="two-col">
-      <Reveal stagger>
+      <Reveal stagger snap>
         <section aria-labelledby="writing-h">
           <h2 id="writing-h">Writing</h2>
           <ul class="plain">
             {#each profile.writing as item}
               <li>
                 {#if item.href}
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer"
+                    >{item.title} <span aria-hidden="true">↗</span></a
+                  >
                 {:else}
                   {item.title}
                 {/if}
@@ -77,14 +88,16 @@
           {/if}
         </section>
       </Reveal>
-      <Reveal stagger>
+      <Reveal stagger snap>
         <section aria-labelledby="talks-h">
           <h2 id="talks-h">Talks</h2>
           <ul class="plain">
             {#each profile.talks as talk}
               <li>
                 {#if talk.href}
-                  <a href={talk.href} target="_blank" rel="noopener noreferrer">{talk.title} <span aria-hidden="true">↗</span></a>
+                  <a href={talk.href} target="_blank" rel="noopener noreferrer"
+                    >{talk.title} <span aria-hidden="true">↗</span></a
+                  >
                 {:else}
                   {talk.title}
                 {/if}
@@ -98,20 +111,24 @@
       </Reveal>
     </div>
 
-    <Reveal stagger>
-      <section class="about-section education" aria-labelledby="education-h">
+    <section class="about-section education" aria-labelledby="education-h">
+      <Reveal stagger snap>
         <h2 id="education-h">Education</h2>
-        {#each profile.education as edu}
-          <article class="card edu">
-            <h3>{edu.degree}</h3>
-            <p>{edu.school}</p>
-            <p class="meta">{edu.timeframe}</p>
-          </article>
+      </Reveal>
+      <div class="edu-list">
+        {#each profile.education as edu, i}
+          <Reveal stagger snap delay={i * 80}>
+            <article class="card edu">
+              <h3>{edu.degree}</h3>
+              <p>{edu.school}</p>
+              <p class="meta">{edu.timeframe}</p>
+            </article>
+          </Reveal>
         {/each}
-      </section>
-    </Reveal>
+      </div>
+    </section>
 
-    <Reveal>
+    <Reveal stagger snap>
       <div class="next-step card">
         <div class="next-copy">
           <h2>See the work, or get in touch</h2>
@@ -125,6 +142,8 @@
     </Reveal>
   </div>
 </section>
+
+<SettleSnap />
 
 <style>
   .first {
@@ -144,7 +163,14 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
+  }
+  .skills > :global(.reveal) {
+    display: flex;
+  }
+  .skills > :global(.reveal) > :global(.skill-card) {
+    flex: 1;
+    height: 100%;
   }
   .skill-card {
     padding: 1.5rem;
@@ -218,10 +244,15 @@
   .education {
     margin-bottom: 3rem;
   }
-  .edu {
-    padding: 1.5rem;
+  .edu-list > :global(.reveal) {
     max-width: 42rem;
     margin-top: 1rem;
+  }
+  .edu-list > :global(.reveal) > :global(.edu) {
+    height: 100%;
+  }
+  .edu {
+    padding: 1.5rem;
   }
   .edu h3 {
     color: var(--accent);

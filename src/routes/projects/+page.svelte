@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import { projects, projectsByCategory } from '$lib/content';
 
@@ -51,48 +52,58 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal>
+    <Reveal stagger snap>
       <p class="eyebrow">01 — Work</p>
       <h1>Projects</h1>
       <p class="lead">
-        A mix of local-first tools, applied AI and front-end builds — each documented honestly, including what is still
-        pending. Local-only projects have no public repo, and their cards say so.
+        A mix of local-first tools, applied AI and front-end builds — each documented honestly,
+        including what is still pending. Local-only projects have no public repo, and their cards
+        say so.
       </p>
-    </Reveal>
-
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filter projects by category">
-        {#each filters as filter}
-          <button
-            type="button"
-            class="chip"
-            aria-pressed={active === filter}
-            onclick={() => applyFilter(filter)}
-          >
-            {filter}
-          </button>
-        {/each}
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          {#each filters as filter}
+            <button
+              type="button"
+              class="chip"
+              aria-pressed={active === filter}
+              onclick={() => applyFilter(filter)}
+            >
+              {filter}
+            </button>
+          {/each}
+        </div>
+        <p class="showing" role="status">{showingText}</p>
+        <p class="gloss">
+          RAG = retrieval-augmented generation — answers grounded in your own documents.
+        </p>
       </div>
-      <p class="showing" role="status">{showingText}</p>
-      <p class="gloss">RAG = retrieval-augmented generation — answers grounded in your own documents.</p>
-    </div>
-    <p class="nojs-note">All {projects.length} projects are listed below; category filtering needs JavaScript.</p>
+    </Reveal>
+    <p class="nojs-note">
+      All {projects.length} projects are listed below; category filtering needs JavaScript.
+    </p>
 
     {#if visible.length > 0}
       <div class="grid">
         {#each visible as project, i (project.slug)}
-          <Reveal delay={(i % 2) * 90}><ProjectCard {project} level={2} /></Reveal>
+          <Reveal stagger snap delay={(i % 2) * 90}><ProjectCard {project} level={2} /></Reveal>
         {/each}
       </div>
     {:else}
-      <div class="empty card">
-        <h2>No projects in this category yet</h2>
-        <p>Nothing matches “{active}” right now. Try another filter, or browse everything.</p>
-        <button type="button" class="btn btn-primary" onclick={() => applyFilter('All')}>Show all projects</button>
-      </div>
+      <Reveal stagger snap>
+        <div class="empty card">
+          <h2>No projects in this category yet</h2>
+          <p>Nothing matches “{active}” right now. Try another filter, or browse everything.</p>
+          <button type="button" class="btn btn-primary" onclick={() => applyFilter('All')}
+            >Show all projects</button
+          >
+        </div>
+      </Reveal>
     {/if}
   </div>
 </section>
+
+<SettleSnap />
 
 <style>
   .first {

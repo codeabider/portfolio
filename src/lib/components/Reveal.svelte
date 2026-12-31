@@ -5,8 +5,9 @@
   let {
     children,
     delay = 0,
-    stagger = false
-  }: { children: Snippet; delay?: number; stagger?: boolean } = $props();
+    stagger = false,
+    snap = false
+  }: { children: Snippet; delay?: number; stagger?: boolean; snap?: boolean } = $props();
   let el: HTMLElement | undefined = $state();
 
   // Shared rAF loop: every Reveal's opacity/transform is derived from its
@@ -141,6 +142,11 @@
   });
 </script>
 
-<div bind:this={el} class={stagger ? 'reveal stagger' : 'reveal'} style={`--reveal-delay: ${delay}ms`}>
+<div
+  bind:this={el}
+  class={stagger ? 'reveal stagger' : 'reveal'}
+  data-snap={snap ? '' : undefined}
+  style={`--reveal-delay: ${delay}ms`}
+>
   {@render children()}
 </div>

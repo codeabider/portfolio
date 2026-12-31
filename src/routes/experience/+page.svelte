@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
+  import SettleSnap from '$lib/components/SettleSnap.svelte';
   import { caseStudies } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
@@ -13,19 +14,20 @@
 
 <section class="block first">
   <div class="wrap">
-    <Reveal>
+    <Reveal stagger snap>
       <p class="eyebrow">01 — Experience</p>
       <h1>Professional experience</h1>
       <p class="lead">
-        10+ years across banking &amp; financial services and enterprise software. Case studies below are grounded
-        in resume statements and marked as drafts pending review — no proprietary code or internal material.
+        10+ years across banking &amp; financial services and enterprise software. Case studies
+        below are grounded in resume statements and marked as drafts pending review — no proprietary
+        code or internal material.
       </p>
     </Reveal>
 
     <ol class="timeline">
       {#each caseStudies as study}
         <li>
-          <Reveal>
+          <Reveal stagger snap>
             <article class="role-card">
               <div class="role-head">
                 <div class="role-title">
@@ -42,25 +44,29 @@
               <div class="tags">
                 {#each study.technologies as tech}<span class="tag">{tech}</span>{/each}
               </div>
-              <a class="case-link" href={withBase(`/experience/${study.slug}/`)}>Read case study →</a>
+              <a class="case-link" href={withBase(`/experience/${study.slug}/`)}
+                >Read case study →</a
+              >
             </article>
           </Reveal>
         </li>
       {/each}
     </ol>
 
-    <Reveal>
+    <Reveal stagger snap>
       <div class="teaser card">
         <h2>Writing &amp; talks</h2>
         <p>
-          Five technical articles on Medium and a UINXT 2021 India Edition bonus talk on Svelte, recorded on
-          YouTube — all linked from the About page.
+          Five technical articles on Medium and a UINXT 2021 India Edition bonus talk on Svelte,
+          recorded on YouTube — all linked from the About page.
           <a href={withBase('/about/')}>See writing, talks &amp; education →</a>
         </p>
       </div>
     </Reveal>
   </div>
 </section>
+
+<SettleSnap />
 
 <style>
   .first {

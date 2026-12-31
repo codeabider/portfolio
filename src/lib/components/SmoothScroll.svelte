@@ -23,6 +23,11 @@
     let targetY = window.scrollY;
     let lastSetY = window.scrollY;
     let last = 0;
+    // One wheel "gesture" (a burst of wheel/trackpad events) can lead the
+    // position where it started by at most ~0.85 viewport, so a single flick
+    // never skips through the whole page.
+    let lastWheelAt = 0;
+    let gestureStartY = window.scrollY;
 
     const clamp = (y: number) => {
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -92,11 +97,12 @@
         targetY = posY;
       }
       // Momentum accumulates on the target, not on the lagging position, but
-      // one burst of input can only lead the current position by ~0.85 of a
-      // viewport so a single flick never skips several sections.
+      // one gesture can only travel ~0.85 of a viewport from where it began.
+      const now = performance.now();
+      if (now - lastWheelAt > 200) gestureStartY = window.scrollY;
+      lastWheelAt = now;
       const maxLead = Math.max(320, window.innerHeight * 0.85);
-      const from = window.scrollY;
-      targetY = Math.min(Math.max(targetY + dy, from - maxLead), from + maxLead);
+      targetY = Math.min(Math.max(targetY + dy, gestureStartY - maxLead), gestureStartY + maxLead);
       targetY = clamp(targetY);
       begin();
     };

@@ -688,3 +688,42 @@ more controlled wheel glide.
   y 6098 op 1.000. Mobile 390×844: work pins 619/612px < 844 viewport, 2 cols
   of 163px cards, 0 overflow, snap settles (596 → 6023, op 1.000). check 0/0,
   lint 0, build green, 0 console errors.
+
+### N3 — Inner-page consistency: init cascade, card fades, ghost-free settle
+
+- `Reveal.svelte` gained a `snap` prop rendering `data-snap` on its wrapper.
+  `SettleSnap.svelte` (used on `/projects/`, `/experience/`, `/about/`,
+  `/contact/`) runs a settle pass when scrolling rests: any `[data-snap]`
+  chapter that is visible and still half-faded (0.025 < opacity < 0.985) at a
+  viewport edge is resolved by the smallest move — pull it fully in or push
+  it fully out of the fade zone (≤ half the fade window, ~135px desktop) —
+  via the shared ease-out snap; reduced motion opts out.
+- Work (`/projects/`): intro block is now `<Reveal stagger snap>` with the
+  toolbar inside it (filters, "Showing…" and gloss cascade in like About /
+  Contact); each project card is `<Reveal stagger snap delay={(i%2)*90}>`
+  (one-shot rise on first appearance + scroll-linked fade in/out); empty
+  state wrapped too.
+- Experience: intro, each role card and the teaser are `<Reveal stagger snap>`
+  — same init cascade as About/Contact.
+- About: skills split into a staggered header + one `<Reveal stagger snap>`
+  per skill card (equal-height flex cards); writing/talks columns, each
+  education card (new `.edu-list` wrapper) and the next-step band all use
+  `<Reveal stagger snap>`.
+- Contact: each of the three contact cards is its own `<Reveal stagger snap>`
+  with 0/80/160ms delays; the note is `<Reveal snap>`.
+- Verified (CDP 1440×900): on all four routes the intro `.reveal.stagger`
+  reaches `is-visible` and its first child runs `reveal-child` (Work had no
+  init animation before); snap markers = 9 / 6 / 13 / 5 (Work / Experience /
+  About / Contact); ghost test on Work (scroll into the bottom fade zone):
+  before y 547 with a top-edge ghost at opacity 0.056 → settled y 562, zero
+  visible half-faded chapters; 0 console errors; 0 horizontal overflow.
+
+### N4 — Lighter, bounded wheel glide
+
+- `SmoothScroll.svelte`: exponential time constant 200ms → 120ms; a wheel
+  "gesture" (events less than 200ms apart) can travel at most ~0.85 viewport
+  (min 320px) from where it began, instead of accumulating unbounded momentum
+  on the target; coordinate with `scrollBus` so settle-snaps and glide never
+  fight. Measured (CDP /about/): single 120px tick → lands exactly at 120;
+  parallel burst of 10×120px (1200px requested) → settles at ~765px
+  (0.85 × 900); 25×160px burst → still ≈ one viewport.

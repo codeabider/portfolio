@@ -456,7 +456,7 @@ beyond the three owner-supplied tags; no phone number, no resume PDF.
   a static pastel scene banner (landscape + cyclist) then the 7 stops as
   paper cards. No JS is needed to read anything.
 - **Ride mode** (JS + no reduced motion + `(min-width:1024px) and
-  (min-height:736px)`, or `(min-width:1200px) and (min-height:720px)` — the
+(min-height:736px)`, or `(min-width:1200px) and (min-height:720px)` — the
   sizes where every stop is measured to fit):
   `.trail.is-ride` makes a `100svh` sticky stage; native vertical scroll
   (never intercepted) drives `--x` 0→6 through hold zones (panel centred and
@@ -546,3 +546,31 @@ beyond the three owner-supplied tags; no phone number, no resume PDF.
   client-side buttons (`aria-pressed` + `aria-live`); mobile/reduced/no-JS use
   the stacked story; mobile/a11y polish kept proportional (owner: desktop
   first). Evidence: `TESTING.md` K1–K16; self-review findings F1–F8 there too.
+
+## Sixth pass — fix fades/sticky after client-side navigation (2026-12-31)
+
+Owner report: "scrolling is off again", the GitHub widget doesn't fade like the
+experience cards, and no tab shows cards fading in on scroll. Root cause found
+by testing **client-side** navigation (earlier probes only did full reloads):
+SvelteKit mounts the destination page before/around resetting the scroll, so
+mount-time positions were taken from the old, scrolled page; the fade engine's
+one-time "entered" flag then marked everything as already seen and permanent
+opaque (no fades anywhere, GitHub panel included). `html { scroll-behavior:
+smooth }` compounded it by animating SvelteKit's scroll-to-top over hundreds
+of ms, leaving the new tab parked at the old offset (the "scrolling is off"
+feeling).
+
+- `src/lib/reveal/fade.ts` is now stateless: opacity/translateY are recomputed
+  from the current rect each frame (no decided/entered sets, no restore-check),
+  plus a 90ms re-measure after registration for the scroll reset.
+- Removed `scroll-behavior: smooth` (and the reduced-motion override) from
+  `html` in `app.css`; nav clicks, Back/Forward and scroll restores are instant.
+- Verified via client-side nav flows: home bottom → nav Work → y=0, ops
+  [1,1,0,0,0,0,0,0]; wheel to 980 → [0.98,0.98,1,1,0,0,0,0], sticky bar on
+  (53px); open project → Back → y=980 restored with same fades; scrolled tab →
+  home → GH wrapper 0 at top, 0.74 entering, 1 in view with panel rise; work →
+  Experience → y=0, wheel → [0.08 (leaving), 1, 0.66 (entering), 0].
+- Ignored the new Skills tab (`feat/skills-trail`); no files belonging to it
+  were modified. Regression: 18/18 route×viewport sweep ok (incl. /skills/),
+  crawl clean, check 0/0, lint 0, 32 tests (incl. skills'), builds green,
+  reduced-motion/no-JS/WebGL-off fallbacks pass.

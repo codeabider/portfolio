@@ -940,7 +940,7 @@ lead=… compact={filterChips}>` with the toolbar (shared `filterChips`
   `tests/skills.test.ts` (8) and `tests/ride.test.ts` (7).
 - Verification (all on the final tree): `svelte-check` 0/0; Vitest 32 passed
   (17 existing + 15 new); ESLint 0; `npm run build` + `BASE_PATH=/portfolio
-  npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
+npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
   0 unprefixed URLs in 19 HTML files; ride holds/mid-transitions at 1440×900
   (x = 0…6 exactly at holds, n.5 mid-pan, wheel `defaultPrevented:false`);
   fit probe clean at 1440×900, 1366×768, 1280×720, 1200×720, 1024×768,
@@ -960,3 +960,31 @@ lead=… compact={filterChips}>` with the toolbar (shared `filterChips`
   `/projects/workout-tracker/` 390px layout width 448px unchanged.
 - Docs updated: `PLAN.md`, `TESTING.md`, `DESIGN.md`, `KNOWLEDGE.md`,
   `README.md`, `MODEL_HANDOFF.md`, `PROGRESS.md`.
+
+## Sixth pass — fades/sticky fixed for client-side navigation (2026-12-31)
+
+- Diagnosed the owner's report ("scrolling off again", GH widget not fading,
+  no tab cards fading in): my probes had only used full page loads. With
+  SvelteKit client-side nav, the destination page mounts before/around the
+  scroll reset, so the fade engine marked nodes "entered" using the old page's
+  scroll offset → everything stayed opaque with no fades; and
+  `html { scroll-behavior: smooth }` animated SvelteKit's scroll-to-top, leaving
+  the new page parked at the old offset for hundreds of ms.
+- Fix 1: `src/lib/reveal/fade.ts` rewritten stateless — `inP`/`outP` from the
+  current rect each frame; removed `decided`/`entered`/restore-check; added a
+  90ms post-register re-measure. `Reveal`/`RevealProse` APIs unchanged.
+- Fix 2: removed `scroll-behavior: smooth` (and its reduced-motion override)
+  from `html` in `app.css` — route changes and Back/Forward jump/restore
+  instantly.
+- Verified (CDP, client-side flows): home bottom → Work nav → y=0, ops
+  [1,1,0×6]; wheel to 980 → [0.977, 0.977, 1, 1, 0×4] + bar on 53px; open
+  project → Back → y=980 restored with same ops/bar; scrolled tab → home → scene
+  live, GH 0 at top → 0.739 entering → 1 in view with panel rise; Work →
+  Experience nav → y=0 [1,0,0,0] → wheel 1200 → [0,1,1,0] + bar on. Fresh loads
+  unchanged (top content opaque, below-fold at 0).
+- New Skills tab (`feat/skills-trail` commit f6037aa) left untouched; branch
+  now `feat/skills-trail` with this fix on top.
+- Regression: sweep 18/18 ok (incl. /skills/), BASE_PATH crawl clean, check
+  0/0, lint 0, 32 tests, both builds green, reduced/no-JS/WebGL-off fallbacks
+  pass. Docs updated (KNOWLEDGE, DESIGN, PLAN, TESTING U1–U7, PROGRESS,
+  MODEL_HANDOFF).

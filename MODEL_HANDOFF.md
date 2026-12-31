@@ -32,14 +32,25 @@
   redesign, second pass / tuner / stacks, GitHub activity panel + video slot,
   native scrolling + default pointer, sticky tab sub-headers + consistent
   scroll fades. See `PROGRESS.md` for the full log.
+- **Sixth pass on top of the Skills commit (`cf7891`, 2026-12-31):** fixed
+  fades/sticky after **client-side navigation** (owner report: GH widget and
+  tab cards never faded, scrolling "off again"). `src/lib/reveal/fade.ts` is
+  now stateless — opacity/offset come from the current rect every frame, no
+  "entered" flags, plus a 90ms re-measure after registration; and
+  `scroll-behavior: smooth` was removed from `html` in `app.css` so SvelteKit's
+  scroll reset / Back-Forward restore are instant. The Skills tab was not
+  touched. Evidence: `PROGRESS.md` "Sixth pass", `TESTING.md` U1–U7 (SPA nav
+  flows: home→Work, project→Back, tab→home→GH panel, Work→Experience).
+  Reminder: probe scroll effects with **client-side navigation** (clicking nav
+  links from a scrolled page), not only full page loads.
 - Final evidence for this branch: `svelte-check` 0 errors/0 warnings; Vitest
   **32 passed** (4 files: 17 existing + 15 new); ESLint exit 0; `npm run build`
   and `BASE_PATH=/portfolio npm run build` green; BASE_PATH crawl 6 routes 200
-  + unknown 404 + tile 200, 0 unprefixed URLs across 19 HTML files; CDP probes
-  for ride holds/mid-pans, fit at 1440×900 / 1366×768 / 1280×720 / 1200×720 /
-  1024×768 / 1024×736, HUD/skip/back-to-start focus, filters 12/5/3/3/1,
-  mobile/reduced/no-JS/night modes, 5-item nav fit 721–960, client-nav
-  round-trip, 9 routes × 2 viewports sweep.
+  - unknown 404 + tile 200, 0 unprefixed URLs across 19 HTML files; CDP probes
+    for ride holds/mid-pans, fit at 1440×900 / 1366×768 / 1280×720 / 1200×720 /
+    1024×768 / 1024×736, HUD/skip/back-to-start focus, filters 12/5/3/3/1,
+    mobile/reduced/no-JS/night modes, 5-item nav fit 721–960, client-nav
+    round-trip, 9 routes × 2 viewports sweep.
 
 ## Current task
 

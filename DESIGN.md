@@ -228,8 +228,12 @@ minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
     (heading, paragraph, list, quote…) is registered individually with the
     same fade engine, so paragraphs fade in/out one at a time while scrolling.
   - **Shared engine (`src/lib/reveal/fade.ts`):** one rAF-throttled scroll
-    listener drives every registered node; content already on screen at load
-    stays opaque; no-JS and reduced motion leave everything static.
+    listener drives every registered node; opacity/offset are pure functions
+    of each node's current viewport rect (no "seen once" state), so the fades
+    behave identically on first load, client-side tab switches, Back/Forward
+    and scroll restoration. Content in the upper part of the viewport is fully
+    opaque; no-JS and reduced motion leave everything static. Route changes
+    jump to top instantly (`html` has no `scroll-behavior: smooth`).
   - `SmoothScroll`-style glide and `SettleSnap`-style idle nudges are gone.
 - **Reduced motion:** no stack fading (plain lists), no cue/trail-arrow
   animation, scene renders on scroll only; reveals static and visible.
@@ -331,7 +335,7 @@ out as the ride reaches UBS and the finish line.
 - **HUD:** frosted pill at top-right — `NN / 07`, stop name and 7 dot buttons
   (`aria-current="step"`), click to ride to a stop. Hidden outside ride mode.
 - **Chapter cards:** paper card with mono kicker (`Level 0N · dates ·
-  location`), h2 company, role line, 2 resume-grounded paragraphs, "loot"
+location`), h2 company, role line, 2 resume-grounded paragraphs, "loot"
   chips and a case-study link; beside it an "Achievement unlocked" pastel card
   (tinted per role) with medallion icon, the resume's headline number
   (`100,000+`, `~50%`, `13 → 18`, `Svelte 3 → 5`) and a one-line caption.

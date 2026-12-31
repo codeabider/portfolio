@@ -2,100 +2,108 @@
 
 ## Current state
 
-- Branch **`feat/skills-trail`**, cut from `feat/pastel-journey-redesign` at
-  `5aa94b5`; working tree clean after the Skills-tab commit; nothing pushed or
-  deployed (no remote). `resume/` stays untracked/gitignored.
-- **Skills tab — "The Skill Trail" delivered (2026-12-31)** on this branch:
-  - New `/skills/` route + **Skills** nav entry (desktop + mobile), stacked
-    pastel story by default and a pinned horizontal ride mode on desktop.
-  - `content/skills.ts`: resume-only content for 7 stops (start, Cognizant,
-    Globant, skill-tree checkpoint, Nagarro, UBS, finish) + the three
-    owner-supplied personal tags (weekend cyclist, PS5 gamer, Kobo reader).
-  - `src/lib/trail/ride.ts`: pure timeline (`buildTimeline`, `positionAt`,
-    `holdCenter`) — holds keep a stop centred, transitions pan linearly.
-  - Components: `TrailScene.svelte` (sky, sun/moon, clouds, 3 parallax hill
-    tiles in `static/images/skills/`, road + dashes, dusk/night tints, stars,
-    inline cyclist), `SkillTree.svelte` (12 skills, 4 branches, rank pips +
-    years bars, rank filter chips with `aria-pressed`/`aria-live`),
-    `TrailIcon.svelte`, and `src/routes/skills/+page.svelte` (slides, HUD,
-    anchor/focus handling).
-  - Ride mode only when
-    `(min-width: 1024px) and (min-height: 736px), (min-width: 1200px) and (min-height: 720px)`
-    and no `prefers-reduced-motion`. Scroll stays native; the page only reads
-    scrollY (rAF-throttled, passive) to set `--x`, `--dusk`, `--night`.
-    `window.scrollTo` runs only from HUD dots, the skip link, back-to-start,
-    initial `#hash`, and keyboard focus rescue.
-  - Tests: `tests/skills.test.ts` (8) and `tests/ride.test.ts` (7).
-  - Evidence: `TESTING.md` → "Skills tab — The Skill Trail" K1–K16, with the
-    same-model self-review findings F1–F8 and the single remediation pass.
-- Previous passes on `feat/pastel-journey-redesign` (unchanged): Butter & Plum
-  redesign, second pass / tuner / stacks, GitHub activity panel + video slot,
-  native scrolling + default pointer, sticky tab sub-headers + consistent
-  scroll fades. See `PROGRESS.md` for the full log.
-- **Sixth pass on top of the Skills commit (`cf7891`, 2026-12-31):** fixed
-  fades/sticky after **client-side navigation** (owner report: GH widget and
-  tab cards never faded, scrolling "off again"). `src/lib/reveal/fade.ts` is
-  now stateless — opacity/offset come from the current rect every frame, no
-  "entered" flags, plus a 90ms re-measure after registration; and
-  `scroll-behavior: smooth` was removed from `html` in `app.css` so SvelteKit's
-  scroll reset / Back-Forward restore are instant. The Skills tab was not
-  touched. Evidence: `PROGRESS.md` "Sixth pass", `TESTING.md` U1–U7 (SPA nav
-  flows: home→Work, project→Back, tab→home→GH panel, Work→Experience).
-  Reminder: probe scroll effects with **client-side navigation** (clicking nav
-  links from a scrolled page), not only full page loads.
-- Final evidence for this branch: `svelte-check` 0 errors/0 warnings; Vitest
-  **32 passed** (4 files: 17 existing + 15 new); ESLint exit 0; `npm run build`
-  and `BASE_PATH=/portfolio npm run build` green; BASE_PATH crawl 6 routes 200
-  - unknown 404 + tile 200, 0 unprefixed URLs across 19 HTML files; CDP probes
-    for ride holds/mid-pans, fit at 1440×900 / 1366×768 / 1280×720 / 1200×720 /
-    1024×768 / 1024×736, HUD/skip/back-to-start focus, filters 12/5/3/3/1,
-    mobile/reduced/no-JS/night modes, 5-item nav fit 721–960, client-nav
-    round-trip, 9 routes × 2 viewports sweep.
+- **`main` is the release branch** and holds the complete site: Butter & Plum
+  "Pastel Journey" redesign (scene, tuner, stacks, GitHub activity panel,
+  video slot, sticky tab sub-headers, consistent scroll fades), native
+  scrolling + default pointer, and the Skills tab ("The Skill Trail").
+- Branches:
+  - `main` — everything (fast-forwarded from `feat/skills-trail` at release).
+  - `archive/main-signal-city` — the old `main` (`9425bfe`, Signal City era
+    plus its scroll-feel commits) kept as a local archive branch.
+  - `feat/pastel-journey-redesign`, `feat/skills-trail` — merged and deleted
+    after release (history is in `main`).
+- Remote: **`origin` → `https://github.com/codeabider/portfolio.git`** (repo
+  was empty before the first push). Pages: **GitHub Actions** source; the
+  deploy workflow's `actions/configure-pages@v5` runs with `enablement: true`
+  so the first run enables Pages if it is not on yet. Target URL:
+  `https://codeabider.github.io/portfolio/`.
+- Deploy workflow (`.github/workflows/deploy.yml`): triggers on push to `main`,
+  daily cron `17 4 * * *` UTC, and manual dispatch; steps: `npm ci` → refresh
+  GitHub activity snapshot (`scripts/fetch-github-activity.mjs`, `GITHUB_TOKEN`,
+  `continue-on-error`) → `check` → `test` → `lint` → `BASE_PATH=/<repo> build`
+  → `configure-pages` → `upload-pages-artifact` → `deploy-pages`.
+- Release evidence recorded in `PROGRESS.md` / `TESTING.md` (final release
+  section): check 0/0, 32 tests (4 files), lint 0, `npm run build` +
+  `BASE_PATH=/portfolio npm run build` green, subpath crawl clean, 18/18
+  route×viewport sweep ok (incl. `/skills/`), reduced-motion / no-JS /
+  WebGL-off checks pass, `build/` contains no PDF/resume/private files.
+
+## Session history (all in `main`)
+
+1. Original portfolio (Ink & signal) and "Signal City" redesign — commits up
+   to `9425bfe` (now `archive/main-signal-city`).
+2. Pastel Journey redesign on `feat/pastel-journey-redesign`:
+   `0f724f7` plan+deps → `b1912ac` M1 tokens/night toggle/fonts →
+   `388575f` M2 three.js journey scene (+`dfec8a0`) → `cbabc5a` M3 home
+   journey layout → `cdc2813` M4 polish + docs.
+3. Owner review pass 1 (notes 1–8 + inspiration image): `e189cb2` coastal
+   sea-right finale, zoomed-out camera, Tune scene panel → `1814365` pinned
+   two-up work rows, settle-snap, descending XP indices, trail → `a44bef3`
+   tab-page reveal consistency + lighter glide → `07e3bde` Butter & Plum
+   palette, Outfit display type, scene colour refresh + wildflower borders →
+   `781da43` glide/snap fix + docs.
+4. GitHub activity panel + video preview slot: `42f34a1` (build-time snapshot
+   script `scripts/fetch-github-activity.mjs` → `src/lib/github-activity.ts`,
+   `GitHubActivity.svelte`, workflow refresh + daily cron, commented
+   `TODO(video previews)` in `ProjectCard.svelte`,
+   `static/videos/projects/`).
+5. Simplification pass: `cf3d33a` removed the custom cursor (`CursorRing`),
+   the wheel glide (`SmoothScroll`) and the settle-snap system — native
+   scrolling everywhere, default pointer.
+6. Freshness: `62b6cd5` `refresh:github` script + `predev` hook.
+7. Sticky tab sub-headers + consistent fades: `5aa94b5` (`fade.ts` engine,
+   `RevealProse.svelte`, `Subhead.svelte` fixed overlay bar, home GH panel
+   wrapped in `Reveal`).
+8. Skills tab: `f6037aa` ("The Skill Trail" — `/skills/` route + nav entry,
+   `content/skills.ts`, `TrailScene`, `SkillTree`, `ride.ts`, tests) and
+   `7859ea9` (`EDITING_GUIDE.md`).
+9. Client-side navigation fix: `db1f9be` — stateless fade engine +
+   `scroll-behavior: smooth` removed (fades/sticky had broken on tab clicks).
+10. Release pass: README structure fix, `configure-pages` `enablement: true`,
+    refreshed GitHub snapshot, full verification, old `main` archived,
+    `main` fast-forwarded, pushed to `origin` (Pages deploy).
 
 ## Current task
 
-None — Skills tab delivered and committed on `feat/skills-trail`. Next human
-steps: review the branch (screenshots/commands below), then merge
-`feat/skills-trail` → `feat/pastel-journey-redesign` (or directly into `main`
-along with it) and push when ready. Do not push/deploy without explicit
-approval.
+None — release complete. `main` is pushed to `origin`; the Deploy workflow
+runs on push and the daily cron refreshes the GitHub snapshot.
 
 ## Next task (optional follow-ups)
 
-- Optional mobile polish (owner: low priority): the Skills tab uses the
-  stacked story on phones by design; a phone-specific tweak would be
-  shortening the hero lead or the finish strengths copy.
-- Optional a11y polish (owner: low priority): enlarge the HUD dot targets
-  (26px, desktop-only) to ~32–36px, at the cost of a wider HUD pill at 1024px.
-- Owner review of the hero copy and the "Level 01…04" vs "NN / 07" framing
-  (chapters are Levels 1–4; the HUD numbers the seven stops).
-- Earlier follow-ups still open: regenerate `static/og-image.png` in Butter &
-  Plum; owner check on a real GPU device for the home scene; drop video clips
-  into `static/videos/projects/` and uncomment the card `<video>` block;
-  first deploy (push to GitHub, Pages → GitHub Actions, see `DEPLOYMENT.md`).
+- Regenerate `static/og-image.png` in Butter & Plum (still the Signal City
+  card).
+- Optional: drop 20-second clips into `static/videos/projects/<slug>.mp4` and
+  uncomment the `TODO(video previews)` block in `ProjectCard.svelte`.
+- Optional owner polish (Skills tab): enlarge HUD dots (26px secondary nav),
+  phone hero copy length, hero copy / "Level 01…04" vs "NN / 07" framing.
+- Optional: re-check the night-theme home hero orb dimming; the tuner defaults
+  live in `src/lib/scene/settings.ts`; tuner visibility can be gated via a flag
+  in `JourneyScene.svelte` if it should be owner-only.
+- If Pages was not auto-enabled by the workflow (permissions), set
+  **Settings → Pages → Build and deployment → Source: GitHub Actions** once,
+  then re-run the workflow.
 
-## Outstanding issues / owner-only items
+## Outstanding issues / owner-only items (MISSING_INFO.md)
 
-- `MISSING_INFO.md` items unchanged (case-study approvals, contact posture,
-  local-project demos, push + Pages).
-- Skills-tab accepted limitations (see `TESTING.md` / `KNOWLEDGE.md`): HUD dots
-  are 26px pointer targets (desktop-only secondary nav); the scene is a
-  CSS/SVG composition (the home scene is the 3D one); the night-theme hero
-  uses a dark plate over the scene; headless CSS smooth scroll is slow
-  (settled positions exact); pre-existing `/projects/workout-tracker/` 390px
-  layout width 448px is unchanged from before this branch.
+- Case-study `needsReview` approvals, contact posture, optional local-project
+  demos — unchanged.
+- `og-image.png` old world; accepted quirks (three logs one caught
+  `console.error` with WebGL disabled; stack fading needs JS; resting exactly
+  on a home stack boundary (±~22px) can leave the hand-over partly faded;
+  headless timing in probes is slower than real GPUs).
 
 ## How to verify
 
 - `npm run check && npm run test && npm run lint && npm run build`
-- `BASE_PATH=/portfolio npm run build` + serve under `/portfolio/` (crawl
-  routes, 404, tiles `/portfolio/images/skills/hills-*.svg`, prefixed URLs).
-- `npx vite preview --host 127.0.0.1 --port 4173` → open `/skills/` at 1440×900
-  (ride mode): scroll through all seven stops; dots, "Skip to the skill tree",
-  "Back to the start ↑"; filter the skill tree; check 1280×720 and 1024×768
-  fit; 390×844 stacked; reduced motion; JS disabled; night theme toggle.
-- Headless CDP probe scripts from this session live in the temp dir
-  (`skills-shots.mjs`, `fit.mjs`, `skills-modes.mjs`, `dbg3.mjs`,
-  `widths.mjs`, `sweep.mjs`), not in the repo. Restart `vite preview` after
-  each rebuild and poll `scrollY` to settle before asserting (headless smooth
-  scroll is slow).
+- `BASE_PATH=/portfolio npm run build` + serve `build/` under `/portfolio/`
+  (crawl routes incl. `/skills/`, 404, tiles, prefixed URLs, no PDF/resume).
+- `npx vite preview --host 127.0.0.1 --port 4173` then headless Chrome + CDP
+  at 1440×900 and 390×844: sweep all 9 routes × 2 viewports; exercise
+  **client-side navigation** (click nav links from a scrolled page) when
+  checking fades/sticky bars; check `/skills/` ride mode at 1440×900 and
+  1280×720, stacked mobile, reduced motion, no-JS, night theme; check the
+  home scene (`is-live`), tuner, GitHub panel fade, project filters.
+- After pushing: `git ls-remote origin`, GitHub Actions run for "Deploy to
+  GitHub Pages", then `https://codeabider.github.io/portfolio/` and deep links.
+- Probe scripts live in the orchestrator temp dir (not the repo); restart
+  `vite preview` after each rebuild.

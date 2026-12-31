@@ -32,14 +32,29 @@ All routes are prerendered; unknown paths serve `build/404.html` (the
 Svelte not-found page) — GitHub Pages handles this automatically for a
 `404.html` at the site root.
 
-## First-time setup (owner)
+## Release state & first push
 
-1. Push this repo to GitHub as `codeabider/portfolio`.
-2. In GitHub: **Settings → Pages → Build and deployment → Source: GitHub
-   Actions**.
-3. Push to `main` (or run the workflow manually from the Actions tab).
-4. Verify `https://codeabider.github.io/portfolio/`, a deep link
-   (`/portfolio/projects/magical-companion/`), and an unknown path.
+- Remote: `origin` → `https://github.com/codeabider/portfolio.git`
+  (public repo; it was empty before the first push on 2026-12-31).
+- Branches: `main` holds the whole site; the old Signal City `main` is kept
+  locally as `archive/main-signal-city`; the feature branches were merged
+  (fast-forward) and removed.
+- The workflow's `actions/configure-pages@v5` step runs with
+  `enablement: true`, so the first run should turn on Pages with **Source:
+  GitHub Actions** automatically. If that step fails (the workflow token
+  lacks permission to create the Pages site), open **Settings → Pages → Build
+  and deployment → Source: GitHub Actions** once, then re-run the workflow
+  from the Actions tab (or push again).
+- After a successful run verify:
+  - `https://codeabider.github.io/portfolio/` (home + scene + GH panel),
+  - `/portfolio/projects/`, `/portfolio/projects/magical-companion/`,
+  - `/portfolio/experience/`, `/portfolio/experience/ubs-knowledge-graph-tooling/`,
+  - `/portfolio/skills/`, `/portfolio/about/`, `/portfolio/contact/`,
+  - an unknown path → 404 page,
+  - the Deploy workflow's next daily run (04:17 UTC) refreshes the GitHub
+    activity snapshot.
+- Local pushes: `git push -u origin main` (HTTPS credentials come from the
+  macOS keychain helper).
 
 ## What GitHub Pages can host (and limits)
 

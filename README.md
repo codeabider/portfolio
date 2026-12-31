@@ -45,6 +45,7 @@ content/
   profile.ts            # identity, strengths, skills, writing, education
   projects/<slug>.ts    # one typed file per project (metadata + Markdown)
   experience/<slug>.ts  # one typed file per role / case study
+  skills.ts             # resume-only content for the /skills/ Skill Trail
 src/
   lib/types.ts          # Project, CaseStudy, Profile types
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
@@ -54,26 +55,29 @@ src/
                         # ArchitectureDiagram, CopyEmail, ScrollProgress,
                         # TrailScene, SkillTree, TrailIcon, …
   lib/reveal/fade.ts    # shared two-way scroll-fade engine (rAF, passive)
-  lib/github-activity.ts # generated snapshot of the public GitHub profile
-scripts/
-  fetch-github-activity.mjs # build-time refresh of the snapshot (Actions)
   lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
   lib/scene/settings.ts # camera defaults/limits for the Tune scene panel
   lib/trail/ride.ts     # pure hold/transition timeline for /skills/ ride mode
+  lib/github-activity.ts # generated snapshot of the public GitHub profile
   routes/               # /, /projects, /projects/[slug], /experience,
                         # /experience/[slug], /skills, /about, /contact, +error
+scripts/
+  fetch-github-activity.mjs # build-time refresh of the GitHub snapshot (Actions)
 static/
   favicon.svg  og-image.png  .nojekyll  robots.txt
   images/projects/<slug>/   # screenshots / original SVG illustrations
   images/skills/            # pastel hill tiles for the /skills/ scene
   videos/projects/          # optional 20s preview clips (see README there)
-.github/workflows/deploy.yml  # GitHub Pages (check → test → lint → build → deploy)
+.github/workflows/deploy.yml  # GitHub Pages (snapshot refresh → check/test/lint → build → deploy)
+tests/                  # content integrity, markdown, GitHub snapshot, skills/ride
 ```
 
 ## Editing content
 
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) — adding a project is one new file in
-`content/projects/` plus images in `static/images/projects/<slug>/`.
+`content/projects/` plus images in `static/images/projects/<slug>/` — and
+[EDITING_GUIDE.md](EDITING_GUIDE.md) for keeping resume-derived UI copy
+(profile, highlights, skills, Skill Trail) in sync with the resume.
 
 ## Deployment
 

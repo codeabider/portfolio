@@ -574,3 +574,25 @@ feeling).
   were modified. Regression: 18/18 route×viewport sweep ok (incl. /skills/),
   crawl clean, check 0/0, lint 0, 32 tests (incl. skills'), builds green,
   reduced-motion/no-JS/WebGL-off fallbacks pass.
+
+## Seventh pass — release: docs audit, merge to main, push & Pages (2026-12-31)
+
+Owner: review history + all docs, update what is stale, make sure the branch
+has everything from every session, merge to `main` (archive the old `main`),
+push and let it deploy.
+
+- Docs audit: README structure block repaired (scene/trail/route entries had
+  landed under `scripts/` after the Skills commit) and linked to
+  `EDITING_GUIDE.md`; `MODEL_HANDOFF.md` rewritten for the released state;
+  `DEPLOYMENT.md` updated with the real remote/branch/Pages-enablement flow;
+  release verification logged in `TESTING.md` / `PROGRESS.md`.
+- `.github/workflows/deploy.yml`: `actions/configure-pages@v5` now runs with
+  `enablement: true` so the first run can enable Pages (Source: GitHub
+  Actions) on its own.
+- Branch plan: archive old `main` (`9425bfe`) as `archive/main-signal-city`;
+  fast-forward `main` to the tip of `feat/skills-trail` (main was an ancestor,
+  so no merge commit needed); switch to `main`, delete the merged feature
+  branches, add `origin`, push `main`.
+- Verification before merge: check 0/0, 32 tests, lint 0, both builds green,
+  BASE_PATH crawl clean, 18/18 route×viewport sweep (incl. `/skills/`), no
+  PDF/resume/private files in `build/`, `npm ci --dry-run` clean.

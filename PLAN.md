@@ -225,3 +225,56 @@ npm run lint       # ESLint
 npm run build      # production build (BASE_PATH=/portfolio for GH Pages)
 npm run preview    # preview build
 ```
+
+## Pastel Journey redesign (branch `feat/pastel-journey-redesign`, 2026-12-31)
+
+Owner brief: new branch, day-default pastel palette with an optional night
+toggle, a top-down low-poly 3D journey scene (country road → forest → beach,
+sunrise → day → sunset → night) on the right of the home page (centred on
+mobile), text on the left overlapping the scene slightly (~70% centred on
+mobile), one-at-a-time experience stack (02), two project cards at a time
+scrolling vertically (03), then 04, 05 and footer. No copy changes unless
+necessary; all links/buttons stay. Experience, About, Contact and other inner
+pages keep their behaviour and only adopt the palette. A more tasteful pointer
+replaces the cyan ring. Mobile must be acceptable, a11y basics only.
+
+- **Stack additions:** `three` (dynamically imported scene chunk only) and
+  `@fontsource-variable/fraunces` (display serif; self-hosted). Space Grotesk
+  is retired.
+- **Design direction — "Pastel Journey":** warm cream paper (`#FBF5EC`) with
+  terracotta accent, iris secondary, pastel peach/rose/butter/mint/sky/lilac
+  surfaces; Fraunces Variable display + Inter Variable body + JetBrains Mono
+  labels. Night theme via `data-theme="night"` on `<html>` (localStorage,
+  day default) swapping the same semantic tokens.
+- **M1 — Design foundation:** day/night token sets, fonts, theme toggle in the
+  shell, cursor, header/footer, shared components (cards, buttons, badges,
+  lightbox, diagrams, chips) and all inner pages restyled through tokens only.
+  Acceptance: check/test/lint/build green; day + night screenshots of
+  `/experience/`, `/about/`, `/contact/`, `/projects/`, project + case study,
+  404; no hardcoded old-palette hex/rgba outside tokens; theme persists across
+  navigation; no overflow at 390/1440.
+- **M2 — 3D journey scene:** procedural low-poly Three.js world (terrain,
+  winding road ribbon, car, trees, fields, hills, beach, sea, sun/moon,
+  clouds, stars) driven by home scroll progress; sunrise → day → sunset →
+  night; sky/lighting keys; static SVG poster for no-JS, reduced motion,
+  loading and WebGL failure. Acceptance: scene renders on home at 1440 and
+  390; sampled scroll positions show car travel + time-of-day change; no
+  console errors; frame loop pauses when hidden/offscreen; reduced-motion and
+  no-JS show the poster; dynamic chunk split in build.
+- **M3 — Home journey layout:** hero 01 with scroll cue, 02 single-card
+  experience stack, 03 two-up featured project grid (4 projects, 2 rows),
+  04 AI list, 05 contact band + footer; fixed scene right on desktop / top on
+  mobile; copy preserved. Remove now-unused SignalField/AutoGallery/Parallax.
+  Acceptance: every original home link/text still present; one experience
+  visible at a time; 2 cards per row; scene progress spans page; 390 mobile
+  composed (no overlap collisions, no horizontal overflow); reduced motion
+  and no-JS keep all content visible.
+- **M4 — Polish, QA, docs:** illustration/SVG palette consistency where
+  cheap, favicon, docs (DESIGN, PLAN, PROGRESS, TESTING, KNOWLEDGE,
+  MODEL_HANDOFF, README if needed), full regression (check, 17 tests, lint,
+  build, BASE_PATH build + crawl, CDP sweep of routes × viewports, day/night,
+  no-JS, reduced motion), self-review + one remediation pass.
+
+### Commands
+`npm run check`, `npm run test`, `npm run lint`, `npm run build`,
+`BASE_PATH=/portfolio npm run build`, headless Chrome CDP probes.

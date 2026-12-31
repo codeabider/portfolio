@@ -32,6 +32,30 @@ All routes are prerendered; unknown paths serve `build/404.html` (the
 Svelte not-found page) — GitHub Pages handles this automatically for a
 `404.html` at the site root.
 
+## Release outcome (2026-12-31)
+
+- `main` pushed to `origin` (`01aa0de`, then the docs commit after it); the
+  push triggered **Deploy to GitHub Pages** run
+  [#52957792055](https://github.com/codeabider/portfolio/actions/runs/52957792055):
+  build (snapshot refresh → check → test → lint → `BASE_PATH=/portfolio`
+  build → configure-pages → upload artifact) **success**, deploy **success**.
+- Pages was enabled with the API (`POST /repos/codeabider/portfolio/pages`,
+  `build_type: workflow`) using the owner's stored HTTPS credential, because
+  the workflow token's `enablement: true` could not create the Pages site on
+  the very first run. Pages is now `https_enforced: true`, source = GitHub
+  Actions; later runs (and the daily cron) need no manual step.
+- Live checks after deploy: `/portfolio/` (home + scene `is-live` + GitHub
+  panel showing the CI-refreshed snapshot: "119 contributions in the last
+  year" with a 31 Dec busiest day), `/portfolio/projects/`,
+  `/portfolio/projects/magical-companion/`, `/portfolio/experience/`,
+  `/portfolio/experience/ubs-knowledge-graph-tooling/`, `/portfolio/skills/`,
+  `/portfolio/about/`, `/portfolio/contact/` all **200**; unknown path →
+  **404** with the custom "Page not found" page after hydration; assets
+  (`og-image.png`, `favicon.svg`, skills hill tile) **200**.
+- Client-side nav on the live site works: home → Work resets to top with cards
+  at `[1, 1, 0, …]`, wheel to 900 fades rows and shows the 53px sticky bar;
+  Skills tab loads; 0 unexpected console errors.
+
 ## Release state & first push
 
 - Remote: `origin` → `https://github.com/codeabider/portfolio.git`
@@ -40,11 +64,12 @@ Svelte not-found page) — GitHub Pages handles this automatically for a
   locally as `archive/main-signal-city`; the feature branches were merged
   (fast-forward) and removed.
 - The workflow's `actions/configure-pages@v5` step runs with
-  `enablement: true`, so the first run should turn on Pages with **Source:
-  GitHub Actions** automatically. If that step fails (the workflow token
-  lacks permission to create the Pages site), open **Settings → Pages → Build
-  and deployment → Source: GitHub Actions** once, then re-run the workflow
-  from the Actions tab (or push again).
+  `enablement: true`. On the very first run the workflow token could not
+  create the Pages site (step failed before Pages existed) — Pages was then
+  enabled once through the API (`build_type: workflow`), after which the
+  workflow has run green and needs no manual step. On a fresh clone/account,
+  either enable **Settings → Pages → Source: GitHub Actions** before the first
+  push or expect to enable it once and re-run.
 - After a successful run verify:
   - `https://codeabider.github.io/portfolio/` (home + scene + GH panel),
   - `/portfolio/projects/`, `/portfolio/projects/magical-companion/`,

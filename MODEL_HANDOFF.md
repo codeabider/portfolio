@@ -65,8 +65,16 @@
 
 ## Current task
 
-None — release complete. `main` is pushed to `origin`; the Deploy workflow
-runs on push and the daily cron refreshes the GitHub snapshot.
+None — release complete and **live**. `main` is pushed to `origin`
+(`https://github.com/codeabider/portfolio.git`, up to date with local `main`).
+Pages is enabled (GitHub Actions source, HTTPS enforced) and the Deploy
+workflow run 52957792055 (attempt 2) is green: build + deploy succeeded.
+Live URL: **https://codeabider.github.io/portfolio/** — verified 200 on home
+(3D scene live, GitHub panel refreshed in CI), all 7 inner routes, assets and
+the custom 404; live client-side navigation, scroll fades and the 53px sticky
+bar were re-checked. The daily cron (`17 4 * * *` UTC) refreshes the GitHub
+snapshot and redeploys; every push to `main` also deploys.
+`archive/main-signal-city` is a local-only archive branch (not pushed).
 
 ## Next task (optional follow-ups)
 

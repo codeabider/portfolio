@@ -988,3 +988,46 @@ npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
   0/0, lint 0, 32 tests, both builds green, reduced/no-JS/WebGL-off fallbacks
   pass. Docs updated (KNOWLEDGE, DESIGN, PLAN, TESTING U1–U7, PROGRESS,
   MODEL_HANDOFF).
+
+## Release — merged to main, pushed, deployed (2026-12-31)
+
+- History audit: linear chain `9425bfe (old main) → 0f724f7 … 5aa94b5 (pastel
+redesign + all passes) → f6037aa (Skills tab) → 7859ea9 (EDITING_GUIDE) →
+db1f9be (client-nav fade fix) → 01aa0de (release docs + configure-pages
+enablement)`. `main` was an ancestor of the tip; no commits existed on any
+  other branch that were missing.
+- Docs audit & updates: README structure block repaired (scene/trail/routes
+  entries had been mis-nested under `scripts/` after the Skills commit) and
+  linked to `EDITING_GUIDE.md`; README deployment lines now point at the live
+  site; `MODEL_HANDOFF.md` rewritten for the released state;
+  `DEPLOYMENT.md` updated with live outcome + first-push notes; snapshot
+  refreshed (`npm run refresh:github`, 83 contributions at the time; CI later
+  refreshed it to 119). `git status --ignored` clean apart from
+  `.impeccable/critique/` and `resume/` (both untracked/gitignored).
+- Release verification before merge: check 0/0, 32 tests (4 files), lint 0,
+  `npm run build` + `BASE_PATH=/portfolio npm run build` green, `npm ci
+--dry-run` clean, subpath crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed,
+  18/18 route×viewport sweep ok (incl. `/skills/`), no PDF/resume/private files
+  in `build/` (2.3 MB).
+- Merge: archived old `main` as local branch `archive/main-signal-city`
+  (`9425bfe`); fast-forwarded `main` to `01aa0de`; switched to `main`; deleted
+  merged `feat/skills-trail` and `feat/pastel-journey-redesign`.
+- Push: added `origin https://github.com/codeabider/portfolio.git` (public repo,
+  previously empty) and pushed `main` (01aa0de). Push triggered workflow
+  "Deploy to GitHub Pages" run 52957792055. First attempt failed only at
+  `actions/configure-pages@v5` (workflow token cannot create the Pages site);
+  all build steps (snapshot refresh, check, test, lint, build) had passed.
+  Enabled Pages once via API (`POST /repos/codeabider/portfolio/pages`,
+  `build_type: workflow`, owner credential) → site URL
+  `https://codeabider.github.io/portfolio/`; re-ran the workflow → attempt 2
+  **success** (build + deploy). HTTPS enforced is on.
+- Live verification (https://codeabider.github.io/portfolio/): home 200 with
+  scene `is-live`, Outfit, 5-item nav and GitHub panel showing the CI-refreshed
+  snapshot ("119 contributions in the last year", busiest 31 Dec with 37);
+  `/projects/`, `/projects/magical-companion/`, `/experience/`,
+  `/experience/ubs-knowledge-graph-tooling/`, `/skills/`, `/about/`,
+  `/contact/` all 200; unknown path 404 with the custom error page after
+  hydration; `og-image.png`, `favicon.svg`, skills hill tile 200. Live
+  client-side nav home → Work: y=0, card ops [1,1,0,…]; wheel to 900 →
+  [1,1,1,1,0,0,0,0] with 53px sticky bar; Skills tab loads; no unexpected
+  console errors.

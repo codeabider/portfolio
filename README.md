@@ -8,7 +8,8 @@ road-trip scene (country lane → forest → wildflower hills → coastal road w
 the sea on the right, sunrise → night) with a live "Tune scene" camera panel;
 full system in [DESIGN.md](DESIGN.md).
 
-Target: GitHub Pages project site — https://codeabider.github.io/portfolio/
+Live: https://codeabider.github.io/portfolio/ (GitHub Pages, deployed by the
+workflow on every push to `main` and refreshed daily).
 
 ## Stack
 
@@ -81,8 +82,9 @@ See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) — adding a project is one new file in
 
 ## Deployment
 
-See [DEPLOYMENT.md](DEPLOYMENT.md). Nothing is published automatically from
-this repo until you push to `main` with GitHub Pages enabled.
+See [DEPLOYMENT.md](DEPLOYMENT.md). Pushing to `main` deploys automatically via
+`.github/workflows/deploy.yml` (GitHub Pages, Actions source, base path
+`/portfolio`).
 
 ## Known open items
 

@@ -1,4 +1,4 @@
-export const CATEGORIES = ['Frontend', 'AI Agents', 'RAG', 'Full Stack', 'Experiments'] as const;
+export const CATEGORIES = ['Frontend', 'AI Enabled', 'RAG', 'Full Stack', 'Experiments', '3D'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export type ProjectKind = 'Personal project' | 'Experiment' | 'Learning project';
 export type MediaKind = 'screenshot' | 'illustration';
@@ -70,6 +70,8 @@ export interface Project {
   lessons: string[];
   related?: string[];
   needsReview?: boolean;
+  /** Honest framing note for learning/experimental projects. */
+  disclaimer?: string;
   /** Measured results for AI/evaluated projects. */
   evaluation?: EvalMetric[];
   /** Commands to run the project locally. */
@@ -123,6 +125,8 @@ export interface Profile {
   now?: string[];
   /** Short proof points rendered as chips in the hero. */
   proof?: string[];
+  /** Topics currently being studied, rendered on About. */
+  learning?: string[];
   strengths: Array<{ title: string; body: string }>;
   writing: WritingItem[];
   talks: TalkItem[];

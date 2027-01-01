@@ -9,7 +9,7 @@
 
   // Four essential filters. Categories overlap, so a project can match more
   // than one filter; every project matches at least one of these three.
-  const filters = ['All', 'Frontend', 'AI Agents', 'RAG'] as const;
+  const filters = ['All', 'Frontend', '3D', 'AI Enabled', 'RAG', 'Experiments'] as const;
   type Filter = (typeof filters)[number];
 
   // URL is the single source of truth. Sync the active filter from the

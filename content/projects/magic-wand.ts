@@ -11,7 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer',
   featured: false,
-  categories: ['AI Agents', 'Experiments'],
+  categories: ['Experiments'],
   repoUrl: null,
   demoUrl: null,
   linksNote: 'Local project, no public repository.',
@@ -119,5 +119,7 @@ There are 20 starter spells and a RAG facts store. A stdlib unittest suite has 1
     'Software: python -m pytest (Mac, no Pi required)',
     'Hardware: Raspberry Pi 5 with the wand button, mic tube and LEDs.'
   ],
+  disclaimer:
+    'Built as a learning experiment with OpenCode and local AI models.',
   related: ['magical-companion', 'local-ai-observer', 'ai-agent-tutorial']
 } satisfies Project;

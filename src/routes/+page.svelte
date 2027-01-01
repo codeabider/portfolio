@@ -78,7 +78,7 @@
     <div class="col">
       <p class="more work-more">
         <a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a>
-        <a class="btn" href={withBase('/projects/?category=AI+Agents')}>AI Agents</a>
+        <a class="btn" href={withBase('/projects/?category=OpenCode')}>OpenCode experiments</a>
         <a class="btn" href={withBase('/projects/?category=RAG')}>RAG</a>
       </p>
     </div>

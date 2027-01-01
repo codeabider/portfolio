@@ -11,7 +11,7 @@ export default {
   timeframe: '2020 – 2021',
   role: 'Sole developer',
   featured: false,
-  categories: ['Frontend', 'Experiments'],
+  categories: ['Frontend', '3D'],
   repoUrl: null,
   demoUrl: null,
   linksNote: 'Local project, no public repository.',

@@ -11,7 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer',
   featured: true,
-  categories: ['AI Agents', 'RAG'],
+  categories: ['AI Enabled', 'RAG', 'Frontend', '3D', 'Experiments'],
   repoUrl: null,
   demoUrl: null,
   linksNote: 'Local project, no public repository. Runs on my machine.',
@@ -137,5 +137,7 @@ The project README lists 78 backend tests and 30 frontend tests.`,
     'Frontend: cd frontend && npm install && npm run dev',
     'Requires a local Ollama instance with qwen3.5:9b-mlx and nomic-embed-text.'
   ],
+  disclaimer:
+    'Built as a learning experiment with OpenCode and local AI models.',
   related: ['ai-agent-tutorial', 'local-ai-observer', 'magic-wand']
 } satisfies Project;

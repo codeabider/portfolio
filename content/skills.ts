@@ -252,8 +252,7 @@ export const skillBranches: SkillBranch[] = [
     skills: [
       { name: 'Angular, TypeScript, RxJS', rank: 'Advanced', years: '6+ years', yearsValue: 6 },
       { name: 'ReactJS', rank: 'Proficient', years: '2+ years', yearsValue: 2 },
-      { name: 'Svelte, SvelteKit (SSR)', rank: 'Intermediate', years: '2 years', yearsValue: 2 },
-      { name: 'jQuery', rank: 'Intermediate', years: '1+ years', yearsValue: 1 }
+      { name: 'Svelte, SvelteKit (SSR)', rank: 'Intermediate', years: '2 years', yearsValue: 2 }
     ]
   },
   {

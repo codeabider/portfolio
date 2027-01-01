@@ -42,6 +42,27 @@
       </section>
     {/if}
 
+    {#if profile.learning?.length}
+      <section class="about-section" aria-labelledby="learning-h">
+        <Reveal stagger>
+          <h2 id="learning-h">Currently learning</h2>
+        </Reveal>
+        <Reveal stagger>
+          <ul class="plain">
+            {#each profile.learning as item}
+              <li>{item}</li>
+            {/each}
+          </ul>
+        </Reveal>
+        <Reveal stagger>
+          <p class="lead">
+            I am always learning and ready to pivot as the tech landscape grows, without claiming
+            depth I have not yet earned.
+          </p>
+        </Reveal>
+      </section>
+    {/if}
+
     <section class="about-section" aria-labelledby="strengths-h">
       <Reveal stagger>
         <h2 id="strengths-h">Engineering strengths</h2>

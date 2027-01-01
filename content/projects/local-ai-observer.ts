@@ -11,7 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer',
   featured: true,
-  categories: ['AI Agents', 'Full Stack'],
+  categories: ['AI Enabled', 'Frontend', 'Experiments'],
   repoUrl: null,
   demoUrl: null,
   linksNote: 'Local project, no public repository. Runs on my Mac.',
@@ -122,5 +122,7 @@ Privacy is the point of the design: there are no uploads and no cloud calls. Con
     'Frontend: npm install && npm run dev',
     'Requires a local Ollama instance with qwen3.5:9b-mlx, plus Moonshine and Kokoro.'
   ],
+  disclaimer:
+    'Built as a learning experiment with OpenCode and local AI models.',
   related: ['magical-companion', 'workout-buddy', 'ai-agent-tutorial']
 } satisfies Project;

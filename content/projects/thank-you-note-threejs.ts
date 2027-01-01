@@ -11,7 +11,7 @@ export default {
   timeframe: '2022',
   role: 'Sole developer',
   featured: false,
-  categories: ['Experiments', 'Frontend'],
+  categories: ['Frontend', '3D'],
   repoUrl: 'https://github.com/codeabider/thank-you-note-threejs',
   demoUrl: 'https://codeabider.github.io/thank-you-note-threejs/',
   tags: ['Three.js', 'WebGL', 'Parcel'],

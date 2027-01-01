@@ -11,7 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer',
   featured: true,
-  categories: ['Frontend', 'Experiments'],
+  categories: ['Frontend'],
   repoUrl: 'https://github.com/codeabider/birthday-card',
   demoUrl: 'https://codeabider.github.io/birthday-card/',
   tags: ['SvelteKit', 'Svelte 5', 'Runes', 'GitHub Pages'],

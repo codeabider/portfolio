@@ -22,7 +22,6 @@ const RESUME_SKILLS: Array<[string, string, string]> = [
   ['Angular, TypeScript, RxJS', 'Advanced', '6+ years'],
   ['ReactJS', 'Proficient', '2+ years'],
   ['Svelte, SvelteKit (SSR)', 'Intermediate', '2 years'],
-  ['jQuery', 'Intermediate', '1+ years'],
   ['NgRx, Redux', 'Proficient', '3+ years'],
   ['Jasmine / Jest', 'Proficient', '6+ years'],
   ['Git', 'Advanced', '8+ years'],
@@ -119,7 +118,7 @@ describe('skill trail content', () => {
       expect(skill.yearsValue, skill.name).toBeGreaterThan(0);
       expect(skill.yearsValue, skill.name).toBeLessThanOrEqual(SKILL_YEARS_MAX);
     }
-    expect(counts).toEqual({ Advanced: 5, Proficient: 3, Intermediate: 3, Beginner: 1 });
+    expect(counts).toEqual({ Advanced: 5, Proficient: 3, Intermediate: 2, Beginner: 1 });
     expect(allSkills.find((s) => s.name === 'Node.js')?.yearsValue).toBe(0.5);
     expect(SKILL_RANKS).toEqual(['Advanced', 'Proficient', 'Intermediate', 'Beginner']);
     expect(RANK_LEVEL).toEqual({ Beginner: 1, Intermediate: 2, Proficient: 3, Advanced: 4 });

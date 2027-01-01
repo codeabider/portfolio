@@ -11,7 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer',
   featured: false,
-  categories: ['AI Agents', 'Frontend'],
+  categories: ['AI Enabled', 'Frontend', 'Experiments'],
   repoUrl: null,
   demoUrl: null,
   linksNote: 'Local project, no public repository.',
@@ -114,5 +114,7 @@ Sessions persist in localStorage. A trainer persona with a history-aware dossier
     'Frontend: npm install && npm run dev',
     'Requires a local Ollama instance with qwen3.5:9b-mlx for coaching.'
   ],
+  disclaimer:
+    'Built as a learning experiment with OpenCode and local AI models.',
   related: ['workout-tracker', 'local-ai-observer', 'magical-companion']
 } satisfies Project;

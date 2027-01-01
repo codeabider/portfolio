@@ -11,7 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer / author',
   featured: false,
-  categories: ['RAG', 'Full Stack'],
+  categories: ['AI Enabled', 'RAG', 'Experiments'],
   repoUrl: null,
   demoUrl: null,
   linksNote: 'Local project, no public repository.',
@@ -131,5 +131,7 @@ Underneath, it is a working local system. Ollama remains the default, with an op
     'Frontend: npm install && npm run dev',
     'Requires a local Ollama instance; OpenCode Go is optional.'
   ],
+  disclaimer:
+    'Built as a learning experiment with OpenCode and local AI models.',
   related: ['magical-companion', 'local-ai-observer', 'magic-wand']
 } satisfies Project;

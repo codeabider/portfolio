@@ -182,6 +182,12 @@
           </ul>
         {/each}
       </div>
+      {#if project.disclaimer}
+        <div class="card side-card">
+          <h2>Scope note</h2>
+          <p class="links-note">{project.disclaimer}</p>
+        </div>
+      {/if}
       <div class="card side-card">
         <h2>Links</h2>
         {#if project.demoUrl}

@@ -4,7 +4,12 @@ export const profile: Profile = {
   name: 'Harshdeep Bilaiya',
   role: 'Senior Frontend Engineer',
   positioning:
-    'Senior frontend engineer with 10+ years in banking and enterprise software. I build accessible, high-performance web apps, knowledge-graph UIs, and local-first AI tools for RAG, voice and vision.',
+    'Senior frontend engineer with 10+ years in banking and enterprise software. I build accessible, high-performance web apps and knowledge-graph UIs, and I am always learning, ready to pivot as the tech landscape grows.',
+  learning: [
+    'Backend and data fundamentals behind the AI tools I prototype.',
+    'Retrieval, embeddings and evaluation beyond frontend integration.',
+    'Modern full-stack patterns, without inflating what I can own today.'
+  ],
   proof: [
     '10+ years in BFS & enterprise',
     '100,000+ users reached with accessible interfaces',

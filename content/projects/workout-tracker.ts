@@ -11,7 +11,7 @@ export default {
   timeframe: '2026',
   role: 'Sole developer',
   featured: true,
-  categories: ['Frontend', 'Full Stack'],
+  categories: ['Frontend'],
   repoUrl: 'https://github.com/codeabider/workout-tracker',
   demoUrl: 'https://codeabider.github.io/workout-tracker/',
   tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Supabase'],

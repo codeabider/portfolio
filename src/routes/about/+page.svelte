@@ -2,8 +2,7 @@
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
   import Subhead from '$lib/components/Subhead.svelte';
-  import GitHubActivity from '$lib/components/GitHubActivity.svelte';
-  import { profile } from '$lib/content';
+    import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
 
@@ -15,7 +14,7 @@
 
 <section class="block first">
   <div class="wrap">
-    <Subhead eyebrow="01 · About" title="Frontend depth, AI close by." lead={profile.summary} />
+    <Subhead eyebrow="01 · About" title="Frontend-first, AI applied." lead={profile.summary} />
 
     <Reveal stagger>
       <div class="intro">
@@ -67,18 +66,6 @@
           listed on each project page.
           <a href={withBase('/skills/')}>See the skill trail →</a>
         </p>
-      </Reveal>
-    </section>
-
-    <section class="about-section" aria-labelledby="github-h">
-      <Reveal stagger>
-        <h2 id="github-h">GitHub activity</h2>
-        <p class="lead">
-          Build-time snapshot of recent contributions. Low-signal by nature; included for transparency.
-        </p>
-      </Reveal>
-      <Reveal stagger>
-        <GitHubActivity />
       </Reveal>
     </section>
 

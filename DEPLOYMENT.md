@@ -1,7 +1,9 @@
-# Deployment — GitHub Pages
+# Deployment — Vercel (primary) + GitHub Pages
 
-Target: `https://codeabider.github.io/portfolio/` (project site, repo
-`codeabider/portfolio`).
+Primary production target: `https://harshdeep-bilaiya.vercel.app/`.
+Secondary mirror: `https://codeabider.github.io/portfolio/` (project site, repo
+`codeabider/portfolio`). Canonical/OG URLs default to the Vercel origin; override
+with `PUBLIC_SITE_URL`/`SITE_URL` at build time for other hosts.
 
 ## How it works
 
@@ -9,24 +11,12 @@ Target: `https://codeabider.github.io/portfolio/` (project site, repo
 (`cron: '17 4 * * *'`, UTC) and on manual dispatch:
 
 1. `npm ci`
-2. `node scripts/fetch-github-activity.mjs` — refreshes the public GitHub
-   activity snapshot for the home-page contributions panel (`GITHUB_TOKEN` is
-   passed only to raise the API rate limit; `continue-on-error`, and the
-   script itself keeps the previous snapshot and exits 0 if GitHub is
-   unreachable or rate-limits)
-3. `npm run check`, `npm run test`, `npm run lint`
-4. `BASE_PATH=/portfolio npm run build` → `build/`
-5. Uploads `build/` as a Pages artifact and deploys it.
+2. `npm run check`, `npm run test`, `npm run lint`
+3. `BASE_PATH=/portfolio npm run build` → `build/`
+4. Uploads `build/` as a Pages artifact and deploys it.
 
-The refreshed snapshot is used for that deploy but **not committed back** to
-the repo — the copy in git is the offline fallback; run
-`npm run refresh:github` before a local build/preview if you want the newest
-numbers on your machine.
-
-Scheduled runs use the workflow on the **default branch** (`main`), so merge
-to `main` before expecting the daily refresh. GitHub disables scheduled
-workflows in repositories with no activity for 60 days — any push re-enables
-them, and pushes deploy a fresh snapshot anyway.
+The GitHub activity panel has been removed from the site; there is no
+snapshot to refresh.
 
 All routes are prerendered; unknown paths serve `build/404.html` (the
 Svelte not-found page) — GitHub Pages handles this automatically for a
@@ -113,6 +103,17 @@ Note: `static/robots.txt` is deployed at `/portfolio/robots.txt`; crawlers
 only honour `robots.txt` at the domain root, so on this project subpath it is
 effectively informational — harmless, but do not rely on it for SEO control.
 
+## Deployment targets and canonical URLs
+
+Canonical, OG and Twitter URLs are derived from `profile.siteUrl`
+(`content/profile.ts`), which defaults to the GitHub Pages origin
+`https://codeabider.github.io/portfolio`. For a different host (for example
+Vercel), set `PUBLIC_SITE_URL` (or `SITE_URL`) to that origin at build time,
+including any base path, e.g. `PUBLIC_SITE_URL=https://example.vercel.app`.
+Set `BASE_PATH` to match the host's base path (empty for a root deployment).
+This keeps the canonical URL consistent with the domain actually serving the
+site and avoids duplicate-content signals across hosts.
+
 ## Custom domain (optional, later)
 
 1. Add a `CNAME` file in `static/` with your domain (e.g. `harshdeep.dev`).
@@ -125,7 +126,6 @@ effectively informational — harmless, but do not rely on it for SEO control.
 ## Pre-publish checklist
 
 - [ ] `npm run check && npm run test && npm run lint && npm run build` green
-- [ ] `node scripts/fetch-github-activity.mjs` ran (or the committed snapshot is recent)
 - [ ] Videos, if enabled, are committed in `static/videos/projects/` (not LFS) and compressed
 - [ ] Case studies reviewed (`needsReview` cleared where approved)
 - [ ] No phone number, resume PDF, or private files in `build/`

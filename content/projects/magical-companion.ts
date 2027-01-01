@@ -35,7 +35,9 @@ export default {
 
 The motivation was practical, not novelty: a private RAG assistant over books I own, with a voice interface that only listens for a wake phrase and never sends anything to a cloud model. The project grew from a chat prototype into a single-screen stage with a spellbook, memory drawer, voice settings and 21 spells with their own choreography and dummy reactions.
 
-Retrieval quality was measured, not assumed. A two-mode answering fix (book-grounded vs general knowledge) plus BM25 keyword hits alongside vector search improved Harry Potter good answers from **32/70 to 45/70** in a 70-question + 20-general-question evaluation through the real chat backend. Generic questions reached 15/19 attempted after the fix.
+Retrieval quality was measured, not assumed. The eval harness runs 70 domain questions and 20 general questions through the real chat backend (not a mocked pipeline), scoring good answers before and after each retrieval change. A two-mode answering fix (book-grounded vs general knowledge) plus BM25 keyword hits alongside vector search moved Harry Potter good answers from **32/70 to 45/70**; generic questions reached 15/19 attempted after the fix. The remaining misses — chronology-dependent answers and corpus-sparse topics — are recorded in Challenges instead of being hand-waved away.
+
+Scope note: this is retrieval-evaluation practice on a small, clean, single-domain corpus (one book series). It demonstrates measurement method and hybrid retrieval, not production RAG over messy, large or multilingual documents.
 
 The project README lists 78 backend tests and 30 frontend tests.`,
   features: [
@@ -44,7 +46,7 @@ The project README lists 78 backend tests and 30 frontend tests.`,
     'Two-mode answering: book-grounded responses vs general knowledge, with a refusal for live information',
     '21 spells with individual choreography and dummy reactions, plus procedural flourish for undocumented incantations',
     'Conversation memory drawer and configurable voices / wake and sleep phrases',
-    'Local RAG evaluation harness (70 Harry Potter + 20 general questions) through the real chat backend',
+    'Local retrieval-evaluation harness (70 Harry Potter + 20 general questions) as methodology practice, through the real chat backend',
     'Live backend/Ollama health status in the header'
   ],
   architecture: {
@@ -119,12 +121,14 @@ The project README lists 78 backend tests and 30 frontend tests.`,
     }
   ],
   lessons: [
+    'A small, honest eval beats a big vague one: 70 questions scored before and after each change, with the misses written down.',
     'Evaluate retrieval with real questions through the real backend. The improvement (32/70 → 45/70) came from measuring, not guessing.',
     'Privacy constraints (fully local) are a design feature: they forced clear boundaries between retrieval, answering and voice.',
     'Voice UX is mostly gating: the wake phrase should decide when the model is involved at all.'
   ],
   evaluation: [
-    { label: 'Harry Potter good answers', value: '32/70 → 45/70', note: '70-question eval through the real chat backend after hybrid retrieval + two-mode answering.' },
+    { label: 'Eval method', value: '70 + 20 questions', note: 'Scored through the real chat backend before/after each retrieval change; failure modes documented.' },
+    { label: 'Harry Potter good answers', value: '32/70 → 45/70', note: '70-question eval after hybrid retrieval + two-mode answering.' },
     { label: 'Generic questions', value: '15/19', note: 'Attempted after the fix.' },
     { label: 'Tests', value: '78 backend + 30 frontend', note: 'Reported in the project README.' }
   ],

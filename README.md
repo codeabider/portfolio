@@ -29,8 +29,8 @@ workflow on every push to `main` and refreshed daily).
 
 ```bash
 npm install
-npm run dev        # local preview at http://localhost:5173 (refreshes the GitHub snapshot first)
-npm run refresh:github  # refresh src/lib/github-activity.ts from the public GitHub profile
+npm run dev        # local preview at http://localhost:5173
+
 npm run check      # svelte-check / TypeScript
 npm run test       # Vitest
 npm run lint       # ESLint
@@ -52,25 +52,21 @@ src/
   lib/content.ts        # eager glob loader, helpers (featured, related, counts)
   lib/markdown.ts       # marked renderer
   lib/components/       # Seo, Reveal, RevealProse, Subhead, JourneyScene,
-                        # GitHubActivity, ProjectCard, Lightbox,
-                        # ArchitectureDiagram, CopyEmail, ScrollProgress,
-                        # TrailScene, SkillTree, TrailIcon, …
+                        # ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail,
+                        # ScrollProgress, TrailScene, SkillTree, TrailIcon, …
   lib/reveal/fade.ts    # shared two-way scroll-fade engine (rAF, passive)
   lib/scene/journey.ts  # procedural three.js world + scroll-driven day cycle
   lib/scene/settings.ts # camera defaults/limits for the Tune scene panel
   lib/trail/ride.ts     # pure hold/transition timeline for /skills/ ride mode
-  lib/github-activity.ts # generated snapshot of the public GitHub profile
   routes/               # /, /projects, /projects/[slug], /experience,
                         # /experience/[slug], /skills, /about, /contact, +error
-scripts/
-  fetch-github-activity.mjs # build-time refresh of the GitHub snapshot (Actions)
 static/
   favicon.svg  og-image.png  .nojekyll  robots.txt
   images/projects/<slug>/   # screenshots / original SVG illustrations
   images/skills/            # pastel hill tiles for the /skills/ scene
   videos/projects/          # optional 20s preview clips (see README there)
-.github/workflows/deploy.yml  # GitHub Pages (snapshot refresh → check/test/lint → build → deploy)
-tests/                  # content integrity, markdown, GitHub snapshot, skills/ride
+.github/workflows/deploy.yml  # GitHub Pages (check/test/lint → build → deploy)
+tests/                  # content integrity, markdown, skills/ride
 ```
 
 ## Editing content

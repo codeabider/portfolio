@@ -27,6 +27,10 @@
   let canvas: HTMLCanvasElement | undefined = $state();
   let live = $state(false);
   let tunerOpen = $state(false);
+  // The framing tuner is a developer/owner tool. It stays hidden in public
+  // builds unless explicitly enabled (dev mode, ?tune in the URL, or a
+  // persisted opt-in flag), so it never reads as a leftover dev control.
+  let tunerVisible = $state(false);
   let settings = $state<JourneySettings>({ ...DEFAULT_JOURNEY_SETTINGS });
   let controller: JourneyController | undefined;
 
@@ -59,6 +63,19 @@
       if (raw) settings = sanitizeJourneySettings(JSON.parse(raw));
     } catch {
       /* keep defaults */
+    }
+    // Gate the framing tuner out of public builds. Enabling via ?tune persists
+    // an opt-in flag on this device so the owner can keep tuning later.
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const enabled =
+        (import.meta as { env?: { DEV?: boolean } }).env?.DEV === true ||
+        params.has('tune') ||
+        localStorage.getItem(`${STORE_KEY}-enabled`) === '1';
+      if (params.has('tune')) localStorage.setItem(`${STORE_KEY}-enabled`, '1');
+      tunerVisible = enabled;
+    } catch {
+      tunerVisible = (import.meta as { env?: { DEV?: boolean } }).env?.DEV === true;
     }
     let cancelled = false;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -203,6 +220,7 @@
   <div class="veil"></div>
 </div>
 
+{#if tunerVisible}
 <div class="scene-tuner">
   <div id="scene-tuner-panel" class="tuner-panel" hidden={!tunerOpen}>
     <p class="tuner-title">Scene framing</p>
@@ -251,6 +269,7 @@
     <span>Tune scene</span>
   </button>
 </div>
+{/if}
 
 <style>
   .journey-stage {

@@ -121,7 +121,7 @@ describe('profile & privacy', () => {
     expect(profile.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(profile.github).toBe('https://github.com/codeabider');
     expect(profile.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\//);
-    expect(profile.siteUrl).toBe('https://codeabider.github.io/portfolio');
+    expect(profile.siteUrl).toBe('https://harshdeep-bilaiya.vercel.app');
     expect(profile.strengths).toHaveLength(4);
     expect(profile.strengths.map((s) => s.title)).toEqual([
       'Data & AI-adjacent UI Development',

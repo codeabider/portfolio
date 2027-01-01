@@ -1228,3 +1228,19 @@ commit. Baseline before edits: `npm run check` 0/0, `npm run test` 32 passed,
 - Resume PDF privacy decision pending owner: published `/resume.pdf` is currently
   byte-identical to the source resume (includes phone number). Owner will replace
   the file; download link stays unchanged.
+
+## Concern-addressing pass (2027-01-01)
+
+Addressed the external critique items that are actionable in-repo:
+- Canonical/OG URLs now overridable per deployment target via `PUBLIC_SITE_URL`/`SITE_URL` (default GitHub Pages); documented in DEPLOYMENT.md.
+- GitHub activity panel reframed: removed the self-deprecating "Low-signal by nature" line; copy now describes the snapshot plainly.
+- RAG result reframed as retrieval-evaluation practice on a small corpus (profile proof line + Magical Companion body/feature/evaluation note); scope note added.
+- Scene tuner gated out of public builds (dev, `?tune`, or persisted opt-in only).
+- Home reduced from 8 sections to 5 (hero, work, experience, more-on-site, contact); positioning copy consolidated.
+- Positioning made consistent: About h1 and home contact band now use "Frontend-first, AI applied."
+- Resume PDF verified present in `build/` at `/resume.pdf`.
+- MISSING_INFO updated: resume PDF marked published; AI credibility owner actions recorded.
+
+Strategic items left to the owner (not fabricatable): verifiable AI artifact (demo/repo/video), production AI/ML evidence, case-study approval, writing depth. needsReview notices retained per evidence-only policy.
+
+Verification: `npm run check` 0/0, `npm test` 32/32, `npm run lint` 0, `npm run build` + `BASE_PATH=/portfolio npm run build` green.

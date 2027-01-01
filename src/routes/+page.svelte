@@ -3,9 +3,7 @@
   import JourneyScene from '$lib/components/JourneyScene.svelte';
 
   import ProjectCard from '$lib/components/ProjectCard.svelte';
-  import PortfolioAssistant from '$lib/components/PortfolioAssistant.svelte';
-
-  import { caseStudies, profile, projects } from '$lib/content';
+    import { caseStudies, profile, projects } from '$lib/content';
   import { withBase } from '$lib/paths';
 
   // Frontend-forward first, then applied AI: the positioning, in order.
@@ -101,72 +99,23 @@
     </div>
   </section>
 
-  <!-- 04: Skills -->
-  <section class="preview" aria-labelledby="skills-preview-h">
+  <!-- 04: More on the site -->
+  <section class="more" aria-labelledby="more-h">
     <div class="col sec-head">
-      <p class="eyebrow">04 · Skills</p>
-      <h2 id="skills-preview-h">The skill trail</h2>
+      <p class="eyebrow">04 · More</p>
+      <h2 id="more-h">More on the site</h2>
       <p class="lead">
-        Twelve resume skills across four roles, charted with ranks and years.
+        Skills, writing, about and the resume hub — the supporting pages, in one place.
       </p>
-      <p>
-        <a class="btn" href={withBase('/skills/')}>Open the skill trail →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 05: Writing -->
-  <section class="preview" aria-labelledby="writing-preview-h">
-    <div class="col sec-head">
-      <p class="eyebrow">05 · Writing</p>
-      <h2 id="writing-preview-h">Writing &amp; talks</h2>
-      <p class="lead">
-        {profile.writing.length} articles and {profile.talks.length} talk on frontend architecture,
-        Svelte, React and AI.
-      </p>
-      <ul class="preview-list">
-        {#each profile.writing.slice(0, 3) as item}
-          <li>
-            {#if item.href}
-              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>
-            {:else}
-              {item.title}
-            {/if}
-          </li>
-        {/each}
-      </ul>
-      <p>
-        <a class="btn" href={withBase('/writing/')}>All writing and talks →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 06: About -->
-  <section class="preview" aria-labelledby="about-preview-h">
-    <div class="col sec-head">
-      <p class="eyebrow">06 · About</p>
-      <h2 id="about-preview-h">About</h2>
-      <p class="lead">{profile.summary}</p>
-      <p>
-        <a class="btn" href={withBase('/about/')}>Read about me →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 07: Resume -->
-  <section class="preview" aria-labelledby="resume-preview-h">
-    <div class="col sec-head">
-      <p class="eyebrow">07 · Resume</p>
-      <h2 id="resume-preview-h">Resume</h2>
-      <p class="lead">
-        PDF download and links to experience, skills, writing and contact.
-      </p>
-      <p>
+      <ul class="more-links">
+        <li><a class="btn" href={withBase('/skills/')}>Skill trail →</a></li>
+        <li><a class="btn" href={withBase('/writing/')}>Writing &amp; talks →</a></li>
+        <li><a class="btn" href={withBase('/about/')}>About →</a></li>
+        <li><a class="btn" href={withBase('/resume/')}>Resume hub →</a></li>
         {#if profile.resumeUrl}
-          <a class="btn btn-primary" href={withBase(profile.resumeUrl)} download>Download resume (PDF)</a>
+          <li><a class="btn btn-primary" href={withBase(profile.resumeUrl)} download>Download resume (PDF)</a></li>
         {/if}
-        <a class="btn" href={withBase('/resume/')}>Open resume hub →</a>
-      </p>
+      </ul>
     </div>
   </section>
 
@@ -174,8 +123,8 @@
   <section class="contact-band" aria-labelledby="contact-h">
     <div class="col">
       <div class="contact-panel">
-        <p class="eyebrow">08 · Contact</p>
-        <h2 id="contact-h">Let's talk about frontend, or local AI.</h2>
+        <p class="eyebrow">05 · Contact</p>
+        <h2 id="contact-h">Frontend-first, AI applied.</h2>
         <p class="lead">
           Open to conversations with engineering managers, staff engineers and teams building AI
           products.
@@ -188,12 +137,6 @@
     </div>
   </section>
 
-  <!-- Utility: portfolio search -->
-  <section class="assistant-band">
-    <div class="col">
-      <PortfolioAssistant />
-    </div>
-  </section>
 </div>
 
 <style>
@@ -236,26 +179,6 @@
   }
   .more {
     margin: 1.7rem 0 0;
-  }
-  .preview {
-    padding-top: clamp(2rem, 6vh, 4rem);
-  }
-  .preview-list {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 1.25rem;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .preview-list a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .preview-list a:hover {
-    text-decoration: underline;
-  }
-  .assistant-band {
-    padding: clamp(2rem, 6vh, 4rem) 0;
   }
   .proof {
     list-style: none;
@@ -394,6 +317,22 @@
   }
   .work-grid :global(.project-card .desc) {
     font-size: 0.93rem;
+  }
+
+  /* 04: More on the site */
+  .more {
+    padding-top: clamp(2rem, 6vh, 4rem);
+  }
+  .more-links {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .more-links li {
+    margin: 0;
   }
 
   /* 05: Contact */

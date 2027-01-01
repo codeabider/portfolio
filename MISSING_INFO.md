@@ -10,9 +10,21 @@ Nothing here blocks the site. These are the items only the owner can supply.
 - [ ] **Public contact details** — email (`hbilaiya2@gmail.com`) and location
       (Pune, India) are published; phone number deliberately omitted. Confirm
       this is the intended public posture.
-- [ ] **Resume PDF** — not published. Decide whether to link a tailored PDF
-      from `/contact/` (it would need to live outside the gitignored
-      `resume/` folder, e.g. a public asset or release download).
+- [x] **Resume PDF** — published at `/resume.pdf` (tracked in `static/`);
+      linked from home, About and the resume hub. Verified present in `build/`.
+      (Phone number remains deliberately unpublished.)
+
+## AI credibility (owner actions)
+
+- [ ] **Runnable AI artifact** — Magical Companion has no public repo, live
+      demo or video. A recorded walkthrough (even a 60-90s screencast) or a
+      public repo would make the strongest AI proof verifiable by a hiring
+      manager. Until then, the project is framed as a local prototype with an
+      illustrative preview, and the RAG result is labelled as retrieval-evaluation
+      practice on a small corpus, not production RAG.
+- [ ] **Deployment target for AI demos** — the site ships static SvelteKit only.
+      A runnable AI demo needs a host for the local stack (FastAPI + Ollama) or
+      a recorded capture; that is outside this repository's static build.
 
 ## Assets / demos
 

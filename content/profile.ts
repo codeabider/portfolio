@@ -10,7 +10,7 @@ export const profile: Profile = {
     '100,000+ users reached with accessible interfaces',
     '~50% bundle and page-load reduction',
     'Angular 13 → 18 migration shipped',
-    'RAG eval: 32/70 → 45/70 (Magical Companion)'
+    'RAG eval practice: 32/70 → 45/70 (Magical Companion)'
   ],
   now: [
     'Building frontend tools on an enterprise knowledge graph at UBS (SPARQL, SvelteFlow).',
@@ -24,7 +24,17 @@ export const profile: Profile = {
   email: 'hbilaiya2@gmail.com',
   github: 'https://github.com/codeabider',
   linkedin: 'https://www.linkedin.com/in/harshdeep-bilaiya-362094158',
-  siteUrl: 'https://codeabider.github.io/portfolio',
+  // Canonical site origin. Override per deployment target with PUBLIC_SITE_URL
+  // (or SITE_URL) at build time; defaults to the Vercel production site.
+  siteUrl: ((): string => {
+    const fromEnv =
+      (typeof import.meta !== 'undefined' &&
+        (import.meta as { env?: Record<string, string | undefined> }).env?.PUBLIC_SITE_URL) ||
+      (typeof process !== 'undefined'
+        ? process.env.PUBLIC_SITE_URL || process.env.SITE_URL
+        : undefined);
+    return (fromEnv && fromEnv.trim()) || 'https://harshdeep-bilaiya.vercel.app';
+  })(),
   // Resume "Engineering Strengths" (Feb 2026), rendered once on About.
   strengths: [
     {

@@ -190,3 +190,10 @@ snapshot and redeploys; every push to `main` also deploys.
 - Milestones 1 and 2 implemented; dedupe refactor and footer fix applied.
 - Verification: check 0/0, tests 32/32, lint 0, build green.
 - Resume PDF privacy decision pending owner replacement of `static/resume.pdf`.
+
+## Concern-addressing pass (2027-01-01)
+
+- Branch: `feat/portfolio-redesign` (clean after this pass). HEAD `8969ba1` + uncommitted? This pass is currently uncommitted in the working tree (no commit/push per owner policy).
+- Changes: canonical env override, GitHub panel reframe, RAG scope note, tuner gating, home section reduction, positioning consistency, docs updates.
+- Verification: check 0/0, tests 32/32, lint 0, both builds green.
+- Owner follow-ups recorded in MISSING_INFO.md (AI artifact/demo, production AI evidence, case-study approval, writing depth). needsReview retained.

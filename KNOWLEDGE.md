@@ -31,7 +31,7 @@
   `needsReview` flag).
 - `static/images/projects/<slug>/` — screenshots / original illustrations.
 - `static/` — favicon, og-image, `.nojekyll`.
-- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, RevealProse, Subhead, Breadcrumbs, JourneyScene, GitHubActivity, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
+- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, RevealProse, Subhead, Breadcrumbs, JourneyScene, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
   - `src/lib/reveal/fade.ts` — shared two-way scroll-fade engine (`registerFade(el)` → unregister; one rAF-throttled scroll listener; fade band `clamp(160px, 30vh, 280px)`; **stateless** — opacity/translateY are recomputed purely from `getBoundingClientRect()` plus `innerHeight` on every frame, with no "seen/entered" flags; a 90ms post-register re-measure covers SvelteKit's scroll reset; undo restores inline styles). Used by `Reveal.svelte` (wrapper + one-shot stagger cascade via IntersectionObserver) and `RevealProse.svelte` (registers each direct child of the rendered Markdown body, skipping `<hr>`).
   - `src/lib/components/Subhead.svelte` — tab sub-header for `/projects/`, `/experience/`, `/about/`, `/contact/`: in-flow header (eyebrow, h1, lead, optional children + `compact` snippet) plus a **fixed overlay bar** (heading + compact chips) that fades in once a 1px sentinel after the header crosses under the main header (IntersectionObserver, `rootMargin: -69px 0 0 0`). While the bar is on: bar `aria-hidden=false`, in-flow extras `inert` + `aria-hidden=true`; while off the reverse. No layout height changes, so no jump/scroll-anchoring fight.
   - `src/lib/components/Breadcrumbs.svelte` — pinned breadcrumb bar used by project and experience detail pages (the only breadcrumbs on the site). Rendered inside `<main>` before `.wrap` as an in-flow `.crumb-spacer` (height `--crumb-h: 2.8125rem`, defined in `app.css`) plus `.crumb-bar` (`position: fixed; top: var(--header-h); z-index: 40`, header bg/blur/border, height `--crumb-h`), so it stays under the site header at every scroll position including page bottom on short viewports; inner `<nav class="wrap">` aligns with page content. CSS-only, 44px link target, inset focus ring (`outline-offset: -3px`), current crumb ellipsizes; `@media (scripting: none) and (max-width: 720px)` hides the spacer and falls back to `position: sticky; top: 0` because the no-JS header flows in-page. Both detail pages' `.sidebar` sticky offset is `calc(var(--header-h) + var(--crumb-h) + 1rem)` to clear the bar.
@@ -75,15 +75,11 @@
   thank-you-note-threejs (GitHub remote), react-chat-app, etc.
 - GitHub: https://github.com/codeabider.
 
-- `scripts/fetch-github-activity.mjs` → `src/lib/github-activity.ts`: build-time snapshot of the public GitHub profile (contribution calendar from `https://github.com/users/<login>/contributions` HTML — per-day `data-date`/`data-level` + tooltip counts; profile + public events from the REST API; commit counts per recently active repo from `/repos/:owner/:repo/commits?since=`). Rendered by `GitHubActivity.svelte` on home between 03 and 04. No runtime API calls on the page. Workflow runs it before `npm run check` on push/dispatch/daily cron (default branch only), tolerates failure by keeping the committed snapshot.
 - `static/videos/projects/` (+ `.gitkeep`, README) is the drop-in directory for optional 20-second card clips; the `<video>` markup is a commented `TODO(video previews)` block in `ProjectCard.svelte` (and `.preview :global(video)` CSS is already in place).
 
 ## Gotchas
 
-- ESLint rule `svelte/prefer-svelte-reactivity` flags `new Map()` / `new Set()` inside `.svelte` scripts — use plain arrays/objects for non-reactive lookups in components (the node script under `scripts/` is not linted by that rule).
-- `src/lib/github-activity.ts` is generated — don't hand-edit. It is a **snapshot**, not a live feed: `npm run refresh:github` (and `predev`, so `npm run dev` always refreshes when online) rewrites it locally; `npm run build` does not fetch, the deploy workflow refreshes it right before building; on the live site it changes only when that workflow runs (push to `main`, daily 04:17 UTC cron, or manual dispatch). The refreshed copy in CI is used for that build but not committed back, so a local clone can be older than the deployed site. GitHub's own contribution calendar also lags commits (default-branch/gh-pages commits only, linked email) and its public events feed can trail by minutes to hours. It is a `.ts` module (not JSON) because the repo tsconfig doesn't enable `resolveJsonModule`.
-- The public events API's PushEvent payload no longer includes commit counts (`size`/`commits` missing), so the script counts commits via the per-repo commits endpoint for repos active in the last 30 days (≤5 repos, 1 request each).
-- Mobile heatmap: `.cal-inner` gets `min-width: 560px` inside a horizontal `.cal-scroll`, and onMount jumps to the far right (most recent weeks); desktop is fluid 100%.
+- ESLint rule `svelte/prefer-svelte-reactivity` flags `new Map()` / `new Set()` inside `.svelte` scripts — use plain arrays/objects for non-reactive lookups in components.
 - The three.js chunk is large; keep `import('$lib/scene/journey')` dynamic and do not import `$lib/scene/journey` types at runtime (type-only imports are erased).
 - Svelte prunes CSS selectors it cannot see in markup: runtime classes (`is-live`, `is-on`) must be written as `:global(.is-live)` / `:global(.is-on)` in component styles or they are removed (and `svelte-check` warns). `class:` directives are deprecated in this Svelte version — use class strings.
 - `roadBag.quad` winding matters: faces are culled if wound clockwise viewed from above. Current order: `(p0, p1, p2, p3)` with p0→p1 across the road to the right, p2 along travel.
@@ -94,6 +90,9 @@
 - Existing `.gitignore` self-ignored itself; fix so `.gitignore` is tracked
   while `resume/` stays ignored.
 - `resume/` must never be committed or copied into `build/`.
+- Canonical/OG URLs come from `profile.siteUrl`. Override per deployment
+  target with `PUBLIC_SITE_URL` (or `SITE_URL`); `BASE_PATH` controls the
+  asset/route base. Defaults assume the GitHub Pages project site.
 - Use `withBase`/`$app/paths` for all asset URLs so `/portfolio` deployments work.
 - Do not push or deploy externally.
 - Headless Chrome enforces a 500px minimum window width; use CDP `Emulation.setDeviceMetricsOverride` for true 390px checks.

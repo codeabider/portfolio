@@ -5,7 +5,7 @@ export default {
   title: 'Birthday Card',
   tagline: 'An interactive, multi-scene birthday experience in SvelteKit.',
   description:
-    'A gated, personalised birthday journey — greeting reveal, cinematic sky, explorable solar system, choices, gifts and a final scene — with music and progress restore.',
+    'A gated, personalised birthday journey with a greeting reveal, cinematic sky, explorable solar system, choices, gifts and a final scene, plus music and progress restore.',
   kind: 'Experiment',
   status: 'Live · interactive experience',
   timeframe: 'Dec 2026',
@@ -31,9 +31,9 @@ export default {
       caption: 'Screenshot captured from the live site at codeabider.github.io/birthday-card (personalised with a sample ?for= name).'
     }
   ],
-  body: `Birthday Card is a multi-scene birthday experience built with SvelteKit and Svelte 5 runes, deployed as a static site on GitHub Pages. It opens behind a BirthdayGate, personalises the recipient through a \`?for=\` query (persona state), and stages a flow with progress and restore so a refresh resumes where the visitor left off.
+  body: `Birthday Card is a multi-scene birthday experience. It opens behind a BirthdayGate, personalises the recipient through a \`?for=\` query, and stages a flow with progress and restore so a refresh resumes where the visitor left off.
 
-Scenes include a greeting reveal, a cinematic sky, a solar system with explorable bodies, "Choose Your Day" choices, gifts, a jar of lights and a retro reel, and a final scene — with decorations, BirthdayMusic and custom SVG/PNG decor assets throughout. State lives in runes-based modules (\`flow.svelte.js\`, \`persona.svelte.js\`).`,
+Scenes cover the greeting, sky, solar system, choices, gifts and final scene, with music and custom decor.`,
   features: [
     'Gated opening (BirthdayGate) before the experience begins',
     'Recipient personalisation via ?for= query, stored in persona state',
@@ -78,12 +78,11 @@ Scenes include a greeting reveal, a cinematic sky, a solar system with explorabl
     'Each scene renders its decor and music; choices (e.g. "Choose Your Day") branch the journey.',
     'The final scene closes the experience; the static build serves it from GitHub Pages.'
   ],
-  contribution: ['Sole developer: scenes, state, decor, music integration and static deployment.'],
   decisions: [
     {
       title: 'Persona via ?for= query',
       body: 'A shareable link personalises the experience without a backend or database.',
-      tradeoff: 'Names travel in the URL — fine for a birthday card, not for private data.'
+      tradeoff: 'Names travel in the URL, fine for a birthday card, not for private data.'
     },
     {
       title: 'Progress and restore in runes state',

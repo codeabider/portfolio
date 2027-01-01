@@ -8,17 +8,17 @@
 </script>
 
 <Seo
-  title="Contact — Harshdeep Bilaiya"
-  description="Contact Harshdeep Bilaiya: email, GitHub and LinkedIn. Based in Pune, India; working with clients across the USA, UK and EU."
+  title="Contact | Harshdeep Bilaiya"
+  description="Contact Harshdeep Bilaiya: email, GitHub and LinkedIn. Based in Pune, India."
   path="/contact/"
 />
 
 <section class="block first">
   <div class="wrap">
     <Subhead
-      eyebrow="01 — Contact"
+      eyebrow="01 · Contact"
       title="Say hello."
-      lead="The fastest way to reach me is email. I am open to conversations about frontend engineering roles, AI product work, and collaborations — and happy to walk through any project on this site."
+      lead="The fastest way to reach me is email. I am open to conversations about frontend engineering roles, AI product work, and collaborations. I am happy to walk through any project on this site."
     />
 
     <div class="contact-grid">
@@ -37,12 +37,12 @@
           <ul class="links">
             <li>
               <a href={profile.github} target="_blank" rel="noopener noreferrer"
-                >GitHub — codeabider ↗</a
+                >GitHub: codeabider ↗</a
               >
             </li>
             <li>
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
-                >LinkedIn — Harshdeep Bilaiya ↗</a
+                >LinkedIn: Harshdeep Bilaiya ↗</a
               >
             </li>
           </ul>
@@ -50,22 +50,12 @@
       </Reveal>
       <Reveal stagger delay={160}>
         <div class="card contact-card">
-          <h2>Location &amp; background</h2>
+          <h2>Location</h2>
           <p>Based in {profile.location}.</p>
-          <p>
-            10+ years in BFS and enterprise frontend work, with clients across the USA, UK and EU.
-            See
-            <a href={withBase('/experience/')}>experience</a> for the full story.
-          </p>
+          <p><a href={withBase('/experience/')}>Read my experience →</a></p>
         </div>
       </Reveal>
     </div>
-    <Reveal>
-      <p class="note">
-        I do not publish a phone number or a resume PDF here — the experience pages carry the
-        evidence, and I am glad to share a tailored resume on request.
-      </p>
-    </Reveal>
   </div>
 </section>
 
@@ -125,11 +115,5 @@
     .contact-grid {
       grid-template-columns: 1fr;
     }
-  }
-  .note {
-    margin-top: 1.5rem;
-    font-size: 0.92rem;
-    color: var(--muted);
-    max-width: var(--measure);
   }
 </style>

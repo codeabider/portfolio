@@ -2,129 +2,98 @@
   import Seo from '$lib/components/Seo.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
   import Subhead from '$lib/components/Subhead.svelte';
+  import GitHubActivity from '$lib/components/GitHubActivity.svelte';
   import { profile } from '$lib/content';
   import { withBase } from '$lib/paths';
 </script>
 
 <Seo
-  title="About — Harshdeep Bilaiya"
-  description="Senior frontend engineer with 10+ years in BFS and enterprise software — Angular/TypeScript depth, recent SvelteKit and React, and practical local-first AI systems."
+  title="About | Harshdeep Bilaiya"
+  description="Senior frontend engineer with 10+ years in BFS and enterprise software. Angular and TypeScript depth, recent SvelteKit and React, and practical local-first AI systems."
   path="/about/"
 />
 
 <section class="block first">
   <div class="wrap">
-    <Subhead eyebrow="01 — About" title="Frontend depth, AI close by." lead={profile.summary} />
+    <Subhead eyebrow="01 · About" title="Frontend depth, AI close by." lead={profile.summary} />
 
     <Reveal stagger>
       <div class="intro">
         <p>
-          What I do best is take a frontend that has to work for real people in regulated,
-          high-volume products and make it faster, more accessible and easier for a team to change —
-          leading framework migrations (Angular 13 → 18, Svelte 3 → 5 in production), splitting a
-          monolith into micro-frontends, and building shared component libraries that other teams
-          adopt.
-        </p>
-        <p>
-          I am as interested in the tooling and training that make teams faster as in the features
-          themselves: a Node.js mock server that cut related frontend effort by ~20%, Angular
-          training for 15+ engineers, and a Svelte &amp; SvelteKit webinar supporting internal
-          adoption.
+          I take a frontend that has to work for real people in regulated, high-volume products
+          and make it faster, more accessible and easier for a team to change. I also work on the
+          tooling and training that help teams ship faster. I delivered a Svelte &amp; SvelteKit
+          webinar supporting internal adoption of modern frontend tooling.
         </p>
       </div>
     </Reveal>
 
-    <section class="about-section" aria-labelledby="skills-h">
+    {#if profile.now?.length}
+      <section class="about-section" aria-labelledby="now-h">
+        <Reveal stagger>
+          <h2 id="now-h">Now</h2>
+        </Reveal>
+        <Reveal stagger>
+          <ul class="plain">
+            {#each profile.now as item}
+              <li>{item}</li>
+            {/each}
+          </ul>
+        </Reveal>
+      </section>
+    {/if}
+
+    <section class="about-section" aria-labelledby="strengths-h">
       <Reveal stagger>
-        <h2 id="skills-h">Skills</h2>
-        <p class="lead">
-          Grouped by what they are for — no percentages, just what I have actually shipped.
-        </p>
+        <h2 id="strengths-h">Engineering strengths</h2>
       </Reveal>
-      <div class="skills">
-        {#each profile.skillGroups as group, i}
+      <div class="strengths-grid">
+        {#each profile.strengths as strength, i}
           <Reveal stagger delay={(i % 2) * 70}>
-            <article class="card skill-card">
-              <h3>{group.title}</h3>
-              <ul>
-                {#each group.items as item}<li>{item}</li>{/each}
-              </ul>
-              {#if group.evidence}
-                <p class="evidence">
-                  Evidence:
-                  {#each group.evidence as link, j}
-                    <a href={withBase(link.href)}>{link.label}</a>{j < group.evidence.length - 1
-                      ? ' · '
-                      : ''}
-                  {/each}
-                </p>
-              {/if}
+            <article class="card strength-card">
+              <h3>{strength.title}</h3>
+              <p>{strength.body}</p>
             </article>
           </Reveal>
         {/each}
       </div>
     </section>
 
-    <div class="two-col">
+    <section class="about-section" aria-labelledby="skills-h">
       <Reveal stagger>
-        <section aria-labelledby="writing-h">
-          <h2 id="writing-h">Writing</h2>
-          <ul class="plain">
-            {#each profile.writing as item}
-              <li>
-                {#if item.href}
-                  <a href={item.href} target="_blank" rel="noopener noreferrer"
-                    >{item.title} <span aria-hidden="true">↗</span></a
-                  >
-                {:else}
-                  {item.title}
-                {/if}
-              </li>
-            {/each}
-          </ul>
-          {#if profile.writing.some((item) => !item.href)}
-            <p class="small-note">Not linked here yet — ask me for a copy or a link.</p>
-          {/if}
-        </section>
+        <h2 id="skills-h">Skills</h2>
+        <p class="lead">
+          My resume skills are charted on the Skills page, with ranks and years. Project stacks are
+          listed on each project page.
+          <a href={withBase('/skills/')}>See the skill trail →</a>
+        </p>
       </Reveal>
-      <Reveal stagger>
-        <section aria-labelledby="talks-h">
-          <h2 id="talks-h">Talks</h2>
-          <ul class="plain">
-            {#each profile.talks as talk}
-              <li>
-                {#if talk.href}
-                  <a href={talk.href} target="_blank" rel="noopener noreferrer"
-                    >{talk.title} <span aria-hidden="true">↗</span></a
-                  >
-                {:else}
-                  {talk.title}
-                {/if}
-              </li>
-            {/each}
-          </ul>
-          {#if profile.talks.some((talk) => !talk.href)}
-            <p class="small-note">No recording or slides linked yet.</p>
-          {/if}
-        </section>
-      </Reveal>
-    </div>
+    </section>
 
-    <section class="about-section education" aria-labelledby="education-h">
+    <section class="about-section" aria-labelledby="github-h">
       <Reveal stagger>
-        <h2 id="education-h">Education</h2>
+        <h2 id="github-h">GitHub activity</h2>
+        <p class="lead">
+          Build-time snapshot of recent contributions. Low-signal by nature; included for transparency.
+        </p>
       </Reveal>
-      <div class="edu-list">
-        {#each profile.education as edu, i}
-          <Reveal stagger delay={i * 80}>
-            <article class="card edu">
-              <h3>{edu.degree}</h3>
-              <p>{edu.school}</p>
-              <p class="meta">{edu.timeframe}</p>
-            </article>
-          </Reveal>
-        {/each}
-      </div>
+      <Reveal stagger>
+        <GitHubActivity />
+      </Reveal>
+    </section>
+
+    <section class="about-section" aria-labelledby="more-h">
+      <Reveal stagger>
+        <h2 id="more-h">Elsewhere on the site</h2>
+        <p class="lead">
+          Writing and talks, skills, and the full CV live in their own sections.
+        </p>
+        <p>
+          <a href={withBase('/writing/')}>Writing &amp; talks →</a>
+          · <a href={withBase('/skills/')}>Skills →</a>
+          · <a href={withBase('/resume/')}>Resume →</a>
+        </p>
+      </Reveal>
     </section>
 
     <Reveal stagger>
@@ -135,6 +104,9 @@
         </div>
         <div class="ctas">
           <a class="btn btn-primary" href={withBase('/experience/')}>Read case studies</a>
+          {#if profile.resumeUrl}
+            <a class="btn" href={withBase(profile.resumeUrl)} download>Download resume (PDF)</a>
+          {/if}
           <a class="btn" href={withBase('/contact/')}>Contact</a>
         </div>
       </div>
@@ -156,61 +128,35 @@
   .about-section {
     margin-bottom: 3rem;
   }
-  .skills {
+  .strengths-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
     margin-top: 1.25rem;
   }
-  .skills > :global(.reveal) {
+  .strengths-grid > :global(.reveal) {
     display: flex;
   }
-  .skills > :global(.reveal) > :global(.skill-card) {
+  .strengths-grid > :global(.reveal) > :global(.strength-card) {
     flex: 1;
     height: 100%;
   }
-  .skill-card {
+  .strength-card {
     padding: 1.5rem;
   }
-  .skill-card h3 {
+  .strength-card h3 {
     font-size: 1.25rem;
     letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
   }
-  .skill-card ul {
-    padding-left: 1.2rem;
+  .strength-card p {
     margin: 0;
     color: var(--ink-2);
-  }
-  .skill-card li {
-    margin-bottom: 0.4rem;
-  }
-  .skill-card li::marker {
-    color: var(--accent);
-  }
-  .evidence {
-    font-size: 0.9rem;
-    margin: 1rem 0 0;
-    color: var(--muted);
     max-width: var(--measure);
   }
-  .evidence a {
-    color: var(--accent);
-  }
   @media (max-width: 820px) {
-    .skills {
+    .strengths-grid {
       grid-template-columns: 1fr;
-    }
-  }
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    margin-bottom: 3rem;
-  }
-  @media (max-width: 820px) {
-    .two-col {
-      grid-template-columns: 1fr;
-      gap: 2rem;
     }
   }
   .plain {
@@ -224,45 +170,6 @@
   }
   .plain li::marker {
     color: var(--accent);
-  }
-  .plain a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .plain a:hover {
-    text-decoration: underline;
-  }
-  .small-note {
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-    max-width: var(--measure);
-  }
-  .education {
-    margin-bottom: 3rem;
-  }
-  .edu-list > :global(.reveal) {
-    max-width: 42rem;
-    margin-top: 1rem;
-  }
-  .edu-list > :global(.reveal) > :global(.edu) {
-    height: 100%;
-  }
-  .edu {
-    padding: 1.5rem;
-  }
-  .edu h3 {
-    color: var(--accent);
-    font-size: 1.3rem;
-  }
-  .edu p {
-    max-width: 60ch;
-  }
-  .edu .meta {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--muted);
-    margin-bottom: 0;
   }
   .next-step {
     display: flex;

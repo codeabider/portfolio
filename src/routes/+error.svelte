@@ -4,11 +4,11 @@
   import { withBase } from '$lib/paths';
 </script>
 
-<Seo title="Page not found — Harshdeep Bilaiya" description="The page you were looking for does not exist." path="/404" />
+<Seo title="Page not found | Harshdeep Bilaiya" description="The page you were looking for does not exist." path="/404" />
 
 <section class="not-found">
   <div class="wrap">
-    <p class="eyebrow">404 — Signal lost</p>
+    <p class="eyebrow">404 · Signal lost</p>
     <h1>This page wandered off.</h1>
     <p class="lead">
       The address <code>{page.url.pathname}</code> does not exist on this site. It may have moved, or the link may

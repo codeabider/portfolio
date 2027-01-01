@@ -1,4 +1,4 @@
-// "Pastel Journey" — a top-down low-poly world driven by the home page scroll.
+// "Pastel Journey": a top-down low-poly world driven by the home page scroll.
 // Everything is procedural (no external models/textures) so the whole scene
 // is a few KB of code plus three.js. The module is loaded lazily by
 // JourneyScene.svelte and exposes one factory.
@@ -618,7 +618,7 @@ export function createJourney(
   const trunkMat = new THREE.MeshLambertMaterial({ flatShading: true, color: '#b98a6c' });
   const rockMat = new THREE.MeshLambertMaterial({ flatShading: true });
 
-  // Pines — forest belt plus a few country/coast accents.
+  // Pines: forest belt plus a few country/coast accents.
   const pines = [
     ...scatter(170, -332, -148, { minRoad: 5.8, minD: 46, xSpread: 46, seed: 11 }),
     ...scatter(16, -140, -40, { minRoad: 6.4, minD: 60, xSpread: 40, seed: 12 }),
@@ -642,7 +642,7 @@ export function createJourney(
     (p, d) => d.scale.set(p.s, p.s, p.s)
   );
 
-  // Round (and blossom) trees — country lanes, hills and a few at the coast.
+  // Round (and blossom) trees: country lanes, hills and a few at the coast.
   const roundTrees = [
     ...scatter(44, -146, 40, { minRoad: 6.2, minD: 46, xSpread: 44, seed: 21 }),
     ...scatter(22, -448, -326, { minRoad: 6.6, minD: 50, xSpread: 42, seed: 22 }),

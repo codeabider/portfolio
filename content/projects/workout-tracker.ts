@@ -5,7 +5,7 @@ export default {
   title: 'Workout Tracker',
   tagline: 'A local-first workout & body tracker with optional cloud sync.',
   description:
-    'Weekly schedules, per-set logging, body measurements, calendars and progress charts — stored locally first, with optional Supabase sync.',
+    'Weekly schedules, per-set logging, body measurements, calendars and progress charts. Stored locally first, with optional Supabase sync.',
   kind: 'Personal project',
   status: 'Live · local-first with optional cloud sync',
   timeframe: '2026',
@@ -27,12 +27,12 @@ export default {
       height: 750,
       kind: 'illustration',
       alt: 'Original illustrative preview of Workout Tracker: a week plan grid with strength, cardio and recovery days beside consistency and per-set panels.',
-      caption: 'Illustrative preview — original artwork for this portfolio. The live site gates the app behind sign-in, so the schedule UI is shown as an illustration rather than a screenshot.'
+      caption: 'Illustrative preview. The live app requires sign-in.'
     }
   ],
-  body: `Workout Tracker is a local-first strength and body tracker built with React 19, TypeScript, Vite and Tailwind CSS v4. Everything works from localStorage (\`workout-tracker:v1\`) with no account required; optional Supabase cloud sync (magic link, email/password or Google) with Row Level Security is available for people who want multi-device use.
+  body: `Workout Tracker is a local-first strength and body tracker. Everything works locally with no account required. Optional Supabase sync is available for multi-device use.
 
-The tracker covers a weekly schedule (strength / cardio / recovery), one-off workouts, per-set logging including weight, and body weight and measurements with cm/inch display (canonical cm internally). Body-fat estimation uses the US Navy method with a BMI fallback, and Day/Week/Month/Year calendars show activity. Progress charts cover workout mix, activity, consistency, personal records and body trends, with range controls and CSV/text import. Drag-and-drop ordering uses dnd-kit, and the dark/light theme follows the system or a manual choice.`,
+It covers weekly schedules, per-set logging, body measurements, calendars, progress charts and CSV/text import.`,
   features: [
     'Weekly schedule (strength / cardio / recovery) plus one-off workouts, with drag-and-drop ordering',
     'Per-set logging including weight; body weight & measurements (cm/inch, canonical cm)',
@@ -70,12 +70,11 @@ The tracker covers a weekly schedule (strength / cardio / recovery), one-off wor
     ]
   },
   dataFlow: [
-    'Workouts and measurements are written to localStorage first — the app works fully offline.',
+    'Workouts and measurements are written to localStorage first. The app works fully offline.',
     'Charts and calendars derive from that local store, so nothing depends on a network call.',
     'If the user enables cloud sync, Supabase mirrors the same data with Row Level Security.',
     'CSV/text import merges bulk history into the same store without a backend import job.'
   ],
-  contribution: ['Sole developer: UI, data model, charts, sync, tests and deployment pipeline.'],
   decisions: [
     {
       title: 'Local-first, cloud optional',
@@ -89,8 +88,8 @@ The tracker covers a weekly schedule (strength / cardio / recovery), one-off wor
     },
     {
       title: 'US Navy body-fat with BMI fallback',
-      body: 'Body-fat estimation needs enough measurements; when they are missing, BMI with a healthy-range band is the honest fallback.',
-      tradeoff: 'Estimates, not measurements — labelled as estimates in the UI.'
+      body: 'Body-fat estimation needs enough measurements; when they are missing, BMI with a healthy-range band is the fallback.',
+      tradeoff: 'Estimates, not measurements, labelled as estimates in the UI.'
     }
   ],
   challenges: [
@@ -100,7 +99,7 @@ The tracker covers a weekly schedule (strength / cardio / recovery), one-off wor
     },
     {
       title: 'Import formats',
-      body: 'CSV/text import must tolerate real-world exports without a rigid schema — flexible parsing over strict validation.'
+      body: 'CSV/text import must tolerate real-world exports without a rigid schema: flexible parsing over strict validation.'
     }
   ],
   lessons: [

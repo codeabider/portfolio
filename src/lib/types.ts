@@ -13,7 +13,7 @@ export interface GalleryItem {
   src: string;
   /** Optional smaller variant for srcset, e.g. /images/projects/<slug>/preview-720.jpg */
   srcSmall?: string;
-  /** Pixel width of srcSmall (default 720) — used for the srcset descriptor. */
+  /** Pixel width of srcSmall (default 720): used for the srcset descriptor. */
   srcSmallWidth?: number;
   width: number;
   height: number;
@@ -38,6 +38,12 @@ export interface Challenge {
   body: string;
 }
 
+export interface EvalMetric {
+  label: string;
+  value: string;
+  note?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -59,12 +65,15 @@ export interface Project {
   features: string[];
   architecture: { layers: ArchitectureLayer[] };
   dataFlow: string[];
-  contribution: string[];
   decisions: Decision[];
   challenges: Challenge[];
   lessons: string[];
   related?: string[];
   needsReview?: boolean;
+  /** Measured results for AI/evaluated projects. */
+  evaluation?: EvalMetric[];
+  /** Commands to run the project locally. */
+  runInstructions?: string[];
 }
 
 export interface CaseStudy {
@@ -85,12 +94,6 @@ export interface CaseStudy {
   lessons?: string[];
 }
 
-export interface SkillGroup {
-  title: string;
-  items: string[];
-  evidence?: Array<{ label: string; href: string }>;
-}
-
 export interface WritingItem {
   title: string;
   /** Public article URL; omit when the piece is not linked anywhere. */
@@ -107,7 +110,6 @@ export interface TalkItem {
 export interface Profile {
   name: string;
   role: string;
-  headline: string;
   positioning: string;
   summary: string;
   location: string;
@@ -115,10 +117,13 @@ export interface Profile {
   github: string;
   linkedin: string;
   siteUrl: string;
+  /** Public path (relative to the site base) to a downloadable resume PDF, if published. */
+  resumeUrl?: string;
+  /** Short, current-focus statements rendered on About ("Now"). */
+  now?: string[];
+  /** Short proof points rendered as chips in the hero. */
+  proof?: string[];
   strengths: Array<{ title: string; body: string }>;
-  aiFocus: Array<{ title: string; body: string; href?: string }>;
-  highlights: Array<{ company: string; title: string; body: string; href: string }>;
-  skillGroups: SkillGroup[];
   writing: WritingItem[];
   talks: TalkItem[];
   education: Array<{ school: string; degree: string; timeframe: string }>;

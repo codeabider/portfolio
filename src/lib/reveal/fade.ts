@@ -2,7 +2,7 @@
 // Each registered node's opacity/translateY is derived purely from its current
 // viewport position on one rAF-throttled scroll listener: it fades in as it
 // enters from the bottom edge (or back in from the top edge when scrolling up)
-// and dims as it leaves past the top — fully reversible in both directions.
+// and dims as it leaves past the top: fully reversible in both directions.
 //
 // Deliberately stateless: there is no "seen once" flag, so client-side route
 // changes, scroll restoration and programmatic jumps can never leave a node

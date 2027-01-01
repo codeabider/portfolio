@@ -53,7 +53,7 @@
 </script>
 
 <Seo
-  title="Projects — Harshdeep Bilaiya"
+  title="Projects | Harshdeep Bilaiya"
   description="Selected personal projects, experiments and learning builds: local-first AI companions, RAG systems, a pose-based workout coach, and live web experiences."
   path="/projects/"
 />
@@ -77,16 +77,16 @@
 <section class="block first">
   <div class="wrap">
     <Subhead
-      eyebrow="01 — Work"
+      eyebrow="01 · Work"
       title="Projects"
-      lead="A mix of local-first tools, applied AI and front-end builds — each documented honestly, including what is still pending. Local-only projects have no public repo, and their cards say so."
+      lead="A mix of local-first tools, applied AI and front-end builds. Local-only projects have no public repo, and their cards say so."
       compact={filterChips}
     >
       <div class="toolbar">
         {@render filterChips()}
         <p class="showing" role="status">{showingText}</p>
         <p class="gloss">
-          RAG = retrieval-augmented generation — answers grounded in your own documents.
+          RAG = retrieval-augmented generation: answers grounded in your own documents.
         </p>
       </div>
     </Subhead>

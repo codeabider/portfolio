@@ -12,7 +12,7 @@
 
   // Two-way scroll fade comes from the shared engine (reveal/fade.ts): the
   // wrapper brightens entering from below, dims leaving above, and does the
-  // reverse when scrolling back up — computed purely from its current viewport
+  // reverse when scrolling back up: computed purely from its current viewport
   // position, so it stays correct across route changes and scroll restores.
   // `stagger` additionally fires the one-shot child cascade on first visibility.
   // Content is visible by default in CSS, so no-JS/reduced-motion never hide it.
@@ -39,7 +39,7 @@
     observer.observe(node);
     const fallback = window.setTimeout(() => {
       if (node.getBoundingClientRect().top < window.innerHeight) node.classList.add('is-visible');
-    }, 900);
+    }, 1200);
     return () => {
       observer.disconnect();
       window.clearTimeout(fallback);

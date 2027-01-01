@@ -22,7 +22,9 @@
     { label: 'Work', href: `${base}/projects/` },
     { label: 'Experience', href: `${base}/experience/` },
     { label: 'Skills', href: `${base}/skills/` },
+    { label: 'Writing', href: `${base}/writing/` },
     { label: 'About', href: `${base}/about/` },
+    { label: 'Resume', href: `${base}/resume/` },
     { label: 'Contact', href: `${base}/contact/` }
   ];
 
@@ -67,8 +69,15 @@
 
 <header class="site-header {menuOpen ? 'menu-open' : ''}">
   <div class="wrap header-inner">
-    <a class="wordmark" href={`${base}/`} aria-label="Harshdeep Bilaiya — home">
-      <span class="monogram" aria-hidden="true">HB<span class="monogram-dot"></span></span>
+    <a class="wordmark" href={`${base}/`} aria-label="Harshdeep Bilaiya, home">
+      <span class="monogram" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 5 15h14L12 2Z" />
+          <path d="M3 16h18" />
+          <path d="M3 18c2 1 4 1 6 0s4 0 6 0 4 0 6 0" />
+          <path d="M12 8l.9 1.7 1.9.2-1.4 1.3.4 1.9-1.8-1-1.8 1 .4-1.9-1.4-1.3 1.9-.2z" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
       <span class="name">{profile.name}</span>
     </a>
     <nav class="desktop-nav" aria-label="Primary">
@@ -239,15 +248,6 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     box-shadow: inset 0 0 0 1px rgba(46, 42, 63, 0.08);
-  }
-  .monogram-dot {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--coral-pop);
   }
   .desktop-nav {
     margin-left: auto;

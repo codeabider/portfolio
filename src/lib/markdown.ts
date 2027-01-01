@@ -8,7 +8,7 @@ marked.setOptions({ breaks: false, gfm: true });
 /**
  * Prefix root-relative href/src (not protocol-relative //) with the base
  * path. Takes an explicit base for testability; defaults to `$app/paths`
- * base. Scope note: marked-generated output is lowercase, double-quoted —
+ * base. Scope note: marked-generated output is lowercase, double-quoted:
  * raw-HTML single-quoted/uppercase attributes are out of scope.
  */
 export function prefixBase(html: string, basePath: string = base): string {

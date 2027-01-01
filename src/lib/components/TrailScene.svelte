@@ -1,5 +1,24 @@
 <script lang="ts">
   import { withBase } from '$lib/paths';
+  import { onMount } from 'svelte';
+
+  let yearLabel: HTMLElement | undefined;
+  let isScrolling = $state(false);
+  onMount(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      yearLabel?.classList.add('is-scrolling');
+      isScrolling = true;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { yearLabel?.classList.remove('is-scrolling'); isScrolling = false; }, 80);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (timer) clearTimeout(timer);
+    };
+  });
+  let { year = 2016 }: { year?: number } = $props();
 
   // The pastel landscape behind the Skill Trail: sky, sun/moon, clouds, three
   // parallax hill layers (SVG tiles), road, dusk/night washes, stars and the
@@ -17,11 +36,12 @@
 </script>
 
 <div
-  class="trail-scene"
+  class={"trail-scene" + (isScrolling ? " is-scrolling" : "")}
   aria-hidden="true"
   style={`--tile-far: url(${tileFar}); --tile-mid: url(${tileMid}); --tile-near: url(${tileNear});`}
 >
   <div class="sky"></div>
+  <div class="year-label" aria-hidden="true" bind:this={yearLabel}>{year}<span class="year-trail"></span><span class="year-trail year-trail-2"></span></div>
   <div class="orb orb-sun"></div>
   <div class="orb orb-moon">
     <span class="crater crater-a"></span>
@@ -55,6 +75,16 @@
   <div class="tint tint-night"></div>
   <div class="stars"></div>
 
+  <!-- Flying elements: birds and an airplane -->
+  <div class="fliers" aria-hidden="true">
+    <svg class="flier bird bird-1" viewBox="0 0 40 20">
+      <path d="M2 10 Q10 2 20 10 Q30 2 38 10" stroke="#3b1e45" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </svg>
+    <svg class="flier bird bird-2" viewBox="0 0 40 20">
+      <path d="M2 10 Q10 2 20 10 Q30 2 38 10" stroke="#3b1e45" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </svg>
+  </div>
+
   <!-- The weekend cyclist: coral bike, plum jacket, butter helmet, flowers in the basket -->
   <svg class="cyclist" viewBox="0 0 224 170" fill="none">
     <!-- rear wheel -->
@@ -83,7 +113,7 @@
     </g>
 
     <!-- frame -->
-    <g stroke="#e9836c" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M54 124 86 80M54 124l52 0M86 80l-0 44M86 80l64-6M106 124l50-26M150 74l7 24 9 26" />
     </g>
     <!-- chainring + crank -->
@@ -158,7 +188,7 @@
       <!-- torso -->
       <path d="M90 76 123 44" stroke="#4a2255" stroke-width="24" stroke-linecap="round" />
       <!-- scarf -->
-      <path
+      <path class="scarf"
         d="M128 40q-17-5-31 4-7 4-12 11"
         stroke="#f6ce8e"
         stroke-width="7"
@@ -177,13 +207,14 @@
       <circle cx="140" cy="30" r="11.5" fill="#f0c19f" />
       <circle cx="147" cy="31" r="1.4" fill="#3b1e45" />
       <path
-        d="M128 29a13.5 13.5 0 0 1 26-1q0 3-3 3h-20q-3 0-3-2Z"
-        fill="#f6ce8e"
+        d="M126 30a15 15 0 0 1 30-2q0 4-4 4h-22q-4 0-4-2Z"
+        fill="#6b7280"
         stroke="#3b1e45"
         stroke-width="2.2"
         stroke-linejoin="round"
       />
-      <path d="M130 22q8-7 18-4" stroke="#e9836c" stroke-width="3" stroke-linecap="round" />
+      <path d="M128 33h26" stroke="#3b1e45" stroke-width="2" stroke-linecap="round" />
+      <path d="M130 22q8-7 18-4" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" />
     </g>
   </svg>
 </div>
@@ -416,12 +447,119 @@
     transform-origin: center;
     will-change: transform;
   }
+  .cyclist {
+    transform: translateX(calc(max(0, var(--x, 0) - 5) * 120vw));
+    transition: transform 0.35s ease-out;
+  }
   .wheel {
-    transform: rotate(calc(var(--x, 0) * 520deg));
+    transform: rotate(calc(var(--x, 0) * 800deg));
+    transition: transform 0.45s ease-out;
   }
   .crank {
-    transform: rotate(calc(var(--x, 0) * 300deg));
+    transform: rotate(calc(var(--x, 0) * 480deg));
+    transition: transform 0.45s ease-out;
   }
+
+  .fliers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .flier {
+    position: absolute;
+    width: clamp(28px, 4vw, 46px);
+    height: auto;
+    opacity: 0.85;
+  }
+  .bird-1 {
+    top: 14%;
+    left: -10%;
+    animation: fly 18s linear infinite;
+  }
+  .bird-2 {
+    top: 26%;
+    left: -15%;
+    animation: fly 24s linear infinite 6s;
+  }
+  @keyframes fly {
+    0% {
+      transform: translateX(0) translateY(0);
+    }
+    50% {
+      transform: translateX(60vw) translateY(-12px);
+    }
+    100% {
+      transform: translateX(120vw) translateY(0);
+    }
+  }
+
+  .year-label {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    opacity: calc(clamp(0, (var(--x, 0) - 0.8) * 5, 1) * clamp(0, (5.9 - var(--x, 0)) * 5, 1) * 0.85);
+    pointer-events: none;
+    z-index: 2;
+    animation: year-rush 0.1s linear infinite;
+    animation-play-state: paused;
+  }
+  .year-label.is-scrolling {
+    animation-play-state: running;
+  }
+  .year-label::before,
+  .year-trail,
+  .year-trail-2 {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: clamp(1.5rem, 3vw, 2.5rem);
+    height: 3px;
+    background: var(--accent);
+    opacity: 0.55;
+    transform: translateY(-50%);
+    animation: trail-vibrate 0.1s linear infinite;
+    animation-play-state: inherit;
+  }
+  @keyframes year-rush {
+    0% { transform: translateX(-50%) translate(0, 0); }
+    25% { transform: translateX(-50%) translate(-9px, -2px); }
+    50% { transform: translateX(-50%) translate(8px, 2px); }
+    75% { transform: translateX(-50%) translate(-6px, -1px); }
+    100% { transform: translateX(-50%) translate(0, 0); }
+  }
+  @keyframes trail-vibrate {
+    0% { transform: translateY(-50%) scaleX(1); opacity: 0.6; }
+    50% { transform: translateY(-50%) scaleX(1.6); opacity: 0.25; }
+    100% { transform: translateY(-50%) scaleX(1); opacity: 0.6; }
+  }
+
+  .scarf {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: scarf-flow 1.2s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  .trail-scene.is-scrolling .scarf {
+    animation-play-state: running;
+  }
+  @keyframes scarf-flow {
+    0%,
+    100% {
+      transform: rotate(0deg) scaleX(1);
+    }
+    50% {
+      transform: rotate(-8deg) scaleX(1.15);
+    }
+  }
+
   .rider {
     animation: rider-bob 1.5s ease-in-out infinite;
   }

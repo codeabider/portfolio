@@ -85,7 +85,7 @@
 <div class="gh-panel">
   <header class="gh-head">
     <div class="gh-title-block">
-      <p class="eyebrow">GitHub — live from the profile</p>
+      <p class="eyebrow">GitHub · live from the profile</p>
       <h2 id="gh-title">{total} contributions in the last year</h2>
       <p class="gh-sub">
         {activeDays} active days{best && best[2] > 0
@@ -181,7 +181,7 @@
   {/if}
 
   <p class="gh-foot">
-    Snapshot refreshed {refreshed} from the public GitHub profile — contributions, public events and commits.
+    Snapshot refreshed {refreshed} from the public GitHub profile: contributions, public events and commits.
     Rebuilt on every deploy and daily by GitHub Actions.
   </p>
 </div>

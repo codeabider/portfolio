@@ -5,7 +5,7 @@ export default {
   title: 'Local AI Observer',
   tagline: 'A private voice + vision assistant that watches only when you ask it to.',
   description:
-    'A local Svelte + FastAPI assistant with a live camera card, streaming chat, voice, and on-demand snapshots — all processed on the machine, nothing uploaded.',
+    'A local Svelte and FastAPI assistant with a live camera card, streaming chat, voice, and on-demand snapshots. All processed on the machine, nothing uploaded.',
   kind: 'Personal project',
   status: 'Local app · verified end-to-end',
   timeframe: 'Dec 2026',
@@ -14,7 +14,7 @@ export default {
   categories: ['AI Agents', 'Full Stack'],
   repoUrl: null,
   demoUrl: null,
-  linksNote: 'Local project — no public repository. Runs entirely on my Mac; a walkthrough is available on request.',
+  linksNote: 'Local project, no public repository. Runs on my Mac.',
   tags: ['Svelte 5', 'Vite', 'FastAPI', 'WebSockets', 'Ollama', 'Moonshine', 'Kokoro'],
   stack: [
     { label: 'Frontend', items: ['Svelte 5', 'Vite', 'Dark glassy two-column workspace'] },
@@ -28,10 +28,10 @@ export default {
       height: 750,
       kind: 'illustration',
       alt: 'Original illustrative preview of Local AI Observer: a camera viewfinder card beside a conversation card with signal motifs.',
-      caption: 'Illustrative preview — original artwork for this portfolio, not an application screenshot.'
+      caption: 'Illustrative preview. Original artwork, not a screenshot.'
     }
   ],
-  body: `Local AI Observer is a private assistant that combines voice, vision and chat in one local workspace. The Svelte 5 frontend shows a live camera card beside a conversation card, with device pickers, English/हिंदी language support, voice on/mute and a fullscreen MJPEG stream (about 12 fps at 960px by default). The Python FastAPI backend shares one AssistantEngine between the WebSocket chat (token streaming plus PCM audio) and a voice CLI.
+  body: `Local AI Observer is a private assistant that combines voice, vision and chat in one local workspace. The frontend shows a live camera card beside a conversation card, with device pickers, English/हिंदी language support, voice on/mute and a fullscreen MJPEG stream (about 12 fps at 960px by default). One AssistantEngine is shared between the WebSocket chat (token streaming plus PCM audio) and a voice CLI.
 
 The camera is the sensitive part, so it is deliberately conservative: the macOS AVFoundation session starts only while streaming or taking a snapshot, guarded by a watchdog, and only one owner may hold the camera lock at a time. Vision uses the local Ollama model; on-demand snapshots come from \`/api/frame\`. Replies match the language the user wrote in, and per-language TTS voices keep Hindi and English natural.
 
@@ -77,11 +77,10 @@ Privacy is the point of the design: there are no uploads and no cloud calls. Con
   dataFlow: [
     'The user chats by text or voice; the frontend opens a WebSocket and streams tokens and PCM audio back.',
     'Moonshine transcribes speech locally; the shared AssistantEngine handles the turn.',
-    'When vision is requested, a snapshot is taken on demand via /api/frame — the camera is not kept running.',
+    'When vision is requested, a snapshot is taken on demand via /api/frame. The camera is not kept running.',
     'The local vision model answers from the frame plus conversation history stored in SQLite.',
     'Kokoro speaks the reply in the matching language (English or Hindi).'
   ],
-  contribution: ['Sole developer: UI, backend, camera lifecycle, voice pipeline and documentation.'],
   decisions: [
     {
       title: 'Local-only: no uploads, no cloud',
@@ -106,12 +105,22 @@ Privacy is the point of the design: there are no uploads and no cloud calls. Con
     },
     {
       title: 'Bilingual replies',
-      body: 'Reply-language matching and per-language TTS voices need explicit handling — a Hindi question should get a Hindi answer, spoken with a Hindi voice.'
+      body: 'Reply-language matching and per-language TTS voices need explicit handling. A Hindi question should get a Hindi answer, spoken with a Hindi voice.'
     }
   ],
   lessons: [
     'For camera features, lifecycle discipline matters more than streaming quality: start late, stop reliably, own it exclusively.',
-    'Sharing one engine across transports pays off — chat and CLI never diverge.'
+    'Sharing one engine across transports pays off. Chat and CLI never diverge.'
+  ],
+  evaluation: [
+    { label: 'Uploads', value: '0', note: 'No frames or audio leave the machine.' },
+    { label: 'Camera lifecycle', value: 'On demand', note: 'Started only while streaming or snapshotting, with a watchdog and single-owner lock.' },
+    { label: 'Languages', value: '2', note: 'English and Hindi with reply-language matching.' }
+  ],
+  runInstructions: [
+    'Backend: cd backend && python -m uvicorn app:app --reload',
+    'Frontend: npm install && npm run dev',
+    'Requires a local Ollama instance with qwen3.5:9b-mlx, plus Moonshine and Kokoro.'
   ],
   related: ['magical-companion', 'workout-buddy', 'ai-agent-tutorial']
 } satisfies Project;

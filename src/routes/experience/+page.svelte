@@ -7,17 +7,17 @@
 </script>
 
 <Seo
-  title="Experience — Harshdeep Bilaiya"
-  description="Ten years of frontend engineering in BFS and enterprise: UBS, Nagarro, Globant and Cognizant — with case studies on migrations, micro-frontends, accessibility and knowledge-graph tooling."
+  title="Experience | Harshdeep Bilaiya"
+  description="Ten years of frontend engineering in BFS and enterprise: UBS, Nagarro, Globant and Cognizant. Case studies cover migrations, micro-frontends, accessibility and knowledge-graph tooling."
   path="/experience/"
 />
 
 <section class="block first">
   <div class="wrap">
     <Subhead
-      eyebrow="01 — Experience"
+      eyebrow="01 · Experience"
       title="Professional experience"
-      lead="10+ years across banking &amp; financial services and enterprise software. Case studies below are grounded in resume statements and marked as drafts pending review — no proprietary code or internal material."
+      lead="10+ years across banking &amp; financial services and enterprise software."
     />
 
     <ol class="timeline">
@@ -32,11 +32,8 @@
                   <h2>{study.role}</h2>
                   <p class="meta">{study.timeframe} · {study.location}</p>
                 </div>
-                {#if study.needsReview}<span class="review-note">Draft · pending review</span>{/if}
               </div>
-              <ul class="bullets">
-                {#each study.bullets as bullet}<li>{bullet}</li>{/each}
-              </ul>
+              <p class="summary">{study.summary}</p>
               <div class="tags">
                 {#each study.technologies as tech}<span class="tag">{tech}</span>{/each}
               </div>
@@ -50,14 +47,9 @@
     </ol>
 
     <Reveal stagger>
-      <div class="teaser card">
-        <h2>Writing &amp; talks</h2>
-        <p>
-          Five technical articles on Medium and a UINXT 2021 India Edition bonus talk on Svelte,
-          recorded on YouTube — all linked from the About page.
-          <a href={withBase('/about/')}>See writing, talks &amp; education →</a>
-        </p>
-      </div>
+      <p class="teaser-line">
+        <a href={withBase('/writing/')}>Writing and talks →</a>
+      </p>
     </Reveal>
   </div>
 </section>
@@ -130,30 +122,10 @@
     color: var(--muted);
     margin: 0;
   }
-  /* Quiet per-role draft flag; the page lead carries the full disclosure and
-     the case-study page shows the amber notice. */
-  .review-note {
-    flex: none;
-    align-self: flex-start;
-    padding-top: 0.15rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .bullets {
-    padding-left: 1.25rem;
+  .summary {
     margin: 1.1rem 0 0;
     color: var(--ink-2);
     max-width: var(--measure);
-  }
-  .bullets li {
-    margin-bottom: 0.5rem;
-  }
-  .bullets li::marker {
-    color: var(--accent);
   }
   .tags {
     display: flex;
@@ -169,19 +141,16 @@
   .case-link:hover {
     text-decoration: underline;
   }
-  .teaser {
-    padding: 1.6rem;
+  .teaser-line {
+    margin: 0 0 2rem;
   }
-  .teaser h2 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    letter-spacing: -0.025em;
-  }
-  .teaser p {
-    margin: 0;
-    max-width: var(--measure);
-  }
-  .teaser a {
+  .teaser-line a {
     color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .teaser-line a:hover {
+    text-decoration: underline;
   }
   @media (max-width: 720px) {
     .role-card {

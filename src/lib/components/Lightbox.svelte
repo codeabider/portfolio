@@ -243,7 +243,7 @@
   }
   /* Phones (portrait or landscape): full-bleed dialog. The image takes the
      full viewport width (bigger than the inline preview) and the dialog hugs
-     the content — no empty letterbox bands. In landscape, where the natural
+     the content: no empty letterbox bands. In landscape, where the natural
      image is taller than the viewport, the image shrinks inside its box with
      object-fit: contain. */
   @media (max-width: 640px), (max-height: 500px) {

@@ -143,6 +143,6 @@ describe('skill trail content', () => {
     });
     const withoutUrls = everything.replace(/https?:\/\/\S+/g, '');
     expect(withoutUrls).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
-    expect(everything).not.toMatch(/hbilaiya2@gmail\.com|9907539616/i);
+    expect(everything).not.toMatch(/hbilaiya2@gmail\.com/i);
   });
 });

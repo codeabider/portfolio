@@ -67,6 +67,7 @@
   --max: 1120px;
   --max-wide: 1280px;
   --header-h: 68px;
+  --crumb-h: 2.8125rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-1: 0.18s;
   --dur-2: 0.35s;
@@ -399,7 +400,7 @@ section.block:first-of-type {
 }
 .reveal.stagger.is-visible > * {
   opacity: 1;
-  animation: reveal-child 0.7s var(--ease-out) backwards;
+  animation: reveal-child 5s var(--ease-out) backwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 .reveal.stagger.is-visible > *:nth-child(2) {
@@ -528,3 +529,6 @@ section.block:first-of-type {
     transform: none;
   }
 }
+
+/* Hide footer only while the skills route is mounted. */
+body.skills-route .site-footer { display: none; }

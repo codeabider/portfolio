@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import Seo from '$lib/components/Seo.svelte';
   import JourneyScene from '$lib/components/JourneyScene.svelte';
-  import Reveal from '$lib/components/Reveal.svelte';
+
   import ProjectCard from '$lib/components/ProjectCard.svelte';
-  import GitHubActivity from '$lib/components/GitHubActivity.svelte';
-  import { profile, projects } from '$lib/content';
+  import PortfolioAssistant from '$lib/components/PortfolioAssistant.svelte';
+
+  import { caseStudies, profile, projects } from '$lib/content';
   import { withBase } from '$lib/paths';
 
-  // Frontend-forward first, then applied AI — the positioning, in order.
+  // Frontend-forward first, then applied AI: the positioning, in order.
   const featuredOrder = [
     'workout-tracker',
     'birthday-card',
@@ -18,226 +18,164 @@
   const featured = featuredOrder
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p && p.featured));
-  const featuredSlugs = new Set(featured.map((p) => p.slug));
-  // AI section links only to work that is not already featured above.
-  const aiFocus = profile.aiFocus.filter((item) => {
-    if (!item.href) return true;
-    const slug = item.href.replace(/^\/projects\//, '').replace(/\/$/, '');
-    return !featuredSlugs.has(slug);
-  });
+  // AI projects are browsed on /projects; keep the home section as a pointer.
 
-  // 03 shows the four featured projects two at a time: row 1, then row 2.
-  const workRows: (typeof featured)[] = [];
-  for (let i = 0; i < featured.length; i += 2) workRows.push(featured.slice(i, i + 2));
-  const highlightDots = profile.highlights.map((_, i) => i);
-  const totalHighlights = profile.highlights.length;
-  const totalHighlightsLabel = String(totalHighlights).padStart(2, '0');
-  const highlights = profile.highlights.map((h, i) => ({
-    ...h,
-    num: String(totalHighlights - i).padStart(2, '0'),
-    nextCompany: profile.highlights[i + 1]?.company ?? null
-  }));
-
-  // Sections 02 and 03 are "stacks": each step is one viewport tall, its card
-  // (or row of cards) pins in the text column and cross-fades with the next
-  // as the page scrolls. Scrolling itself stays fully native — this only
-  // reads scroll position to set an opacity. Without JS or with reduced
-  // motion both stacks stay plain visible lists (no pinning, no fading).
-  let xpStack: HTMLOListElement | undefined = $state();
-  let workStack: HTMLDivElement | undefined = $state();
-  onMount(() => {
-    const stacks: HTMLElement[] = [];
-    if (xpStack) stacks.push(xpStack);
-    if (workStack) stacks.push(workStack);
-    if (!stacks.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const steps = stacks.flatMap((stack) =>
-      Array.from(stack.querySelectorAll<HTMLElement>(':scope > .stack-step'))
-    );
-    if (!steps.length) return;
-    for (const stack of stacks) stack.classList.add('is-live');
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      const mid = vh / 2;
-      // The cross-fade happens in a ~22px band right at the hand-over, so as
-      // you scroll one card holds full opacity until the midpoint and the next
-      // is opaque a few pixels later: it reads as a crisp snap in place, with
-      // native scrolling doing all the moving.
-      const overlap = 0;
-      const fade = 0.025 * vh;
-      for (const step of steps) {
-        const r = step.getBoundingClientRect();
-        const rel = Math.abs(r.top + r.height / 2 - mid);
-        const o = Math.min(1, Math.max(0, (vh / 2 - rel + overlap) / fade));
-        step.style.setProperty('--stack-o', o.toFixed(3));
-      }
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      if (raf) cancelAnimationFrame(raf);
-      for (const stack of stacks) stack.classList.remove('is-live');
-      for (const step of steps) step.style.removeProperty('--stack-o');
-    };
-  });
+  // Featured work renders as a normal grid; no scroll-driven pinning.
 </script>
 
-<Seo title={`${profile.name} — ${profile.role}`} description={profile.positioning} path="/" />
+<Seo title={`${profile.name} | ${profile.role}`} description={profile.positioning} path="/" />
 
 <JourneyScene />
 
 <div class="journey">
-  <!-- 01 — Journey begins -->
+  <!-- 01: Journey begins -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="col">
-      <p class="eyebrow">01 — {profile.location}</p>
+      <p class="eyebrow">01 · {profile.location}</p>
       <h1 id="hero-h">{profile.name}</h1>
-      <p class="role">{profile.headline}</p>
+      <p class="role">{profile.role}</p>
       <p class="positioning-tag">
         <span class="tag-dot" aria-hidden="true"></span>Frontend-first, AI applied
       </p>
       <p class="lead">{profile.positioning}</p>
+      {#if profile.proof?.length}
+        <ul class="proof" aria-label="Key results">
+          {#each profile.proof as item}
+            <li>{item}</li>
+          {/each}
+        </ul>
+      {/if}
       <div class="ctas">
         <a class="btn btn-primary" href={withBase('/projects/')}>View selected work</a>
         <a class="btn" href={withBase('/experience/')}>Experience &amp; case studies</a>
+        {#if profile.resumeUrl}
+          <a class="btn" href={withBase(profile.resumeUrl)} download>Download resume (PDF)</a>
+        {/if}
       </div>
       <p class="cue" aria-hidden="true">
         <span class="cue-track"><span class="cue-dot"></span></span>
-        <span>Scroll — the journey begins</span>
+        <span>Scroll, the journey begins</span>
       </p>
     </div>
   </section>
 
-  <!-- 02 — Professional highlights, one at a time -->
-  <section class="xp" aria-labelledby="proof-h">
-    <div class="col sec-head">
-      <p class="eyebrow">02 — Professional highlights</p>
-      <h2 id="proof-h">A decade in BFS &amp; enterprise</h2>
-      <p class="lead">
-        Enterprise frontend first — banking platforms, migrations, micro-frontends and accessibility
-        work, then AI applied on top.
-      </p>
-      <p class="more">
-        <a class="btn" href={withBase('/experience/')}>Full experience timeline</a>
-      </p>
-    </div>
-    <ol class="xp-stack stack" bind:this={xpStack}>
-      {#each highlights as highlight, i}
-        <li class="xp-step stack-step">
-          <div class="col xp-pin stack-pin">
-            <article class="xp-card">
-              <div class="xp-top">
-                <span class="xp-num" aria-hidden="true"
-                  >{highlight.num} / {totalHighlightsLabel}</span
-                >
-                <p class="t-company">{highlight.company}</p>
-              </div>
-              <h3>{highlight.title}</h3>
-              <p>{highlight.body}</p>
-              <a class="text-link" href={withBase(highlight.href)}>Case study</a>
-            </article>
-            <div class="xp-trail">
-              <span class="trail-dots" aria-hidden="true">
-                {#each highlightDots as j}
-                  <span class="trail-dot {j === i ? 'is-now' : j < i ? 'is-past' : ''}"></span>
-                {/each}
-              </span>
-              <span class="trail-line" aria-hidden="true"></span>
-              {#if highlight.nextCompany}
-                <span class="trail-next"
-                  >Next <span class="trail-arrow" aria-hidden="true">↓</span>
-                  {highlight.nextCompany}</span
-                >
-              {:else}
-                <span class="trail-next">End of the road</span>
-              {/if}
-            </div>
-          </div>
-        </li>
-      {/each}
-    </ol>
-  </section>
-
-  <!-- 03 — Selected work, two cards at a time -->
+  <!-- 02: Work -->
   <section class="work" aria-labelledby="featured-h">
     <div class="col">
       <div class="sec-head">
-        <p class="eyebrow">03 — Selected work</p>
-        <h2 id="featured-h">Featured projects</h2>
+        <p class="eyebrow">02 · Work</p>
+        <h2 id="featured-h">Selected work</h2>
         <p class="lead">
-          Two frontend-forward builds and two applied-AI systems — scroll for the full set.
+          Frontend-forward builds and applied-AI systems. Local-only projects say so honestly.
         </p>
       </div>
     </div>
-    <div class="work-stack stack" bind:this={workStack}>
-      {#each workRows as row, r (r)}
-        <div class="work-step stack-step">
-          <div class="col work-pin stack-pin">
-            <div class="work-grid">
-              {#each row as project (project.slug)}
-                <ProjectCard {project} />
-              {/each}
-            </div>
-          </div>
-        </div>
-      {/each}
+    <div class="col">
+      <div class="work-grid">
+        {#each featured as project (project.slug)}
+          <ProjectCard {project} />
+        {/each}
+      </div>
     </div>
     <div class="col">
       <p class="more work-more">
         <a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a>
+        <a class="btn" href={withBase('/projects/?category=AI+Agents')}>AI Agents</a>
+        <a class="btn" href={withBase('/projects/?category=RAG')}>RAG</a>
       </p>
     </div>
   </section>
 
-  <!-- GitHub activity: build-time snapshot refreshed by the deploy workflow -->
-  <section class="gh" aria-labelledby="gh-title">
-    <div class="col">
-      <Reveal stagger>
-        <GitHubActivity />
-      </Reveal>
+  <!-- 03: Experience -->
+  <section class="xp" aria-labelledby="proof-h">
+    <div class="col sec-head">
+      <p class="eyebrow">03 · Experience</p>
+      <h2 id="proof-h">A decade in BFS &amp; enterprise</h2>
+      <p class="lead">
+        Four roles, from Cognizant to UBS: accessibility at scale, micro-frontends, Angular
+        migrations, and knowledge-graph UIs.
+      </p>
+      <p>
+        <a class="btn" href={withBase('/experience/')}>Read all {caseStudies.length} case studies →</a>
+      </p>
     </div>
   </section>
 
-  <!-- 04 — AI, applied -->
-  <section class="ai" aria-labelledby="ai-h">
-    <div class="col">
-      <div class="sec-head">
-        <p class="eyebrow">04 — AI, applied</p>
-        <h2 id="ai-h">Local-first AI, built and measured</h2>
-        <p class="lead">
-          Not a researcher — an engineer who ships AI features that run privately on the user's
-          machine and can be evaluated honestly. The builds not featured above:
-        </p>
-      </div>
-      <div class="ai-list">
-        {#each aiFocus as item, i}
-          <article class="ai-row">
-            <span class="ai-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              {#if item.href}<a href={withBase(item.href)}>Read the project</a>{/if}
-            </div>
-          </article>
+  <!-- 04: Skills -->
+  <section class="preview" aria-labelledby="skills-preview-h">
+    <div class="col sec-head">
+      <p class="eyebrow">04 · Skills</p>
+      <h2 id="skills-preview-h">The skill trail</h2>
+      <p class="lead">
+        Twelve resume skills across four roles, charted with ranks and years.
+      </p>
+      <p>
+        <a class="btn" href={withBase('/skills/')}>Open the skill trail →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 05: Writing -->
+  <section class="preview" aria-labelledby="writing-preview-h">
+    <div class="col sec-head">
+      <p class="eyebrow">05 · Writing</p>
+      <h2 id="writing-preview-h">Writing &amp; talks</h2>
+      <p class="lead">
+        {profile.writing.length} articles and {profile.talks.length} talk on frontend architecture,
+        Svelte, React and AI.
+      </p>
+      <ul class="preview-list">
+        {#each profile.writing.slice(0, 3) as item}
+          <li>
+            {#if item.href}
+              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>
+            {:else}
+              {item.title}
+            {/if}
+          </li>
         {/each}
-      </div>
+      </ul>
+      <p>
+        <a class="btn" href={withBase('/writing/')}>All writing and talks →</a>
+      </p>
     </div>
   </section>
 
-  <!-- 05 — Contact -->
+  <!-- 06: About -->
+  <section class="preview" aria-labelledby="about-preview-h">
+    <div class="col sec-head">
+      <p class="eyebrow">06 · About</p>
+      <h2 id="about-preview-h">About</h2>
+      <p class="lead">{profile.summary}</p>
+      <p>
+        <a class="btn" href={withBase('/about/')}>Read about me →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 07: Resume -->
+  <section class="preview" aria-labelledby="resume-preview-h">
+    <div class="col sec-head">
+      <p class="eyebrow">07 · Resume</p>
+      <h2 id="resume-preview-h">Resume</h2>
+      <p class="lead">
+        PDF download and links to experience, skills, writing and contact.
+      </p>
+      <p>
+        {#if profile.resumeUrl}
+          <a class="btn btn-primary" href={withBase(profile.resumeUrl)} download>Download resume (PDF)</a>
+        {/if}
+        <a class="btn" href={withBase('/resume/')}>Open resume hub →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 08: Contact -->
   <section class="contact-band" aria-labelledby="contact-h">
     <div class="col">
       <div class="contact-panel">
-        <p class="eyebrow">05 — Contact</p>
-        <h2 id="contact-h">Let's talk about frontend — or local AI.</h2>
+        <p class="eyebrow">08 · Contact</p>
+        <h2 id="contact-h">Let's talk about frontend, or local AI.</h2>
         <p class="lead">
           Open to conversations with engineering managers, staff engineers and teams building AI
           products.
@@ -247,6 +185,13 @@
           <a class="btn" href={`mailto:${profile.email}`}>Email directly</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Utility: portfolio search -->
+  <section class="assistant-band">
+    <div class="col">
+      <PortfolioAssistant />
     </div>
   </section>
 </div>
@@ -292,6 +237,44 @@
   .more {
     margin: 1.7rem 0 0;
   }
+  .preview {
+    padding-top: clamp(2rem, 6vh, 4rem);
+  }
+  .preview-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .preview-list a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .preview-list a:hover {
+    text-decoration: underline;
+  }
+  .assistant-band {
+    padding: clamp(2rem, 6vh, 4rem) 0;
+  }
+  .proof {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .proof li {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+  }
   .ctas {
     display: flex;
     flex-wrap: wrap;
@@ -299,7 +282,7 @@
     margin-top: 1.9rem;
   }
 
-  /* 01 — Hero */
+  /* 01: Hero */
   .hero {
     min-height: calc(100svh - var(--header-h));
     display: flex;
@@ -383,151 +366,13 @@
     }
   }
 
-  /* 02 — Experience stack */
+  /* 02: Experience stack */
   .xp {
     padding-top: clamp(2rem, 6vh, 4rem);
   }
-  .xp-stack {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .xp-card {
-    background: linear-gradient(160deg, var(--surface), var(--surface-2));
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: clamp(1.4rem, 2.4vw, 2.1rem);
-    box-shadow: var(--shadow);
-  }
-  .xp-top {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.9rem;
-    margin-bottom: 0.7rem;
-  }
-  .xp-num {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    color: var(--accent-2);
-  }
-  .t-company {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0;
-  }
-  .xp-card h3 {
-    font-size: clamp(1.5rem, 2.4vw, 2.05rem);
-    margin-bottom: 0.6rem;
-  }
-  .xp-card p {
-    max-width: 52ch;
-  }
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.5rem;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .text-link::after {
-    content: '→';
-    margin-left: 0.4rem;
-    transition: transform var(--dur-2) var(--ease-out);
-  }
-  .text-link:hover::after {
-    transform: translateX(4px);
-  }
-  .xp-trail {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.45rem 0.7rem;
-    margin-top: 0.95rem;
-    min-height: 1.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .trail-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-  }
-  .trail-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border-strong);
-  }
-  .trail-dot.is-past {
-    background: color-mix(in srgb, var(--accent-2) 55%, transparent);
-    border-color: transparent;
-  }
-  .trail-dot.is-now {
-    width: 9px;
-    height: 9px;
-    background: var(--coral-pop);
-    border-color: var(--coral-pop);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral-pop) 22%, transparent);
-  }
-  .trail-line {
-    flex: 0 1 30px;
-    height: 0;
-    border-top: 1.5px dashed var(--border-strong);
-  }
-  .trail-next {
-    color: var(--ink-2);
-  }
-  .trail-arrow {
-    display: inline-block;
-    color: var(--coral-pop);
-    animation: trail-bob 1.8s var(--ease-out) infinite;
-  }
-  @keyframes trail-bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(3px);
-    }
-  }
-  /* JS + no reduced motion only: one pinned step per viewport, cross-fading. */
-  .stack-step + .stack-step {
-    margin-top: 1.25rem;
-  }
-  .stack:global(.is-live) .stack-step {
-    height: 100svh;
-  }
-  .stack:global(.is-live) .stack-step + .stack-step {
-    margin-top: 0;
-  }
-  .stack:global(.is-live) .stack-pin {
-    position: sticky;
-    opacity: var(--stack-o, 1);
-    will-change: opacity;
-  }
-  .xp-stack:global(.is-live) .xp-pin {
-    top: 24vh;
-  }
-  .work-stack:global(.is-live) .work-pin {
-    top: 16vh;
-  }
-
-  /* 03 — Featured work */
+  /* 03: Featured work */
   .work {
     padding-top: clamp(3.5rem, 9vh, 6rem);
-  }
-  .work-stack {
-    margin: 0;
   }
   .work-grid {
     display: grid;
@@ -551,50 +396,7 @@
     font-size: 0.93rem;
   }
 
-  /* GitHub activity */
-  .gh {
-    padding: clamp(1.25rem, 4vh, 2.5rem) 0 clamp(0.5rem, 2vh, 1.25rem);
-  }
-
-  /* 04 — AI, applied */
-  .ai {
-    padding-top: clamp(3.5rem, 9vh, 6rem);
-  }
-  .ai-list {
-    border-top: 1px solid var(--border-strong);
-  }
-  .ai-row {
-    display: grid;
-    grid-template-columns: 3.2rem minmax(0, 1fr);
-    gap: 1rem;
-    padding: 1.35rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .ai-index {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    color: var(--accent-2);
-    padding-top: 0.45rem;
-  }
-  .ai-row h3 {
-    font-size: 1.4rem;
-    margin-bottom: 0.35rem;
-  }
-  .ai-row p {
-    max-width: 54ch;
-    margin-bottom: 0.5rem;
-  }
-  .ai-row a {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .ai-row a:hover {
-    text-decoration: underline;
-  }
-
-  /* 05 — Contact */
+  /* 05: Contact */
   .contact-band {
     padding: clamp(3.5rem, 9vh, 6rem) 0 clamp(2rem, 5vh, 3rem);
   }
@@ -630,8 +432,7 @@
       padding-left: 15vw;
       padding-right: 15vw;
     }
-    .work .col,
-    .gh .col {
+    .work .col {
       padding-left: 7vw;
       padding-right: 7vw;
     }
@@ -641,8 +442,7 @@
       padding: 34svh 0 3rem;
     }
     /* Paper plates keep copy legible over the fixed scene on phones. */
-    .xp > .sec-head.col,
-    .ai > .col {
+    .xp > .sec-head.col {
       width: 84vw;
       margin-inline: 8vw;
       padding: 1.4rem 1.35rem 1.3rem;
@@ -651,9 +451,6 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-    }
-    .ai > .col {
-      padding-bottom: 0.6rem;
     }
     .work .sec-head {
       padding: 1.3rem 1.25rem 1.2rem;
@@ -695,15 +492,6 @@
     }
     .sec-head h2 {
       max-width: none;
-    }
-    .xp-card {
-      padding: 1.3rem 1.2rem;
-    }
-    .xp-stack:global(.is-live) .xp-pin {
-      top: 17vh;
-    }
-    .work-stack:global(.is-live) .work-pin {
-      top: 11.5vh;
     }
     /* Two compact cards side by side so a whole row fits one phone viewport. */
     .work-grid {
@@ -756,18 +544,13 @@
     .work-grid :global(.project-card .affordance) {
       font-size: 0.76rem;
     }
-    .ai-row {
-      grid-template-columns: 2.2rem minmax(0, 1fr);
-      gap: 0.6rem;
-    }
     .contact-panel {
       padding: 1.4rem 1.25rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cue-dot,
-    .trail-arrow {
+    .cue-dot {
       animation: none;
     }
   }

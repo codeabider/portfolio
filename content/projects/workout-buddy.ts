@@ -3,7 +3,7 @@ import type { Project } from '../../src/lib/types';
 export default {
   slug: 'workout-buddy',
   title: 'Workout Buddy',
-  tagline: 'A local-first AI workout coach that counts reps from your webcam — and never sends video anywhere.',
+  tagline: 'A local-first AI workout coach that counts reps from your webcam and never sends video anywhere.',
   description:
     'MediaPipe Pose Landmarker runs in the browser; a deterministic TypeScript engine counts reps and checks form, and a local LLM coaches from numbers-only summaries.',
   kind: 'Personal project',
@@ -14,7 +14,7 @@ export default {
   categories: ['AI Agents', 'Frontend'],
   repoUrl: null,
   demoUrl: null,
-  linksNote: 'Local project — no public repository. Runs in the browser on a MacBook webcam; a walkthrough is available on request.',
+  linksNote: 'Local project, no public repository.',
   tags: ['TypeScript', 'MediaPipe', 'Ollama', 'localStorage', 'WASM'],
   stack: [
     { label: 'Frontend', items: ['TypeScript', 'Vite', '@mediapipe/tasks-vision (WASM)'] },
@@ -28,14 +28,14 @@ export default {
       height: 750,
       kind: 'illustration',
       alt: 'Original illustrative preview of Workout Buddy: a pose-skeleton overlay with a rep-count HUD and score ring motif.',
-      caption: 'Illustrative preview — original artwork for this portfolio, not an application screenshot.'
+      caption: 'Illustrative preview. Original artwork, not a screenshot.'
     }
   ],
-  body: `Workout Buddy coaches a workout from a MacBook webcam, entirely locally. MediaPipe Pose Landmarker runs in the browser (WASM) and feeds a pure TypeScript movement engine — deterministic rep counting, phases, range of motion, tempo and form checks, unit-tested with synthetic landmarks. Only numbers-only summaries (rep counts, tempo, form flags) are sent to a local Ollama model, which coaches from them; video frames never leave the browser.
+  body: `Workout Buddy coaches a workout from a MacBook webcam, entirely locally. A deterministic movement engine counts reps and checks form. Only numbers-only summaries are sent to a local model for coaching. Video frames never leave the browser.
 
-The exercise catalogue has 29 exercises from the workout-tracker catalogue across strength, cardio and recovery, with robustness tiers so fragile movements are handled conservatively. Sessions persist in localStorage: plans, rest timer, guided session loop, score rings, SVG graphs, dark/light theme, speech cues, and full keyboard and reduced-motion support. A trainer persona with a history-aware "dossier" makes coaching feel continuous across sessions.`,
+Sessions persist in localStorage. A trainer persona with a history-aware dossier makes coaching feel continuous across sessions.`,
   features: [
-    'In-browser MediaPipe Pose Landmarker (WASM) — no video upload',
+    'In-browser MediaPipe Pose Landmarker (WASM), no video upload',
     'Deterministic, unit-tested rep counting, phases, ROM, tempo and form checks from synthetic landmarks',
     'Local LLM coaching from numbers-only summaries; never video frames',
     '29 exercises (strength / cardio / recovery) with robustness tiers, from the workout-tracker catalogue',
@@ -70,11 +70,10 @@ The exercise catalogue has 29 exercises from the workout-tracker catalogue acros
   dataFlow: [
     'The webcam feeds MediaPipe Pose Landmarker in the browser, producing landmark coordinates.',
     'The deterministic movement engine converts landmarks into reps, phases, ROM, tempo and form flags.',
-    'Only numeric summaries are sent to the local Ollama model — no frames ever leave the browser.',
+    'Only numeric summaries are sent to the local Ollama model; no frames ever leave the browser.',
     'The model returns coaching cues in the trainer persona; speechSynthesis speaks them aloud.',
     'Session results save to localStorage and feed the history-aware dossier for future sessions.'
   ],
-  contribution: ['Sole developer: pose pipeline, movement engine, coaching integration, UI and tests.'],
   decisions: [
     {
       title: 'Deterministic pose/rep logic separate from the LLM',
@@ -95,7 +94,7 @@ The exercise catalogue has 29 exercises from the workout-tracker catalogue acros
   challenges: [
     {
       title: 'Robustness tiers',
-      body: 'Some exercises have ambiguous landmarks; tiering them by robustness avoids confident-sounding but wrong rep counts.'
+      body: 'Some exercises have ambiguous landmarks; tiering them by robustness avoids wrong rep counts.'
     },
     {
       title: 'Synthetic-landmark testing',
@@ -104,7 +103,16 @@ The exercise catalogue has 29 exercises from the workout-tracker catalogue acros
   ],
   lessons: [
     'Separate what must be exact (rep counting) from what should be fluent (coaching language).',
-    'Privacy can be an architecture constraint — numbers-only summaries — rather than a policy promise.'
+    'Privacy can be an architecture constraint (numbers-only summaries) rather than a policy promise.'
+  ],
+  evaluation: [
+    { label: 'Video upload', value: '0 frames', note: 'Pose runs in-browser; only numeric summaries reach the model.' },
+    { label: 'Exercises', value: '29', note: 'Strength, cardio and recovery with robustness tiers.' },
+    { label: 'Rep counting', value: 'Unit-tested', note: 'Pure TypeScript engine tested with synthetic landmarks.' }
+  ],
+  runInstructions: [
+    'Frontend: npm install && npm run dev',
+    'Requires a local Ollama instance with qwen3.5:9b-mlx for coaching.'
   ],
   related: ['workout-tracker', 'local-ai-observer', 'magical-companion']
 } satisfies Project;

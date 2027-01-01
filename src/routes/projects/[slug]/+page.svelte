@@ -1,5 +1,6 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
+  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
   import ArchitectureDiagram from '$lib/components/ArchitectureDiagram.svelte';
   import Lightbox from '$lib/components/Lightbox.svelte';
@@ -24,15 +25,11 @@
   const bodyHtml = $derived(renderMarkdown(project.body));
 </script>
 
-<Seo title={`${project.title} — Harshdeep Bilaiya`} description={project.tagline} path={`/projects/${project.slug}/`} />
+<Seo title={`${project.title} | Harshdeep Bilaiya`} description={project.tagline} path={`/projects/${project.slug}/`} />
+
+<Breadcrumbs backHref={withBase('/projects/')} backLabel="← All projects" current={project.title} />
 
 <div class="wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href={withBase('/projects/')}>← All projects</a>
-    <span aria-hidden="true"> / </span>
-    <span aria-current="page">{project.title}</span>
-  </nav>
-
   <header class="header">
     <p class="eyebrow">{project.categories.join(' · ')} · {project.timeframe}</p>
     <h1>{project.title}</h1>
@@ -46,19 +43,6 @@
       {/if}
       {#if project.role}<span class="badge">{project.role}</span>{/if}
     </div>
-    {#if project.demoUrl || project.repoUrl}
-      <div class="actions">
-        {#if project.demoUrl}
-          <a class="btn btn-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-        {/if}
-        {#if project.repoUrl}
-          <a class="btn" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-        {/if}
-      </div>
-    {/if}
-    {#if !project.repoUrl && project.linksNote}
-      <p class="links-note">{project.linksNote}</p>
-    {/if}
   </header>
 
   <section class="gallery" aria-label="Project previews">
@@ -122,6 +106,31 @@
         </section>
       </Reveal>
 
+      {#if project.evaluation?.length}
+        <Reveal>
+          <section aria-labelledby="evaluation-h">
+            <h2 id="evaluation-h">Evaluation &amp; results</h2>
+            <dl class="eval-list">
+              {#each project.evaluation as metric}
+                <div class="eval-item">
+                  <dt>{metric.label}</dt>
+                  <dd>{metric.value}{#if metric.note} <span class="eval-note">({metric.note})</span>{/if}</dd>
+                </div>
+              {/each}
+            </dl>
+          </section>
+        </Reveal>
+      {/if}
+
+      {#if project.runInstructions?.length}
+        <Reveal>
+          <section aria-labelledby="run-h">
+            <h2 id="run-h">Run locally</h2>
+            <pre class="run-block"><code>{project.runInstructions.join('\n')}</code></pre>
+          </section>
+        </Reveal>
+      {/if}
+
       <Reveal>
         <section aria-labelledby="arch-h">
           <h2 id="arch-h">Architecture</h2>
@@ -130,15 +139,6 @@
           <ol class="flow">
             {#each project.dataFlow as step, i}<li><span class="flow-num" aria-hidden="true">{i + 1}</span><span>{step}</span></li>{/each}
           </ol>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section aria-labelledby="contribution-h">
-          <h2 id="contribution-h">My contribution</h2>
-          <ul class="feature-list">
-            {#each project.contribution as item}<li>{item}</li>{/each}
-          </ul>
         </section>
       </Reveal>
 
@@ -191,8 +191,6 @@
           <p><a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></p>
         {/if}
         {#if project.linksNote}<p class="links-note">{project.linksNote}</p>{/if}
-        <p class="meta">Status: {project.status}</p>
-        <p class="meta">Timeframe: {project.timeframe}</p>
       </div>
     </aside>
   </div>
@@ -217,18 +215,6 @@
 />
 
 <style>
-  .breadcrumb {
-    padding-top: 2rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .breadcrumb a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .breadcrumb a:hover {
-    text-decoration: underline;
-  }
   .header {
     padding: 1.5rem 0 2.5rem;
     border-bottom: 1px solid var(--border);
@@ -239,16 +225,44 @@
     gap: 0.5rem;
     margin: 1.2rem 0;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-  }
   .links-note {
     margin: 1.1rem 0 0;
     color: var(--muted);
     font-size: 0.95rem;
     max-width: var(--measure);
+  }
+  .eval-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .eval-item {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 2fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .eval-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  .eval-item dd {
+    margin: 0;
+  }
+  .eval-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .run-block {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
   }
   .gallery {
     padding: 2rem 0 2.5rem;
@@ -429,7 +443,8 @@
   }
   .sidebar {
     position: sticky;
-    top: calc(var(--header-h) + 1rem);
+    /* Sit below both the site header and the fixed breadcrumb bar. */
+    top: calc(var(--header-h) + var(--crumb-h) + 1rem);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -471,11 +486,6 @@
   .side-card .links-note {
     margin: 0 0 0.8rem;
     font-size: 0.9rem;
-  }
-  .meta {
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 0.4rem;
   }
   .related {
     padding: 3rem 0 1rem;

@@ -6,4 +6,4 @@ build
 *.log
 .env
 .env.*
-resume
+/resume/

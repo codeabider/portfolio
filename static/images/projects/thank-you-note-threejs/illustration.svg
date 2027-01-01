@@ -8,5 +8,5 @@
 <circle cx="260" cy="180" r="6" fill="#4a2255"/><circle cx="940" cy="170" r="6" fill="#8a5a12"/><circle cx="180" cy="520" r="5" fill="#6e5478"/><circle cx="1020" cy="520" r="5" fill="#6e5478"/>
 <path d="M 240 480 Q 600 560 960 480" stroke="rgba(59,30,69,0.25)" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
 <text x="600" y="560" text-anchor="middle" font-family="monospace" font-size="16" fill="#82688c">SLOW ROTATION · ORBITCONTROLS · WEBGL</text>
-<text x="72" y="668" font-family="monospace" font-size="20" fill="#82688c">ILLUSTRATIVE PREVIEW — NOT A SCREENSHOT</text>
+<text x="72" y="668" font-family="monospace" font-size="20" fill="#82688c">ILLUSTRATIVE PREVIEW · NOT A SCREENSHOT</text>
 </svg>

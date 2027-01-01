@@ -2,7 +2,7 @@ import type { Project } from '../../src/lib/types';
 
 export default {
   slug: 'thank-you-note-threejs',
-  title: 'Thank You Note — Three.js',
+  title: 'Thank You Note: Three.js',
   tagline: 'Type a name, get a slowly rotating 3D thank-you in WebGL.',
   description:
     'A small interactive Three.js experiment: name input enables a personalised extruded "Thank you, <name>!" text with OrbitControls.',
@@ -26,12 +26,12 @@ export default {
       height: 750,
       kind: 'illustration',
       alt: 'Original illustrative preview of Thank You Note Three.js: extruded lime and white "Thank you, friend!" text with an orbit motif.',
-      caption: 'Illustrative preview — original artwork for this portfolio. The live site generates the 3D text only after typing a name, so the scene is shown as an illustration rather than a screenshot.'
+      caption: 'Illustrative preview. The live site shows 3D text only after a name is typed.'
     }
   ],
-  body: `A small interactive Three.js experiment from 2022: type a name and the button enables, generating a personalised 3D "Thank you, \`<name>\`!" using TextGeometry with a two-material lime/white face. The text rotates slowly in a WebGL scene and can be orbited with OrbitControls. Built with Parcel and deployed as a static site on GitHub Pages.
+  body: `A small interactive Three.js experiment from 2022. Type a name and the button enables, generating personalised 3D "Thank you, \`<name>\`!" text. The text rotates slowly in a WebGL scene and can be orbited with OrbitControls.
 
-It is kept as an honest record of early Three.js exploration — the same 3D curiosity that later fed the 360° car visualiser work at Globant and the wand scene in Magical Companion.`,
+It is an early Three.js experiment. The same 3D interest later fed the 360° car visualiser at Globant and the wand scene in Magical Companion.`,
   features: [
     'Name input enables the button only when a name is present',
     'Personalised 3D "Thank you, <name>!" via TextGeometry',
@@ -60,12 +60,11 @@ It is kept as an honest record of early Three.js exploration — the same 3D cur
     'On submit, TextGeometry builds the personalised "Thank you, <name>!" mesh.',
     'The mesh renders in a WebGL scene with slow auto-rotation and OrbitControls.'
   ],
-  contribution: ['Sole developer: scene, typography, controls and deployment.'],
   decisions: [
     {
       title: 'Two-material face',
       body: 'A lime face with white extrusion keeps the personalised text readable while staying playful.',
-      tradeoff: 'Material assignment depends on geometry groups — fragile if the font or loader changes.'
+      tradeoff: 'Material assignment depends on geometry groups. It is fragile if the font or loader changes.'
     }
   ],
   challenges: [

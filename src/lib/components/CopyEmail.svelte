@@ -36,8 +36,7 @@
 <button type="button" class="btn copy-btn" onclick={copy} aria-label="Copy email address">Copy</button>
 <!-- One live region only; the button label stays constant so nothing is announced twice. -->
 <p class={failed ? 'status failed' : 'status'} role="status">
-  {#if copied}Email copied to clipboard.{:else if failed}Couldn't copy automatically — the address is selected, press
-    Ctrl/Cmd + C.{/if}
+  {#if copied}Email copied to clipboard.{:else if failed}Couldn't copy automatically. The address is selected. Press Ctrl/Cmd + C.{/if}
 </p>
 {#if failed}
   <input

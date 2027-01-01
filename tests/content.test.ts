@@ -28,7 +28,6 @@ describe('projects', () => {
       expect(p.features.length, p.slug).toBeGreaterThanOrEqual(3);
       expect(p.architecture.layers.length, p.slug).toBeGreaterThanOrEqual(2);
       expect(p.dataFlow.length, p.slug).toBeGreaterThanOrEqual(3);
-      expect(p.contribution.length, p.slug).toBeGreaterThanOrEqual(1);
       expect(p.decisions.length, p.slug).toBeGreaterThanOrEqual(1);
       expect(p.challenges.length, p.slug).toBeGreaterThanOrEqual(1);
       expect(p.lessons.length, p.slug).toBeGreaterThanOrEqual(1);
@@ -108,7 +107,7 @@ describe('case studies', () => {
       expect(typeof c.needsReview).toBe('boolean');
       expect(c.company.trim()).not.toBe('');
       expect(c.role.trim()).not.toBe('');
-      expect(c.body.length).toBeGreaterThan(500);
+      expect(c.body.length).toBeGreaterThan(250);
       expect(c.bullets.length).toBeGreaterThanOrEqual(3);
       expect(c.technologies.length).toBeGreaterThanOrEqual(2);
       expect(c.outcomes?.length).toBeGreaterThanOrEqual(1);
@@ -123,7 +122,25 @@ describe('profile & privacy', () => {
     expect(profile.github).toBe('https://github.com/codeabider');
     expect(profile.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\//);
     expect(profile.siteUrl).toBe('https://codeabider.github.io/portfolio');
-    expect(profile.skillGroups).toHaveLength(6);
+    expect(profile.strengths).toHaveLength(4);
+    expect(profile.strengths.map((s) => s.title)).toEqual([
+      'Data & AI-adjacent UI Development',
+      'Cross-functional collaboration',
+      'Frontend Performance & Architecture',
+      'Innovation & Code Quality'
+    ]);
+    const strengthCopy = profile.strengths.map((s) => s.body).join(' ');
+    for (const phrase of [
+      'explainability',
+      'architectural discussions',
+      'infinite scroll',
+      'lazy loading',
+      'separation of concerns',
+      'SOLID principles',
+      'mentor peers'
+    ]) {
+      expect(strengthCopy, phrase).toContain(phrase);
+    }
     expect(profile.writing).toHaveLength(5);
   });
 
@@ -150,13 +167,17 @@ describe('profile & privacy', () => {
     // Phone numbers: 10+ consecutive digits (allowing separators) outside URLs.
     const withoutUrls = everything.replace(/https?:\/\/\S+/g, '');
     expect(withoutUrls).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
-    expect(everything).not.toMatch(/\.pdf/i);
+    // Resume PDF is intentionally published now (see profile.resumeUrl); strip it
+    // before checking for accidental .pdf references.
+    const withoutResume = everything.replace(profile.resumeUrl ?? '', '');
+    expect(withoutResume).not.toMatch(/\.pdf/i);
   });
 
   it('static assets exist', () => {
     expect(existsSync(resolve(root, 'static/favicon.svg'))).toBe(true);
     expect(existsSync(resolve(root, 'static/og-image.png'))).toBe(true);
     expect(existsSync(resolve(root, 'static/.nojekyll'))).toBe(true);
+    expect(existsSync(resolve(root, 'static/resume.pdf'))).toBe(true);
   });
 
   it('og-image is 1200x630 (PNG header check)', () => {

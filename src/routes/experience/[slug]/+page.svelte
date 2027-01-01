@@ -1,5 +1,6 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
+  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import Reveal from '$lib/components/Reveal.svelte';
   import RevealProse from '$lib/components/RevealProse.svelte';
   import ArchitectureDiagram from '$lib/components/ArchitectureDiagram.svelte';
@@ -13,18 +14,14 @@
 </script>
 
 <Seo
-  title={`${study.role} at ${study.company} — Case study`}
+  title={`${study.role} at ${study.company} | Case study`}
   description={study.summary}
   path={`/experience/${study.slug}/`}
 />
 
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href={withBase('/experience/')}>← Experience</a>
-    <span aria-hidden="true"> / </span>
-    <span aria-current="page">{study.company}</span>
-  </nav>
+<Breadcrumbs backHref={withBase('/experience/')} backLabel="← Experience" current={study.company} />
 
+<div class="wrap">
   <header class="header">
     <p class="eyebrow">Case study</p>
     <h1>{study.role}</h1>
@@ -33,8 +30,8 @@
     <p class="meta">{study.timeframe} · {study.location}</p>
     {#if study.needsReview}
       <p class="review-notice" role="note">
-        <span class="badge badge-warn">Draft · review</span>
-        <span>Draft case study — pending owner review before publication.</span>
+        <span class="badge badge-warn">Draft</span>
+        <span>Case study draft, pending my review.</span>
       </p>
     {/if}
     <p class="lead">{study.summary}</p>
@@ -42,12 +39,32 @@
 
   <div class="content">
     <div class="main-col">
+      <Reveal>
+        <section aria-labelledby="responsibilities-h">
+          <h2 id="responsibilities-h">Responsibilities</h2>
+          <ul class="section-list">
+            {#each study.bullets as bullet}<li>{bullet}</li>{/each}
+          </ul>
+        </section>
+      </Reveal>
+
       <RevealProse html={bodyHtml} />
+
+      {#if study.outcomes?.length}
+        <Reveal>
+          <section aria-labelledby="outcomes-h">
+            <h2 id="outcomes-h">Outcomes</h2>
+            <ul class="section-list">
+              {#each study.outcomes as outcome}<li>{outcome}</li>{/each}
+            </ul>
+          </section>
+        </Reveal>
+      {/if}
 
       {#if study.architecture}
         <Reveal>
           <section class="architecture" aria-labelledby="arch-h">
-            <h2 id="arch-h">Architecture (high level, original diagram)</h2>
+            <h2 id="arch-h">Architecture</h2>
             <ArchitectureDiagram layers={study.architecture.layers} />
           </section>
         </Reveal>
@@ -66,18 +83,6 @@
 </div>
 
 <style>
-  .breadcrumb {
-    padding-top: 2rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .breadcrumb a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .breadcrumb a:hover {
-    text-decoration: underline;
-  }
   .header {
     padding: 1.5rem 0 2.5rem;
     border-bottom: 1px solid var(--border);
@@ -139,9 +144,30 @@
     margin-bottom: 1.25rem;
     max-width: 24ch;
   }
+  .main-col h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+  .main-col section {
+    margin-bottom: 2rem;
+  }
+  .section-list {
+    padding-left: 1.25rem;
+    margin: 0 0 1.5rem;
+    color: var(--ink-2);
+    max-width: var(--measure);
+  }
+  .section-list li {
+    margin-bottom: 0.5rem;
+  }
+  .section-list li::marker {
+    color: var(--accent);
+  }
   .sidebar {
     position: sticky;
-    top: calc(var(--header-h) + 1rem);
+    /* Sit below both the site header and the fixed breadcrumb bar. */
+    top: calc(var(--header-h) + var(--crumb-h) + 1rem);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;

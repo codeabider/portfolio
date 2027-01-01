@@ -16,12 +16,12 @@ import { caseStudies } from '../src/lib/content';
 // The resume's TECHNICAL SKILLS table (Feb 2026), verbatim: skill, rank, years.
 // Display names only normalise capitalisation (JQuery → jQuery, GIT → Git, …).
 const RESUME_SKILLS: Array<[string, string, string]> = [
-  ['JavaScript, ES6', 'Advanced', '9+ years'],
-  ['HTML5, CSS3, SCSS', 'Advanced', '9+ years'],
-  ['Responsive Web Design & Web Accessibility', 'Advanced', '9+ years'],
+  ['JavaScript, ES6', 'Advanced', '10+ years'],
+  ['HTML5, CSS3, SCSS', 'Advanced', '10+ years'],
+  ['Responsive Web Design & Web Accessibility', 'Advanced', '10+ years'],
   ['Angular, TypeScript, RxJS', 'Advanced', '6+ years'],
   ['ReactJS', 'Proficient', '2+ years'],
-  ['Svelte, SvelteKit (SSR)', 'Intermediate', '1 year'],
+  ['Svelte, SvelteKit (SSR)', 'Intermediate', '2 years'],
   ['jQuery', 'Intermediate', '1+ years'],
   ['NgRx, Redux', 'Proficient', '3+ years'],
   ['Jasmine / Jest', 'Proficient', '6+ years'],
@@ -51,10 +51,10 @@ describe('skill trail content', () => {
   it('tells four roles, oldest first, each linked to an existing case study', () => {
     expect(trailChapters.map((c) => c.id)).toEqual(['cognizant', 'globant', 'nagarro', 'ubs']);
     expect(trailChapters.map((c) => c.timeframe)).toEqual([
-      'Feb 2016 – May 2018',
-      'May 2018 – May 2022',
-      'Jun 2022 – Jul 2025',
-      'Aug 2025 – Present'
+      'Feb 2016 - May 2018',
+      'May 2018 - May 2022',
+      'Jun 2022 - Jul 2025',
+      'Aug 2025 - Present'
     ]);
     expect(trailChapters.map((c) => c.role)).toEqual([
       'Programmer Analyst',
@@ -94,9 +94,9 @@ describe('skill trail content', () => {
 
   it('carries the three owner-supplied personal tags', () => {
     expect(trailHero.player.offClock.map((t) => t.label)).toEqual([
-      'Weekend cyclist',
-      'PS5 gamer',
-      'Kobo reader'
+      'Casual cyclist',
+      'Console gamer',
+      'Fiction aficionado'
     ]);
     expect(trailHero.title).toContain('10+ years');
     expect(trailHero.player.level).toBe('LV 10+');
@@ -125,20 +125,10 @@ describe('skill trail content', () => {
     expect(RANK_LEVEL).toEqual({ Beginner: 1, Intermediate: 2, Proficient: 3, Advanced: 4 });
   });
 
-  it('finish line reconciles education and every role on the route', () => {
-    expect(trailFinish.strengths).toHaveLength(4);
-    expect(trailFinish.route.map((r) => r.years)).toEqual([
-      '2011 – 2015',
-      '2016 – 2018',
-      '2018 – 2022',
-      '2022 – 2025',
-      '2025 – now'
-    ]);
-    expect(trailFinish.route[0].title).toBe('B.E. Computer Science');
-    expect(trailFinish.route[0].org).toContain('Rishiraj Institute of Technology');
-    expect(trailFinish.route[0].org).toContain('Indore');
-    expect(trailFinish.also).toContain('Svelte & SvelteKit webinar');
-    expect(trailFinish.also).toContain('UINXT 2021');
+  it('finish line stays slim and links back to the start', () => {
+    expect(trailFinish.kicker).toBe('Finish line · and the road ahead');
+    expect(trailFinish.title).toBe('Ten years in, still mid-ride.');
+    expect(trailFinish.lead).not.toMatch(/—/);
     expect(trailFinish.backToStart).toBe('Back to the start');
   });
 

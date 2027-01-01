@@ -18,13 +18,45 @@
   // Timeline of the ride, in viewport heights: a hold zone per stop (the stop
   // is centred and still so it can be read) separated by a linear pan. The
   // skill-tree checkpoint gets the longest hold.
-  const HOLDS = [0.35, 0.42, 0.42, 0.9, 0.42, 0.42, 0.5];
+  const HOLDS = [0.35, 0.42, 0.42, 0.42, 0.42, 0.9, 0.5];
   const TRANSITION = 0.8;
   const timeline = buildTimeline(HOLDS, TRANSITION);
   const lastStop = trailStops.length - 1;
-  const earlyChapters = trailChapters.slice(0, 2);
-  const lateChapters = trailChapters.slice(2);
+  const totalYears = trailChapters.reduce((sum, c) => sum + (c.years ?? 0), 0);
 
+  // Total years a skill has by the end of a given chapter (used for ordering).
+  function skillTotalYears(skill: string, upToChapter: number): number {
+    return trailChapters
+      .slice(0, upToChapter + 1)
+      .reduce((sum, chapter) => sum + (chapter.skills?.includes(skill) ? (chapter.years ?? 0) : 0), 0);
+  }
+
+  // Actual years for display: progressive for normal chapters, but for the
+  // last chapter we freeze the pre-last-org total so the projected (yellow)
+  // bar can show the full last-org duration behind it.
+  function actualYears(skill: string, chapterIndex: number, x: number): number {
+    if (chapterIndex === trailChapters.length - 1) {
+      return skillTotalYears(skill, chapterIndex - 1);
+    }
+    return skillYears(skill, chapterIndex, x);
+  }
+
+  // Years a skill has accumulated up to the current scroll position.
+  // Common skills carry their previous-org years and only grow during orgs
+  // where they are used; newly acquired skills start at 0 in their org.
+  function skillYears(skill: string, upToChapter: number, x: number): number {
+    let years = 0;
+    for (let i = 0; i <= upToChapter; i++) {
+      const chapter = trailChapters[i];
+      if (!chapter?.skills?.includes(skill)) continue;
+      const start = i + 1;
+      const end = i + 2;
+      const duration = chapter.years ?? 0;
+      if (x >= end) years += duration;
+      else if (x > start) years += duration * (x - start);
+    }
+    return years;
+  }
   // Ride mode is opt-in from JS: the default CSS is the stacked story (mobile,
   // no-JS, reduced motion). `ride` switches on the pinned horizontal stage.
   let trail: HTMLDivElement | undefined = $state();
@@ -32,10 +64,11 @@
   let track: HTMLDivElement | undefined = $state();
   let ride = $state(false);
   let current = $state(0);
+  let yearLabel = $state(2016);
 
   // Non-reactive controller state (shared with goTo / anchor + focus handlers).
   let docTop = 0;
-  let xNow = 0;
+  let xNow = $state(0);
   let suppressFocusRescue = false;
 
   function headingId(index: number): string {
@@ -62,10 +95,13 @@
   }
 
   onMount(() => {
+    document.body.classList.add('skills-route');
     const node = trail;
     const scene = stage;
     const rail = track;
-    if (!node || !scene || !rail) return;
+    if (!node || !scene || !rail) {
+      return () => document.body.classList.remove('skills-route');
+    }
 
     // Ride mode only where every stop is measured to fit the pinned stage
     // (checked at 1024×768, 1280×720, 1366×768 and 1440×900) and motion is allowed.
@@ -98,6 +134,17 @@
       scene.style.setProperty('--night', clamp((x - 4.9) / 1.0, 0, 1).toFixed(3));
       const index = Math.round(x);
       if (index !== current) current = index;
+
+      // Year counter: slide centres are at x=1,2,3,4,5.
+      // Year at each slide centre: 2016, 2018, 2022, 2025, 2027.
+      let yr = 2016;
+      if (x <= 1) yr = 2016;
+      else if (x <= 2) yr = 2016 + 2 * (x - 1);
+      else if (x <= 3) yr = 2018 + 4 * (x - 2);
+      else if (x <= 4) yr = 2022 + 3 * (x - 3);
+      else if (x <= 5) yr = 2025 + 2 * (x - 4);
+      else yr = 2027;
+      yearLabel = Math.min(2027, Math.max(2016, Math.round(yr)));
     };
 
     const schedule = () => {
@@ -178,6 +225,7 @@
     void syncMode();
 
     return () => {
+      document.body.classList.remove('skills-route');
       disposed = true;
       if (raf) cancelAnimationFrame(raf);
       node.removeEventListener('click', onAnchorClick);
@@ -195,60 +243,77 @@
 </script>
 
 <Seo
-  title="Skills — Harshdeep Bilaiya"
+  title="Skills, Harshdeep Bilaiya"
   description="Ten years of frontend as a weekend ride: Cognizant, Globant, Nagarro and UBS, with a gamified skill tree built from the resume."
   path="/skills/"
 />
 
-{#snippet chapterSlide(chapter: TrailChapter, stopIndex: number)}
+{#snippet chapterSlide(chapter: TrailChapter, stopIndex: number, chapterIndex: number)}
   <section
     class="slide slide-chapter"
     id={chapter.id}
     data-stop={stopIndex}
     aria-labelledby={`${chapter.id}-h`}
+    style={`--slide: ${stopIndex};`}
   >
     <div class="slide-inner chapter-grid">
       <article class="paper chapter-card">
-        <p class="kicker">
-          Level {chapter.level} · {chapter.timeframe} · {chapter.location}
-        </p>
-        <h2 id={`${chapter.id}-h`} tabindex="-1">{chapter.company}</h2>
-        <p class="role-line">{chapter.role}</p>
-        {#each chapter.story as paragraph, pi (pi)}
-          <p class="story">{paragraph}</p>
-        {/each}
-        <ul class="loot" aria-label="Picked up on this level">
-          {#each chapter.loot as item (item)}
-            <li class="loot-chip">{item}</li>
-          {/each}
-        </ul>
+        {#if chapter.id === 'ubs'}
+          <svg class="org-logo" aria-hidden="true" viewBox="0 0 181 64" style="--svgicon2-col-icon-brand: #e63946; --svgicon2-col-icon-primary: #000000;">
+            <use href={withBase('/images/orgs/ubs-sprite.svg#size-responsive')}></use>
+          </svg>
+        {:else}
+          <img class="org-logo" src={withBase(`/images/orgs/${chapter.id}.svg`)} alt={chapter.company} loading="lazy" />
+        {/if}
+        {#if chapterIndex % 2 === 0}
+          <svg class="card-floaty balloon" viewBox="0 0 60 90" aria-hidden="true">
+            <ellipse cx="30" cy="28" rx="22" ry="26" fill="#ef8a76" stroke="#3b1e45" stroke-width="2.5" />
+            <ellipse cx="24" cy="22" rx="6" ry="8" fill="#fff9ea" opacity="0.35" />
+            <line x1="16" y1="48" x2="22" y2="62" stroke="#3b1e45" stroke-width="1.5" />
+            <line x1="44" y1="48" x2="38" y2="62" stroke="#3b1e45" stroke-width="1.5" />
+            <line x1="24" y1="52" x2="20" y2="62" stroke="#3b1e45" stroke-width="1.5" />
+            <line x1="36" y1="52" x2="40" y2="62" stroke="#3b1e45" stroke-width="1.5" />
+            <rect x="20" y="62" width="20" height="12" rx="3" fill="#f6ce8e" stroke="#3b1e45" stroke-width="2" />
+          </svg>
+        {:else}
+          <svg class="card-floaty kite" viewBox="0 0 60 70" aria-hidden="true">
+            <polygon points="30,4 56,30 30,56 4,30" fill="#7cbf9f" stroke="#3b1e45" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="30" y1="4" x2="30" y2="56" stroke="#fff9ea" stroke-width="2" />
+            <line x1="4" y1="30" x2="56" y2="30" stroke="#fff9ea" stroke-width="2" />
+            <path d="M30 56 Q42 72 52 88" stroke="#e9836c" stroke-width="2" fill="none" stroke-linecap="round" />
+          </svg>
+        {/if}
+        {#if chapter.skills?.length}
+          <ul class="skill-bars" aria-label="Skills accumulated up to this company">
+            {#each [...new Set(trailChapters.slice(0, chapterIndex + 1).flatMap((c) => c.skills ?? []))].sort((a, b) => skillTotalYears(b, chapterIndex) - skillTotalYears(a, chapterIndex)) as skill (skill)}
+              <li class={`skill-bar-row ${!trailChapters.slice(0, chapterIndex).some((c) => c.skills?.includes(skill)) ? 'is-new' : ''}`}>
+                <span class={`skill-name ${!trailChapters.slice(0, chapterIndex).some((c) => c.skills?.includes(skill)) ? 'is-new' : ''}`}>{skill}</span>
+                <span class="xp-bar" aria-hidden="true">
+                  {#if chapterIndex === trailChapters.length - 1 && chapter.skills?.includes(skill)}
+                    <span class="xp-projected" style={`--w: ${Math.max(6, Math.round((skillTotalYears(skill, chapterIndex) / totalYears) * 100))}%`}></span>
+                  {/if}
+                  <span class="xp-fill" style={`--w: ${Math.max(6, Math.round((actualYears(skill, chapterIndex, xNow) / totalYears) * 100))}%`}></span>
+                </span>
+                <span class="skill-count">{actualYears(skill, chapterIndex, xNow).toFixed(1)}/{totalYears}</span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
         <a class="text-link" href={withBase(chapter.caseStudy.href)}>
           {chapter.caseStudy.label} <span aria-hidden="true">→</span>
         </a>
       </article>
-      <aside
-        class="achv-card"
-        aria-label={`Achievement: ${chapter.achievement.value} ${chapter.achievement.caption}`}
-      >
-        <p class="card-label">Achievement unlocked</p>
-        <span class="medallion">
-          <TrailIcon name={chapter.achievement.icon} size={32} />
-        </span>
-        <p class="achv-value">{chapter.achievement.value}</p>
-        <p class="achv-caption">{chapter.achievement.caption}</p>
-        <p class="achv-foot">Level {chapter.level} · {chapter.short}</p>
-      </aside>
     </div>
   </section>
 {/snippet}
 
 <div class={'trail' + (ride ? ' is-ride' : '')} bind:this={trail}>
   <div class="trail-stage" bind:this={stage}>
-    <TrailScene />
+    <TrailScene year={yearLabel} />
 
     <div class="trail-track" bind:this={track}>
       <!-- 01 · Start line -->
-      <section class="slide slide-start" id="start" data-stop="0" aria-labelledby="skills-h">
+      <section class="slide slide-start" id="start" data-stop="0" aria-labelledby="skills-h" style="--slide: 0;">
         <div class="slide-inner start-grid">
           <div class="start-copy">
             <p class="eyebrow">{trailHero.eyebrow}</p>
@@ -262,7 +327,7 @@
             </div>
             <p class="cue" aria-hidden="true">
               <span class="cue-track"><span class="cue-dot"></span></span>
-              <span>{trailHero.cue} — {trailHero.cueHint}</span>
+              <span>{trailHero.cue}, {trailHero.cueHint}</span>
             </p>
           </div>
           <aside class="player-card" aria-label="Player profile">
@@ -287,50 +352,31 @@
         </div>
       </section>
 
-      <!-- 02–03 · Cognizant, Globant -->
-      {#each earlyChapters as chapter, i (chapter.id)}
-        {@render chapterSlide(chapter, i + 1)}
+      <!-- 02–05 · Cognizant, Globant, Nagarro, UBS -->
+      {#each trailChapters as chapter, i (chapter.id)}
+        {@render chapterSlide(chapter, i + 1, i)}
       {/each}
 
-      <!-- 04 · Checkpoint: the skill tree -->
+      <!-- 06 · Checkpoint: the skill tree, after the journey -->
       <section
         class="slide slide-skills"
         id="skill-tree"
-        data-stop="3"
+        data-stop="5"
         aria-labelledby="skill-tree-h"
+        style="--slide: 5;"
       >
         <div class="slide-inner skills-inner">
           <SkillTree />
         </div>
       </section>
 
-      <!-- 05–06 · Nagarro, UBS -->
-      {#each lateChapters as chapter, i (chapter.id)}
-        {@render chapterSlide(chapter, i + 4)}
-      {/each}
-
       <!-- 07 · Finish line -->
-      <section class="slide slide-finish" id="finish" data-stop="6" aria-labelledby="finish-h">
+      <section class="slide slide-finish" id="finish" data-stop="6" aria-labelledby="finish-h" style="--slide: 6;">
         <div class="slide-inner finish-grid">
           <article class="paper finish-card">
             <p class="kicker">{trailFinish.kicker}</p>
             <h2 id="finish-h" tabindex="-1">{trailFinish.title}</h2>
             <p class="story finish-lead">{trailFinish.lead}</p>
-            <ul class="strengths">
-              {#each trailFinish.strengths as strength (strength.title)}
-                <li>
-                  <span class="strength-dot" aria-hidden="true"></span>
-                  <div>
-                    <h3>{strength.title}</h3>
-                    <p>{strength.body}</p>
-                  </div>
-                </li>
-              {/each}
-            </ul>
-            <p class="also">
-              <span class="also-label">{trailFinish.alsoLabel}</span>
-              {trailFinish.also}
-            </p>
             <div class="ctas finish-ctas">
               <a class="btn btn-primary" href={withBase('/experience/')}>Read the full experience</a
               >
@@ -341,31 +387,7 @@
               </a>
             </div>
           </article>
-          <aside class="paper route-card" aria-label={trailFinish.routeLabel}>
-            <p class="card-label">{trailFinish.routeLabel}</p>
-            <ol class="route">
-              {#each trailFinish.route as step (step.years)}
-                <li>
-                  <span class="route-years">{step.years}</span>
-                  <span class="route-body">
-                    <span class="route-title">{step.title}</span>
-                    <span class="route-org">{step.org}</span>
-                  </span>
-                </li>
-              {/each}
-            </ol>
-            <div class="route-offclock">
-              <p class="card-label">{trailHero.player.offClockLabel}</p>
-              <ul class="offclock-inline">
-                {#each trailHero.player.offClock as tag (tag.label)}
-                  <li>
-                    <span class="tag-icon"><TrailIcon name={tag.icon} size={18} /></span>
-                    {tag.label}
-                  </li>
-                {/each}
-              </ul>
-            </div>
-          </aside>
+
         </div>
       </section>
     </div>
@@ -431,6 +453,214 @@
   .chapter-grid,
   .finish-grid {
     gap: 0.9rem;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .chapter-card {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    justify-self: center;
+    padding: clamp(0.85rem, 1.8vh, 1.7rem) clamp(1.2rem, 2vw, 2rem);
+    overflow: visible;
+  }
+  .card-floaty {
+    position: absolute;
+    top: -5rem;
+    left: 50%;
+    width: clamp(4rem, 7vw, 6rem);
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(59, 30, 69, 0.16));
+    pointer-events: none;
+    animation: card-float 6s ease-in-out infinite;
+  }
+  @keyframes card-float {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateX(-50%) translateY(-8px) rotate(6deg);
+    }
+  }
+  .org-logo {
+    height: clamp(2rem, 4vh, 3rem);
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+  }
+  .skill-bars {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+    width: min(46rem, 100%);
+  }
+  .skill-bar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem 2.2rem;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .skill-name {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
+
+  .skill-bar-row.is-new .skill-name,
+  .skill-bar-row.is-new .skill-count {
+    color: var(--accent-2);
+    font-style: italic;
+    font-weight: 600;
+  }
+  .skill-bar-row.is-new .xp-fill {
+    background: var(--accent-2);
+  }
+  .skill-bar-row.is-new .xp-bar {
+    background: color-mix(in srgb, var(--accent-2) 18%, var(--surface));
+  }
+
+  .xp-projected {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pastel-butter);
+    z-index: 0;
+  }
+  .xp-bar {
+    position: relative;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    overflow: hidden;
+  }
+  .xp-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    height: 100%;
+    width: var(--w, 0%);
+    border-radius: 999px;
+    background: var(--accent);
+    z-index: 1;
+  }
+  .skill-count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .chapter-card {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    justify-self: center;
+    padding: clamp(0.85rem, 1.8vh, 1.7rem) clamp(1.2rem, 2vw, 2rem);
+    overflow: visible;
+  }
+  .card-floaty {
+    position: absolute;
+    top: -5rem;
+    left: 50%;
+    width: clamp(4rem, 7vw, 6rem);
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(59, 30, 69, 0.16));
+    pointer-events: none;
+    animation: card-float 6s ease-in-out infinite;
+  }
+  @keyframes card-float {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateX(-50%) translateY(-8px) rotate(6deg);
+    }
+  }
+  .org-logo {
+    height: clamp(2rem, 4vh, 3rem);
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+  }
+  .skill-bars {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+    width: min(46rem, 100%);
+  }
+  .skill-bar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem 2.2rem;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .skill-name {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
+
+  .skill-bar-row.is-new .skill-name,
+  .skill-bar-row.is-new .skill-count {
+    color: var(--accent-2);
+    font-style: italic;
+    font-weight: 600;
+  }
+  .skill-bar-row.is-new .xp-fill {
+    background: var(--accent-2);
+  }
+  .skill-bar-row.is-new .xp-bar {
+    background: color-mix(in srgb, var(--accent-2) 18%, var(--surface));
+  }
+
+  .xp-projected {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pastel-butter);
+    z-index: 0;
+  }
+  .xp-bar {
+    position: relative;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    overflow: hidden;
+  }
+  .xp-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    height: 100%;
+    width: var(--w, 0%);
+    border-radius: 999px;
+    background: var(--accent);
+    z-index: 1;
+  }
+  .skill-count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
   }
 
   .paper {
@@ -639,6 +869,7 @@
     color: var(--ink-2);
   }
   .text-link {
+    margin-top: 1rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -668,27 +899,6 @@
     box-shadow: var(--shadow);
     overflow: hidden;
     min-width: 0;
-  }
-  #globant .achv-card {
-    background: linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--pastel-lilac) 66%, var(--surface)),
-      color-mix(in srgb, var(--pastel-sky) 58%, var(--surface))
-    );
-  }
-  #nagarro .achv-card {
-    background: linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--pastel-mint) 66%, var(--surface)),
-      color-mix(in srgb, var(--pastel-butter) 55%, var(--surface))
-    );
-  }
-  #ubs .achv-card {
-    background: linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--pastel-sky) 64%, var(--surface)),
-      color-mix(in srgb, var(--pastel-lilac) 58%, var(--surface))
-    );
   }
   .achv-card .card-label {
     color: var(--ink-2);
@@ -780,12 +990,6 @@
     margin-top: 0.42rem;
     border-radius: 50%;
     background: var(--coral-pop);
-  }
-  .strengths h3 {
-    font-size: 0.98rem;
-    letter-spacing: -0.012em;
-    margin: 0 0 0.05rem;
-    line-height: 1.22;
   }
   .strengths p {
     font-size: 0.84rem;
@@ -931,14 +1135,16 @@
       align-items: center;
     }
     .chapter-grid {
-      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+      grid-template-columns: 1fr;
       gap: clamp(1rem, 2vw, 1.6rem);
       align-items: center;
+      justify-items: center;
     }
     .finish-grid {
-      grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.66fr);
+      grid-template-columns: 1fr;
       gap: clamp(1rem, 2vw, 1.6rem);
-      align-items: stretch;
+      align-items: center;
+      justify-items: center;
     }
     .strengths {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -973,17 +1179,21 @@
     height: 100%;
     /* Bottom padding clears the road, the cyclist and the sky above them, so
        no card can cover the rider at any supported viewport height. */
-    padding: calc(var(--header-h) + 14px) var(--trail-gutter)
+    padding: calc(var(--header-h) + 100px) var(--trail-gutter)
       calc(var(--trail-road-h) * 0.3 + 15vh + 12px);
     display: flex;
     align-items: center;
+    justify-content: center;
+    transform-origin: center center;
+    transform: scale(clamp(0.55, 1 - 0.45 * abs(var(--x, 0) - var(--slide, 0)), 1.25));
   }
   .trail.is-ride .slide-inner {
     width: min(1120px, 100%);
     max-height: 100%;
+    margin-inline: auto;
   }
   .trail.is-ride .slide-start {
-    padding-top: calc(var(--header-h) + 14px);
+    padding-top: calc(var(--header-h) + 100px);
   }
   .trail.is-ride .start-copy h1 {
     font-size: clamp(2.2rem, 4.1vw, 3.8rem);

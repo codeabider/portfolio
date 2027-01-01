@@ -12,20 +12,27 @@
   // The gamified chart on the Skills tab: every skill from the resume's
   // TECHNICAL SKILLS table as a leaf on one of four branches, with rank pips
   // (1–4) and a years bar. Rank chips filter the tree; the live region
-  // announces the result. No chart library — just HTML/CSS, readable without
+  // announces the result. No chart library: just HTML/CSS, readable without
   // JavaScript (all 12 skills are rendered in the prerendered HTML).
 
   type Filter = SkillRank | 'All';
   const ALL = 'All' as const;
 
-  const allSkills = skillBranches.flatMap((branch) => branch.skills);
+  // Skills are ordered by rating (years) within each card, highest first.
+  const sortedBranches = skillBranches.map((branch) => ({
+    ...branch,
+    skills: [...branch.skills].sort(
+      (a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank] || b.yearsValue - a.yearsValue
+    )
+  }));
+  const allSkills = sortedBranches.flatMap((branch) => branch.skills);
   const totalSkills = allSkills.length;
   const rankCount = (rank: SkillRank) => allSkills.filter((skill) => skill.rank === rank).length;
 
   let active = $state<Filter>(ALL);
 
   const visibleBranches = $derived(
-    skillBranches
+    sortedBranches
       .map((branch) => ({
         ...branch,
         skills:
@@ -363,15 +370,7 @@
     --tier: var(--accent);
     overflow: hidden;
   }
-  .leaf.rank-proficient {
-    --tier: var(--accent-2);
-  }
-  .leaf.rank-intermediate {
-    --tier: var(--coral);
-  }
-  .leaf.rank-beginner {
-    --tier: var(--warn);
-  }
+
   .leaf-row {
     display: flex;
     align-items: center;

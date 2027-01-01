@@ -75,7 +75,6 @@
               height={preview.height}
               aria-label={preview.alt}
             >
-              <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
               <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />
             </video>
           {:else}

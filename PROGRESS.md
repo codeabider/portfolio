@@ -1225,9 +1225,8 @@ commit. Baseline before edits: `npm run check` 0/0, `npm run test` 32 passed,
 - Footer restoration fix: `body.skills-route` class toggled on mount/unmount.
 - Verification on HEAD: `npm run check` 0 errors/0 warnings, `npm test` 32/32,
   `npm run lint` 0, `npm run build` + BASE_PATH build green.
-- Resume PDF privacy decision pending owner: published `/resume.pdf` is currently
-  byte-identical to the source resume (includes phone number). Owner will replace
-  the file; download link stays unchanged.
+- Resume PDF privacy resolved: `static/resume.pdf` is the sanitized PDF (no phone
+  number); download link stays `/resume.pdf`.
 
 ## Concern-addressing pass (2027-01-01)
 

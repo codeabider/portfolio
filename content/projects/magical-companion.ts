@@ -140,5 +140,6 @@ The project README lists 78 backend tests and 30 frontend tests.`,
   ],
   disclaimer:
     'Built as a learning experiment with OpenCode and local AI models.',
+  previewVideo: true,
   related: ['ai-agent-tutorial', 'local-ai-observer', 'magic-wand']
 } satisfies Project;

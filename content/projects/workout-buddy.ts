@@ -117,5 +117,6 @@ Sessions persist in localStorage. A trainer persona with a history-aware dossier
   ],
   disclaimer:
     'Built as a learning experiment with OpenCode and local AI models.',
+  previewVideo: true,
   related: ['workout-tracker', 'local-ai-observer', 'magical-companion']
 } satisfies Project;

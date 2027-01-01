@@ -1,8 +1,7 @@
 # Project preview clips
 
-Drop short muted screen recordings here and they can replace the still preview
-image on project cards (see the commented `TODO(video previews)` block in
-`src/lib/components/ProjectCard.svelte`).
+Drop short muted screen recordings here. They replace the still preview image on
+project cards when a matching `<slug>.mp4`/`<slug>.webm` is present.
 
 - Name each clip after the project slug: `<slug>.mp4` (e.g.
   `workout-tracker.mp4`), optionally `<slug>.webm` alongside it.
@@ -12,5 +11,5 @@ image on project cards (see the commented `TODO(video previews)` block in
   the repo, blocks pushes over 100 MB per file, and does not support Git LFS.
 - Example: `ffmpeg -i grab.mov -t 20 -vf scale=1280:-2 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart -pix_fmt yuv420p workout-tracker.mp4`
 - Existing slugs: `ai-agent-tutorial`, `birthday-card`, `local-ai-observer`,
-  `magic-wand`, `magical-companion`, `workout-buddy`,
+  `magic-wand`, `magical-companion`, `visualizer360`, `workout-buddy`,
   `workout-tracker`.

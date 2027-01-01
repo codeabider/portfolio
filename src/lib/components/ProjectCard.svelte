@@ -8,7 +8,12 @@
   const extra = $derived(project.tags.length - visibleTags.length);
   const hasPublicLink = $derived(Boolean(project.repoUrl || project.demoUrl));
   const href = $derived(withBase(`/projects/${project.slug}/`));
-  let videoAvailable = $state(true);
+  let prefersReducedMotion = $state(false);
+  $effect(() => {
+    if (typeof window !== 'undefined') {
+      prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+  });
 </script>
 
 <article class="card project-card">
@@ -36,7 +41,7 @@
            and leave the poster image showing for reduced-motion visitors.
       -->
       
-      {#if videoAvailable}
+      {#if project.previewVideo && !prefersReducedMotion}
         <video
           class="preview-video"
           autoplay
@@ -48,7 +53,6 @@
           width={preview.width}
           height={preview.height}
           aria-label={preview.alt}
-          onerror={() => (videoAvailable = false)}
         >
           <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
           <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />

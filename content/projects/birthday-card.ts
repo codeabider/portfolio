@@ -106,5 +106,6 @@ Scenes cover the greeting, sky, solar system, choices, gifts and final scene, wi
     'A query-string persona plus static hosting is enough for a surprising amount of personalisation.',
     'Restore state is a feature users notice immediately when it is missing.'
   ],
+  previewVideo: true,
   related: ['workout-tracker', 'workout-buddy']
 } satisfies Project;

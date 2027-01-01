@@ -127,7 +127,7 @@ describe('skill trail content', () => {
   it('finish line stays slim and links back to the start', () => {
     expect(trailFinish.kicker).toBe('Finish line · and the road ahead');
     expect(trailFinish.title).toBe('Ten years in, still mid-ride.');
-    expect(trailFinish.lead).not.toMatch(/, /);
+    expect(trailFinish.lead).not.toMatch(/—/);
     expect(trailFinish.backToStart).toBe('Back to the start');
   });
 

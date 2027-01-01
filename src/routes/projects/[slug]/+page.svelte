@@ -13,7 +13,12 @@
   let { data }: { data: PageData } = $props();
   const project = $derived(data.project);
   let lightboxIndex: number | null = $state(null);
-  let videoAvailable = $state(true);
+  let prefersReducedMotion = $state(false);
+  $effect(() => {
+    if (typeof window !== 'undefined') {
+      prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+  });
 
   // Client-side navigation between slugs reuses this component; reset
   // transient UI state so a stale lightbox index never leaks across pages.
@@ -57,7 +62,7 @@
             ? `Open preview gallery (image 1 of ${project.gallery.length})`
             : `Enlarge preview: ${preview.alt}`}
         >
-          {#if videoAvailable}
+          {#if project.previewVideo && !prefersReducedMotion}
             <video
               class="preview-video"
               autoplay
@@ -69,7 +74,6 @@
               width={preview.width}
               height={preview.height}
               aria-label={preview.alt}
-              onerror={() => (videoAvailable = false)}
             >
               <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
               <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />
@@ -240,7 +244,7 @@
   index={lightboxIndex}
   onClose={() => (lightboxIndex = null)}
   onNavigate={(i) => (lightboxIndex = i)}
-  videoSrc={videoAvailable ? withBase(`/videos/projects/${project.slug}.mp4`) : null}
+  videoSrc={project.previewVideo && !prefersReducedMotion ? withBase(`/videos/projects/${project.slug}.mp4`) : null}
 />
 
 <style>

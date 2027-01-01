@@ -29,12 +29,12 @@ export default {
       height: 750,
       kind: 'illustration',
       alt: 'Illustrative preview of Visualizer360: a 360-degree car silhouette with orbit controls and loading progress.',
-      caption: 'Preview for the archived car visualise.'
+      caption: 'Preview for the archived car visualiser.'
     }
   ],
   body: `Visualizer360 is a 360° car visualiser built with Three.js, React 16 and react-three-fiber. It renders an interactive model that can be orbited, with attention to cross-browser performance and load times.
 
-The project grew out of the same 3D interest that later fed the wand scene in Magical Companion and the text experiment in Thank You Note: Three.js. It is an early, archived experiment kept here as a record of the 3D work that started at Globant.`,
+The project grew out of the same 3D interest that later fed the wand scene in Magical Companion. It is an early, archived experiment kept here as a record of the 3D work that started at Globant.`,
   features: [
     'Interactive 360° car model rendered with Three.js',
     'React 16 UI with react-three-fiber integration',
@@ -83,5 +83,6 @@ The project grew out of the same 3D interest that later fed the wand scene in Ma
   lessons: [
     'Small 3D experiments compound: the same interest later fed production visualisers and the wand scene.'
   ],
+  previewVideo: true,
   related: ['magical-companion']
 } satisfies Project;

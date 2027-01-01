@@ -73,6 +73,8 @@ export interface Project {
   needsReview?: boolean;
   /** Honest framing note for learning/experimental projects. */
   disclaimer?: string;
+  /** Whether a preview video clip exists under static/videos/projects/. */
+  previewVideo?: boolean;
   /** Measured results for AI/evaluated projects. */
   evaluation?: EvalMetric[];
   /** Commands to run the project locally. */

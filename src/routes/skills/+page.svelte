@@ -534,7 +534,7 @@
     width: var(--w);
     height: 100%;
     border-radius: 999px;
-    background: var(--pastel-butter);
+    background: var(--pastel-sky);
     z-index: 0;
   }
   .xp-bar {
@@ -637,7 +637,7 @@
     width: var(--w);
     height: 100%;
     border-radius: 999px;
-    background: var(--pastel-butter);
+    background: var(--pastel-sky);
     z-index: 0;
   }
   .xp-bar {

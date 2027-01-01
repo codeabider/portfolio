@@ -10,7 +10,8 @@ export default {
   status: 'Live · interactive experience',
   timeframe: 'Dec 2026',
   role: 'Sole developer',
-  featured: true,
+  featured: false,
+  order: 0,
   categories: ['Frontend'],
   repoUrl: 'https://github.com/codeabider/birthday-card',
   demoUrl: 'https://codeabider.github.io/birthday-card/',
@@ -105,5 +106,5 @@ Scenes cover the greeting, sky, solar system, choices, gifts and final scene, wi
     'A query-string persona plus static hosting is enough for a surprising amount of personalisation.',
     'Restore state is a feature users notice immediately when it is missing.'
   ],
-  related: ['thank-you-note-threejs', 'workout-tracker', 'workout-buddy']
+  related: ['workout-tracker', 'workout-buddy']
 } satisfies Project;

@@ -4,7 +4,7 @@ export default {
   slug: 'cognizant-accessibility-component-library',
   company: 'Cognizant Technology Solutions',
   role: 'Programmer Analyst',
-  timeframe: 'Feb 2016 – May 2018',
+  timeframe: 'Feb 2016 - May 2018',
   startSort: '2016-02',
   location: 'Pune, India',
   summary:

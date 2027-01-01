@@ -93,7 +93,7 @@ export const profile: Profile = {
     {
       school: 'Rishiraj Institute of Technology (LNCTS, Rajiv Gandhi Proudyogiki Vishwavidyalaya), Indore',
       degree: 'Bachelor of Engineering (Computer Science)',
-      timeframe: 'Sept 2011 – July 2015'
+      timeframe: 'Sept 2011 - July 2015'
     }
   ]
 };

@@ -11,6 +11,7 @@ export default {
   timeframe: 'Dec 2026',
   role: 'Sole developer / author',
   featured: false,
+  order: 0,
   categories: ['AI Enabled', 'RAG', 'Experiments'],
   repoUrl: null,
   demoUrl: null,

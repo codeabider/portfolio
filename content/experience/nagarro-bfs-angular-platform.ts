@@ -5,7 +5,7 @@ export default {
   company: 'Nagarro Enterprise',
   companyNote: 'Client: a large South African banking & financial services client (anonymised).',
   role: 'Staff Engineer',
-  timeframe: 'Jun 2022 – Jul 2025',
+  timeframe: 'Jun 2022 - Jul 2025',
   startSort: '2022-06',
   location: 'Pune, India (Remote)',
   summary:

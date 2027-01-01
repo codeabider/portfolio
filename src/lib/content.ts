@@ -31,8 +31,12 @@ function checkUnique<T extends { slug: string }>(items: T[], kind: string): T[] 
   return items;
 }
 
-export const projects: Project[] = checkUnique(extract<Project>(projectModules, 'project'), 'project').sort(
-  (a, b) => Number(b.featured) - Number(a.featured) || a.title.localeCompare(b.title)
+export const projects: Project[] = checkUnique(
+  extract<Project>(projectModules, 'project'),
+  'project'
+).sort(
+  (a, b) =>
+    Number(b.featured) - Number(a.featured) || a.order - b.order || a.title.localeCompare(b.title)
 );
 
 export const caseStudies: CaseStudy[] = checkUnique(

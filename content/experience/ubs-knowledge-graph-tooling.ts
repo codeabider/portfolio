@@ -4,7 +4,7 @@ export default {
   slug: 'ubs-knowledge-graph-tooling',
   company: 'UBS Business Solutions',
   role: 'Associate Director (Tech Engineer)',
-  timeframe: 'Aug 2025 – Present',
+  timeframe: 'Aug 2025 - Present',
   startSort: '2025-08',
   location: 'Pune, India',
   summary:

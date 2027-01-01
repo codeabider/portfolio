@@ -13,7 +13,7 @@ describe('projects', () => {
     expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
     for (const slug of [
       'magical-companion', 'local-ai-observer', 'workout-buddy', 'magic-wand',
-      'ai-agent-tutorial', 'workout-tracker', 'birthday-card', 'thank-you-note-threejs'
+      'ai-agent-tutorial', 'workout-tracker', 'birthday-card', 'visualizer360'
     ]) {
       expect(getProject(slug), slug).toBeDefined();
     }
@@ -46,7 +46,7 @@ describe('projects', () => {
     // Home featured gallery: 2 frontend-forward (workout-tracker, birthday-card)
     // + 2 applied-AI (magical-companion, local-ai-observer).
     expect(featured).toHaveLength(4);
-    for (const slug of ['local-ai-observer', 'magical-companion', 'workout-tracker', 'birthday-card']) {
+    for (const slug of ['magical-companion', 'visualizer360', 'workout-buddy', 'workout-tracker']) {
       expect(featured).toContain(slug);
     }
   });

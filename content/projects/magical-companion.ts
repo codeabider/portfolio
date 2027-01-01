@@ -9,8 +9,9 @@ export default {
   kind: 'Personal project',
   status: 'Local prototype · tested locally',
   timeframe: 'Dec 2026',
-  role: 'Sole developer',
+  role: 'Developed with Opencode',
   featured: true,
+  order: 2,
   categories: ['AI Enabled', 'RAG', 'Frontend', '3D', 'Experiments'],
   repoUrl: null,
   demoUrl: null,
@@ -35,7 +36,7 @@ export default {
 
 The motivation was practical, not novelty: a private RAG assistant over books I own, with a voice interface that only listens for a wake phrase and never sends anything to a cloud model. The project grew from a chat prototype into a single-screen stage with a spellbook, memory drawer, voice settings and 21 spells with their own choreography and dummy reactions.
 
-Retrieval quality was measured, not assumed. The eval harness runs 70 domain questions and 20 general questions through the real chat backend (not a mocked pipeline), scoring good answers before and after each retrieval change. A two-mode answering fix (book-grounded vs general knowledge) plus BM25 keyword hits alongside vector search moved Harry Potter good answers from **32/70 to 45/70**; generic questions reached 15/19 attempted after the fix. The remaining misses — chronology-dependent answers and corpus-sparse topics — are recorded in Challenges instead of being hand-waved away.
+Retrieval quality was measured, not assumed. The eval harness runs 70 domain questions and 20 general questions through the real chat backend (not a mocked pipeline), scoring good answers before and after each retrieval change. A two-mode answering fix (book-grounded vs general knowledge) plus BM25 keyword hits alongside vector search moved Harry Potter good answers from **32/70 to 45/70**; generic questions reached 15/19 attempted after the fix. The remaining misses, chronology-dependent answers and corpus-sparse topics, are recorded in Challenges instead of being hand-waved away.
 
 Scope note: this is retrieval-evaluation practice on a small, clean, single-domain corpus (one book series). It demonstrates measurement method and hybrid retrieval, not production RAG over messy, large or multilingual documents.
 

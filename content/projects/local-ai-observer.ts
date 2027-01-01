@@ -9,8 +9,9 @@ export default {
   kind: 'Personal project',
   status: 'Local app · verified end-to-end',
   timeframe: 'Dec 2026',
-  role: 'Sole developer',
-  featured: true,
+  role: 'Developed with Opencode',
+  featured: false,
+  order: 0,
   categories: ['AI Enabled', 'Frontend', 'Experiments'],
   repoUrl: null,
   demoUrl: null,
@@ -23,12 +24,12 @@ export default {
   ],
   gallery: [
     {
-      src: '/images/projects/local-ai-observer/illustration.svg',
-      width: 1200,
-      height: 750,
-      kind: 'illustration',
-      alt: 'Original illustrative preview of Local AI Observer: a camera viewfinder card beside a conversation card with signal motifs.',
-      caption: 'Illustrative preview. Original artwork, not a screenshot.'
+      src: '/images/projects/local-ai-observer/illustration.jpg',
+      width: 3450,
+      height: 1994,
+      kind: 'screenshot',
+      alt: 'Screenshot of Local AI Observer showing the live camera card beside the conversation card.',
+      caption: 'Screenshot captured from the running app on my Mac.'
     }
   ],
   body: `Local AI Observer is a private assistant that combines voice, vision and chat in one local workspace. The frontend shows a live camera card beside a conversation card, with device pickers, English/हिंदी language support, voice on/mute and a fullscreen MJPEG stream (about 12 fps at 960px by default). One AssistantEngine is shared between the WebSocket chat (token streaming plus PCM audio) and a voice CLI.

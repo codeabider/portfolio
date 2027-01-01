@@ -1,6 +1,6 @@
 export const CATEGORIES = ['Frontend', 'AI Enabled', 'RAG', 'Full Stack', 'Experiments', '3D'] as const;
 export type Category = (typeof CATEGORIES)[number];
-export type ProjectKind = 'Personal project' | 'Experiment' | 'Learning project';
+export type ProjectKind = 'Personal project' | 'Experiment' | 'Learning project' | 'Professional';
 export type MediaKind = 'screenshot' | 'illustration';
 
 export interface StackGroup {
@@ -54,6 +54,7 @@ export interface Project {
   timeframe: string;
   role?: string;
   featured: boolean;
+  order: number;
   categories: Category[];
   repoUrl?: string | null;
   demoUrl?: string | null;

@@ -4,7 +4,7 @@ export default {
   slug: 'globant-react-micro-frontends',
   company: 'Globant India Pvt Ltd',
   role: 'Software Designer (Tech Lead)',
-  timeframe: 'May 2018 – May 2022',
+  timeframe: 'May 2018 - May 2022',
   startSort: '2018-05',
   location: 'Pune, India',
   summary:

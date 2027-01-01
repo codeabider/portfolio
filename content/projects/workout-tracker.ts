@@ -11,6 +11,7 @@ export default {
   timeframe: '2026',
   role: 'Sole developer',
   featured: true,
+  order: 3,
   categories: ['Frontend'],
   repoUrl: 'https://github.com/codeabider/workout-tracker',
   demoUrl: 'https://codeabider.github.io/workout-tracker/',
@@ -106,5 +107,5 @@ It covers weekly schedules, per-set logging, body measurements, calendars, progr
     'Local-first changes the trust model: the app must be complete offline, with sync as an enhancement.',
     'One canonical unit internally removes a whole class of rounding bugs.'
   ],
-  related: ['workout-buddy', 'birthday-card', 'thank-you-note-threejs']
+  related: ['workout-buddy', 'birthday-card']
 } satisfies Project;

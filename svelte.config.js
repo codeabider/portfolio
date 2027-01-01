@@ -16,6 +16,12 @@ const config = {
     paths: {
       base: process.env.BASE_PATH || ''
     },
+    prerender: {
+      handleHttpError: ({ path, referrer, message }) => {
+        if (path.startsWith('/videos/projects/')) return;
+        throw new Error(message);
+      }
+    },
     alias: {
       $content: '../content'
     }

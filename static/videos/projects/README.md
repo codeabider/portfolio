@@ -12,5 +12,5 @@ image on project cards (see the commented `TODO(video previews)` block in
   the repo, blocks pushes over 100 MB per file, and does not support Git LFS.
 - Example: `ffmpeg -i grab.mov -t 20 -vf scale=1280:-2 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart -pix_fmt yuv420p workout-tracker.mp4`
 - Existing slugs: `ai-agent-tutorial`, `birthday-card`, `local-ai-observer`,
-  `magic-wand`, `magical-companion`, `thank-you-note-threejs`, `workout-buddy`,
+  `magic-wand`, `magical-companion`, `workout-buddy`,
   `workout-tracker`.

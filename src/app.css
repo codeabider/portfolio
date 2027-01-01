@@ -2,7 +2,7 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/outfit';
 
-/* "Butter & Plum" (Pastel Journey v2) — day is the default; night is opt-in
+/* "Butter & Plum" (Pastel Journey v2), day is the default; night is opt-in
    via <html data-theme="night"> (set in app.html before paint, toggled in the
    header). Every component reads these semantic tokens, never raw colour.
    Palette inspired by a soft butter-cream page, deep plum type/buttons, with
@@ -391,7 +391,7 @@ section.block:first-of-type {
 
 /* Reveal wrapper: a JS-driven, scroll-linked two-way fade target (Reveal.svelte
    sets opacity/transform from the element's viewport position on a shared
-   rAF loop — brighten entering from below, dim leaving above, reversible).
+   rAF loop, brighten entering from below, dim leaving above, reversible).
    The wrapper is visible by default: without JavaScript or with reduced
    motion nothing is ever hidden; only the child cascade below is one-shot.
    Child animations (not transitions) keep card hover timing untouched. */

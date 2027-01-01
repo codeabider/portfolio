@@ -8,6 +8,7 @@
   const extra = $derived(project.tags.length - visibleTags.length);
   const hasPublicLink = $derived(Boolean(project.repoUrl || project.demoUrl));
   const href = $derived(withBase(`/projects/${project.slug}/`));
+  let videoAvailable = $state(true);
 </script>
 
 <article class="card project-card">
@@ -34,35 +35,38 @@
            `window.matchMedia('(prefers-reduced-motion: reduce)').matches`
            and leave the poster image showing for reduced-motion visitors.
       -->
-      <!--
-      <video
-        class="preview-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster={withBase(preview.src)}
-        width={preview.width}
-        height={preview.height}
-        aria-label={preview.alt}
-      >
-        <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
-        <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />
-      </video>
-      -->
-      <img
-        src={withBase(preview.src)}
-        srcset={preview.srcSmall
-          ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w`
-          : undefined}
-        sizes="(max-width: 720px) 100vw, 480px"
-        width={preview.width}
-        height={preview.height}
-        alt={preview.alt}
-        loading="lazy"
-        decoding="async"
-      />
+      
+      {#if videoAvailable}
+        <video
+          class="preview-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={withBase(preview.src)}
+          width={preview.width}
+          height={preview.height}
+          aria-label={preview.alt}
+          onerror={() => (videoAvailable = false)}
+        >
+          <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
+          <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />
+        </video>
+      {:else}
+        <img
+          src={withBase(preview.src)}
+          srcset={preview.srcSmall
+            ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w`
+            : undefined}
+          sizes="(max-width: 720px) 100vw, 480px"
+          width={preview.width}
+          height={preview.height}
+          alt={preview.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      {/if}
     {/if}
   </div>
   <div class="body">
@@ -113,14 +117,15 @@
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: var(--bg-2);
+    background: #000;
     flex: none;
   }
   .preview img,
   .preview :global(video) {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #000;
     transition: transform var(--dur-2) var(--ease-out);
   }
   .project-card:hover .preview img {

@@ -7,12 +7,10 @@
   import { withBase } from '$lib/paths';
 
   // Frontend-forward first, then applied AI: the positioning, in order.
-  const featuredOrder = [
-    'workout-tracker',
-    'birthday-card',
-    'magical-companion',
-    'local-ai-observer'
-  ];
+  const featuredOrder = projects
+    .filter((p) => p.featured)
+    .sort((a, b) => a.order - b.order)
+    .map((p) => p.slug);
   const featured = featuredOrder
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p && p.featured));
@@ -78,8 +76,9 @@
     <div class="col">
       <p class="more work-more">
         <a class="btn" href={withBase('/projects/')}>Browse all {projects.length} projects</a>
-        <a class="btn" href={withBase('/projects/?category=OpenCode')}>OpenCode experiments</a>
+        <a class="btn" href={withBase('/projects/?category=AI+Enabled')}>AI Enabled</a>
         <a class="btn" href={withBase('/projects/?category=RAG')}>RAG</a>
+        <a class="btn" href={withBase('/projects/?category=3D')}>3D</a>
       </p>
     </div>
   </section>
@@ -105,7 +104,7 @@
       <p class="eyebrow">04 · More</p>
       <h2 id="more-h">More on the site</h2>
       <p class="lead">
-        Skills, writing, about and the resume hub — the supporting pages, in one place.
+        Skills, writing, about and the resume hub, the supporting pages, in one place.
       </p>
       <ul class="more-links">
         <li><a class="btn" href={withBase('/skills/')}>Skill trail →</a></li>

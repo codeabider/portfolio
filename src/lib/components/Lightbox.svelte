@@ -7,8 +7,9 @@
     index: number | null;
     onClose: () => void;
     onNavigate: (index: number) => void;
+    videoSrc?: string | null;
   }
-  let { items, index, onClose, onNavigate }: Props = $props();
+  let { items, index, onClose, onNavigate, videoSrc = null }: Props = $props();
   let dialog: HTMLDivElement | undefined = $state();
   let previousFocus: HTMLElement | null = null;
 
@@ -146,14 +147,28 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
-      <img
-        src={withBase(current.src)}
-        srcset={current.srcSmall ? `${withBase(current.srcSmall)} ${current.srcSmallWidth ?? 720}w, ${withBase(current.src)} ${current.width}w` : undefined}
-        sizes="100vw"
-        width={current.width}
-        height={current.height}
-        alt={current.alt}
-      />
+      {#if videoSrc && index === 0}
+        <video
+          src={videoSrc}
+          poster={withBase(current.src)}
+          controls
+          autoplay
+          muted
+          playsinline
+          width={current.width}
+          height={current.height}
+          aria-label={current.alt}
+        ></video>
+      {:else}
+        <img
+          src={withBase(current.src)}
+          srcset={current.srcSmall ? `${withBase(current.srcSmall)} ${current.srcSmallWidth ?? 720}w, ${withBase(current.src)} ${current.width}w` : undefined}
+          sizes="100vw"
+          width={current.width}
+          height={current.height}
+          alt={current.alt}
+        />
+      {/if}
       <p class="caption">{current.caption}</p>
     </div>
   </div>
@@ -227,13 +242,15 @@
   .nav-btn:focus-visible {
     border-radius: 50%;
   }
-  .dialog img {
+  .dialog img,
+  .dialog video {
     display: block;
     width: 100%;
     height: auto;
     max-height: min(82vh, calc(100dvh - 10rem));
     object-fit: contain;
-    background: var(--bg-2);
+    background: #000;
+    margin-inline: auto;
   }
   .caption {
     margin: 0;

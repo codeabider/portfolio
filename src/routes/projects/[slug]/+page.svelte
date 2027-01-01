@@ -13,6 +13,7 @@
   let { data }: { data: PageData } = $props();
   const project = $derived(data.project);
   let lightboxIndex: number | null = $state(null);
+  let videoAvailable = $state(true);
 
   // Client-side navigation between slugs reuses this component; reset
   // transient UI state so a stale lightbox index never leaks across pages.
@@ -56,14 +57,35 @@
             ? `Open preview gallery (image 1 of ${project.gallery.length})`
             : `Enlarge preview: ${preview.alt}`}
         >
-          <img
-            src={withBase(preview.src)}
-            srcset={preview.srcSmall ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w` : undefined}
-            sizes="(max-width: 720px) 100vw, 900px"
-            width={preview.width}
-            height={preview.height}
-            alt={preview.alt}
-          />
+          {#if videoAvailable}
+            <video
+              class="preview-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster={withBase(preview.src)}
+              width={preview.width}
+              height={preview.height}
+              aria-label={preview.alt}
+              onerror={() => (videoAvailable = false)}
+            >
+              <source src={withBase(`/videos/projects/${project.slug}.webm`)} type="video/webm" />
+              <source src={withBase(`/videos/projects/${project.slug}.mp4`)} type="video/mp4" />
+            </video>
+          {:else}
+            <img
+              src={withBase(preview.src)}
+              srcset={preview.srcSmall ? `${withBase(preview.srcSmall)} ${preview.srcSmallWidth ?? 720}w, ${withBase(preview.src)} ${preview.width}w` : undefined}
+              sizes="(max-width: 720px) 100vw, 900px"
+              width={preview.width}
+              height={preview.height}
+              alt={preview.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          {/if}
           <span class="zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
             Enlarge
@@ -218,6 +240,7 @@
   index={lightboxIndex}
   onClose={() => (lightboxIndex = null)}
   onNavigate={(i) => (lightboxIndex = i)}
+  videoSrc={videoAvailable ? withBase(`/videos/projects/${project.slug}.mp4`) : null}
 />
 
 <style>
@@ -284,7 +307,7 @@
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     overflow: hidden;
-    background: var(--bg-2);
+    background: #000;
     cursor: zoom-in;
     transition:
       border-color var(--dur-2) var(--ease-out),
@@ -302,6 +325,14 @@
     width: 100%;
     height: auto;
     transition: transform var(--dur-3) var(--ease-out);
+  }
+  .main-preview .preview-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(82vh, calc(100dvh - 10rem));
+    object-fit: contain;
+    background: #000;
   }
   .main-preview:hover img {
     transform: scale(1.015);

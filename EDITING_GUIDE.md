@@ -1,8 +1,8 @@
-# Editing Guide — where copy lives and how to sync resume updates into the UI
+# Editing Guide, where copy lives and how to sync resume updates into the UI
 
 This is the practical map for changing **words and facts** on the portfolio,
 with extra detail for the **Skills tab ("The Skill Trail")**. It answers: "the
-resume changed — which files do I touch so the UI matches?"
+resume changed, which files do I touch so the UI matches?"
 
 Companion docs: `CONTENT_GUIDE.md` (project & case-study schema),
 `KNOWLEDGE.md` (architecture and gotchas), `DESIGN.md` (visual system).
@@ -22,10 +22,10 @@ off-the-clock tags. Never add a phone number or a resume file link.
    `content/skills.ts`; see §2 for the other tabs).
 2. If the change touches something the guardrail tests pin (skills table, role
    dates, stop count, percentages…), update the expectation in
-   `tests/skills.test.ts` (or `tests/content.test.ts`) to the new truth — see §6.
+   `tests/skills.test.ts` (or `tests/content.test.ts`) to the new truth, see §6.
 3. If you **added or removed a role**, or **moved the skill-tree checkpoint**,
    also update the structural bits in `src/routes/skills/+page.svelte`
-   (`HOLDS`, the two `slice(...)` lines, the `data-stop` numbers) — see §5.
+   (`HOLDS`, the two `slice(...)` lines, the `data-stop` numbers), see §5.
 4. Run `npm run check && npm run test && npm run lint && npm run build`, then
    look at `/skills/` in the browser at **1440×900** and **1280×720** (plus
    **390×844** for the stacked phone story). See §8.
@@ -35,20 +35,20 @@ production output.
 
 ---
 
-## 2. Where copy lives — whole portfolio
+## 2. Where copy lives, whole portfolio
 
 | Area (route) | Copy source | Also hard-coded in | Guardrail tests |
 | --- | --- | --- | --- |
 | **Skills** (`/skills/`) | **`content/skills.ts`** (almost everything) | a few labels in `src/routes/skills/+page.svelte` and `src/lib/components/SkillTree.svelte` (§4) | `tests/skills.test.ts`, `tests/ride.test.ts` |
-| Home (`/`) | `content/profile.ts` (name, role, headline, positioning, location, highlights, aiFocus) · featured projects from `content/projects/` · GitHub panel from `src/lib/github-activity.ts` (generated — do not hand-edit) | section headings/leads, positioning tag, CTA labels, contact panel copy, and the `featuredOrder` list — all in `src/routes/+page.svelte` | `tests/content.test.ts` |
+| Home (`/`) | `content/profile.ts` (name, role, headline, positioning, location, highlights, aiFocus) · featured projects from `content/projects/` · GitHub panel from `src/lib/github-activity.ts` (generated, do not hand-edit) | section headings/leads, positioning tag, CTA labels, contact panel copy, and the `featuredOrder` list, all in `src/routes/+page.svelte` | `tests/content.test.ts` |
 | Work (`/projects/`) | `content/projects/<slug>.ts` | Subhead copy, filter labels in `src/routes/projects/+page.svelte` | `tests/content.test.ts` |
 | Case study (`/experience/<slug>/`) | `content/experience/<slug>.ts` | draft notice lives in the experience route | `tests/content.test.ts` |
 | Experience (`/experience/`) | `content/experience/*.ts` (cards, order) | Subhead lead and the "Writing & talks" teaser in `src/routes/experience/+page.svelte` | `tests/content.test.ts` |
 | About (`/about/`) | `content/profile.ts` (summary, skillGroups, writing, talks, education) | Subhead title, intro paragraphs, next-step card in `src/routes/about/+page.svelte` | `tests/content.test.ts` |
 | Contact (`/contact/`) | `content/profile.ts` (email, github, linkedin, location) | Subhead lead, card copy in `src/routes/contact/+page.svelte` | `tests/content.test.ts` |
-| Header, nav, footer | — | `nav` array, footer links and footer line in `src/routes/+layout.svelte` | — |
-| Page titles / meta | `<Seo title description path>` at the top of each route | `src/lib/components/Seo.svelte` | — |
-| GitHub activity panel | generated snapshot `src/lib/github-activity.ts` (`npm run refresh:github`; never hand-edit) | — | — |
+| Header, nav, footer |, | `nav` array, footer links and footer line in `src/routes/+layout.svelte` |, |
+| Page titles / meta | `<Seo title description path>` at the top of each route | `src/lib/components/Seo.svelte` |, |
+| GitHub activity panel | generated snapshot `src/lib/github-activity.ts` (`npm run refresh:github`; never hand-edit) |, |, |
 
 ---
 
@@ -65,36 +65,36 @@ to update so the whole portal agrees. "Tests" = expectations to update in
 | **Promotion / title change** | `trailChapters[i].role`, `trailFinish.route[i].title` | `content/experience/<slug>.ts` → `role`; `content/profile.ts` → `highlights[i].title` | role list; route is checked only by years |
 | **Date change at an existing role** | `trailChapters[i].timeframe`, `trailFinish.route[i].years` | `content/experience/<slug>.ts` → `timeframe` and `startSort` (drives newest-first order); `profile.highlights[i].body` if it mentions years | timeframes list; route years list |
 | **Company name change** | `company` (card h2), `short` (achievement foot + `Level 0N · …`), `trailFinish.route[i].org`, `trailStops[i].label` (HUD) | `content/experience/<slug>.ts` → `company`; `profile.highlights[i].company` | companies list |
-| **New skill, or rank / years change** | `skillBranches` → the branch's `skills[]` entry `{ name, rank, years, yearsValue }` | — (counts, chip numbers, pips and bars are computed from the data) | `RESUME_SKILLS` table; rank counts (`5/3/3/1`); leaf count if it is no longer 12 |
+| **New skill, or rank / years change** | `skillBranches` → the branch's `skills[]` entry `{ name, rank, years, yearsValue }` |, (counts, chip numbers, pips and bars are computed from the data) | `RESUME_SKILLS` table; rank counts (`5/3/3/1`); leaf count if it is no longer 12 |
 | **New skill branch** | new entry in `skillBranches` (`id`, `title`, `icon`, `skills`) | new `icon` path in `src/lib/components/TrailIcon.svelte` if no existing icon fits | `skillBranches` length (currently `4`) |
 | **Education change** | `trailFinish.route[0]` | `content/profile.ts` → `education` | route years; the test checks `route[0].title` / `.org` contains the school and city |
 | **Summary / positioning change** | `trailHero.lead` (and `trailHero.title` if the years change), `trailFinish.lead` | `content/profile.ts` → `summary`, `positioning` (Home/About/Contact read these); the `<Seo description>` for `/skills/` is hard-coded in `src/routes/skills/+page.svelte` | hero `title` must contain `10+ years`; `player.level` must stay `LV 10+` until you change the test |
 | **"10+ years" / seniority count changes** | `trailHero.title`, `trailHero.player.level` / `levelNote`, `trailHero.lead`, `trailFinish.title` ("Ten years in…") / `lead`, `skillTreeCopy.rootLevel` | Home section heading "A decade in BFS & enterprise" and Experience/Contact leads (hard-coded), `content/profile.ts` → `headline` / `positioning` | `title` contains `10+ years`; `level` equals `LV 10+` |
 | **Writing / talks / webinar** | `trailFinish.also` (one sentence; update the counts in it) | `content/profile.ts` → `writing`, `talks` (titles + links; About page renders them) | `writing` length ≥ 5; every writing/talk `href` starts with `https://`; `trailFinish.also` must still mention the webinar and UINXT 2021 |
 | **Contact details / location** | `trailHero.player.location`, `trailChapters[i].location` if a role moved | `content/profile.ts` → `location`, `email`, `github`, `linkedin` (header/footer/contact read these) | profile link formats; phone-number guard |
-| **Off-the-clock tags** (the only non-resume copy) | `trailHero.player.offClock` → `[{ label, icon }]`; `icon` must be one of the names in `TrailIcon.svelte` | — (the same array is reused in the finish route card, so edit once) | labels must equal `['Weekend cyclist', 'PS5 gamer', 'Kobo reader']` (update the test if you change them) |
+| **Off-the-clock tags** (the only non-resume copy) | `trailHero.player.offClock` → `[{ label, icon }]`; `icon` must be one of the names in `TrailIcon.svelte` |, (the same array is reused in the finish route card, so edit once) | labels must equal `['Weekend cyclist', 'PS5 gamer', 'Kobo reader']` (update the test if you change them) |
 | **Remove a role or skill** | reverse of adding | remove/mark the case study, highlight, etc. | stop ids/length, chapter lists, counts, `RESUME_SKILLS` |
 
 ---
 
-## 4. Skills tab — field reference (`content/skills.ts`)
+## 4. Skills tab, field reference (`content/skills.ts`)
 
 Search for the exported name; line numbers shift.
 
-### `trailHero` — the Start-line slide
+### `trailHero`, the Start-line slide
 
 | Field | Shows up as |
 | --- | --- |
-| `eyebrow` | small line above the `h1` ("Skills — the scenic route") |
+| `eyebrow` | small line above the `h1` ("Skills, the scenic route") |
 | `title` | the page `h1` (must keep the "10+ years" claim until tests change) |
 | `lead` | paragraph under the `h1` |
-| `cue`, `cueHint` | the "Scroll to ride — or press ↓" line |
+| `cue`, `cueHint` | the "Scroll to ride, or press ↓" line |
 | `skillsCta`, `experienceCta` | the two hero button labels ("Skip to the skill tree" → `#skill-tree`, "Full experience" → `/experience/`) |
 | `player.label` / `name` / `role` / `location` | the "Player one" card |
 | `player.level`, `player.levelNote` | the `LV 10+` badge and the note beside it |
 | `player.offClockLabel`, `player.offClock[]` | "Off the clock" + the three tag rows (icon + label); reused in the finish card |
 
-### `trailChapters[]` — one object per role slide (currently 4)
+### `trailChapters[]`, one object per role slide (currently 4)
 
 Rendered in array order through the chapter snippet in
 `src/routes/skills/+page.svelte`:
@@ -106,7 +106,7 @@ Rendered in array order through the chapter snippet in
 | `company` | the card `h2` |
 | `short` | the achievement footer ("Level 01 · Cognizant") |
 | `role` | the mono role line under the company |
-| `timeframe`, `location` | the kicker line ("Level 01 · Feb 2016 – May 2018 · Pune, India") |
+| `timeframe`, `location` | the kicker line ("Level 01 · Feb 2016 - May 2018 · Pune, India") |
 | `story[]` | the paragraphs (plain strings, no Markdown). Currently 2 per role |
 | `loot[]` | the pill chips under the dashed rule ("Picked up on this level") |
 | `achievement.icon` | medallion icon (`TrailIcon` name: `shield`, `split`, `levelup`, `graph`, …) |
@@ -114,7 +114,7 @@ Rendered in array order through the chapter snippet in
 | `achievement.caption` | the one-line explanation under the big number |
 | `caseStudy.label`, `caseStudy.href` | the link at the bottom of the card ("Read the … case study" → `/experience/<slug>/`); the test requires that case study to exist |
 
-### `skillBranches[]` — the skill tree (currently 4 branches, 12 skills)
+### `skillBranches[]`, the skill tree (currently 4 branches, 12 skills)
 
 `{ id, title, icon, skills: [{ name, rank, years, yearsValue }] }`
 
@@ -130,14 +130,14 @@ Rendered in array order through the chapter snippet in
 - Filter chips (`All ranks`, `Advanced`, `Proficient`, `Intermediate`,
   `Beginner`) are built from `SKILL_RANKS`; the counts next to them and the
   `All ranks` total are computed from the data.
-- `SKILL_YEARS_MAX = 9.5` — raise it if a skill has more than ~9.5 years.
-- `skillTreeCopy` — `kicker` ("Checkpoint · resume, Feb 2026"), `title` (the
+- `SKILL_YEARS_MAX = 9.5`, raise it if a skill has more than ~9.5 years.
+- `skillTreeCopy`, `kicker` ("Checkpoint · resume, Feb 2026"), `title` (the
   slide `h2`), `lead` (the one-liner that currently says "Twelve resume
-  skills…" — update the word "Twelve" if the skill count changes),
+  skills…", update the word "Twelve" if the skill count changes),
   `rootName` / `rootMeta` / `rootLevel` (the root pill), `legend` and `source`
   (bottom line).
 
-### `trailFinish` — the Finish-line slide
+### `trailFinish`, the Finish-line slide
 
 | Field | Shows up as |
 | --- | --- |
@@ -147,7 +147,7 @@ Rendered in array order through the chapter snippet in
 | `alsoLabel`, `also` | the "Also on the resume" sentence (webinar, articles, talk) |
 | `backToStart` | the "Back to the start ↑" link label |
 
-### `trailStops[]` — the seven stops in reading order
+### `trailStops[]`, the seven stops in reading order
 
 `{ id, label }`: `id` **must equal** a slide's HTML id (`start`, a chapter id,
 `skill-tree`, `finish`); `label` is what the HUD prints ("Start line",
@@ -192,12 +192,12 @@ The Skills page assumes a fixed layout in `src/routes/skills/+page.svelte`:
 
    ```ts
    {
-     id: 'acme',                 // unique, url-safe; becomes the slide id + anchor
+     id: 'acme',                // unique, url-safe; becomes the slide id + anchor
      level: '05',
      company: 'Acme Corp',
-     short: 'Acme',              // achievement footer + keep short for the HUD label
+     short: 'Acme',             // achievement footer + keep short for the HUD label
      role: 'Senior Frontend Engineer',
-     timeframe: '2026 – Present',
+     timeframe: '2026 - Present',
      location: 'Pune, India',
      story: ['…', '…'],
      loot: ['…', '…'],
@@ -220,7 +220,7 @@ The Skills page assumes a fixed layout in `src/routes/skills/+page.svelte`:
      stop 3, update the slices, the `#skill-tree` `data-stop`, the late-chapter
      offset and the finish `data-stop` together (see next recipe).
 5. Case study: create `content/experience/<slug>.ts` (see `CONTENT_GUIDE.md`)
-   or point `caseStudy.href` at an existing case study — the guardrail test
+   or point `caseStudy.href` at an existing case study, the guardrail test
    checks that the target exists.
 6. Tests (`tests/skills.test.ts`): stop ids + length, chapter ids / timeframes
    / roles / companies, route years, any new `%` figure.
@@ -242,16 +242,16 @@ For 4 chapters / 7 stops with the checkpoint after chapter 3:
 
 - Add an entry to `skillBranches` (and an icon in `TrailIcon.svelte` if no
   existing one fits). The tree is a wrapping flex row, so 3–4 branches look
-  best; a 5th may wrap at 1024px — check the tree at 1024×768 before shipping.
+  best; a 5th may wrap at 1024px, check the tree at 1024×768 before shipping.
 - Tests: `skillBranches` length (`4`), leaf counts and rank counts.
 
 ---
 
-## 6. Guardrail tests — what fails and why
+## 6. Guardrail tests, what fails and why
 
 `tests/skills.test.ts` deliberately pins the resume facts so copy cannot drift
 by accident. When the resume changes, change the *expectation* to the new
-resume truth — never delete an assertion to get green.
+resume truth, never delete an assertion to get green.
 
 | Test in `tests/skills.test.ts` | What it pins | Update when… |
 | --- | --- | --- |
@@ -288,7 +288,7 @@ was tuned to fit a 1280×720 desktop:
   styles (`.paper`, `.story`, `.finish-card`, `.route li`).
 - **Skill tree**: Frameworks with 4 leaves is the tallest branch; at
   1280×720 the tree has ~14px spare. A 5th leaf, or longer skill names that
-  wrap onto extra lines, can overflow short desktops — move a skill to a
+  wrap onto extra lines, can overflow short desktops, move a skill to a
   branch with room or tighten `.leaves` / `.leaf` clamps in
   `SkillTree.svelte`.
 - **HUD label**: `trailStops[].label` should stay a short company name.
@@ -317,20 +317,20 @@ npm run build        # production build → build/
 
 Then, in the browser (`npm run dev` or `npm run preview`):
 
-1. `/skills/` at **1440×900** — ride through all stops; HUD dot labels and
+1. `/skills/` at **1440×900**, ride through all stops; HUD dot labels and
    `NN / 07`; "Skip to the skill tree"; "Back to the start ↑"; filter the skill
    tree by each rank; click a case-study link.
-2. **1280×720** — every stop fits the stage (no clipped card, no card over the
+2. **1280×720**, every stop fits the stage (no clipped card, no card over the
    cyclist), skill tree legend visible inside its card.
-3. **390×844** — stacked story: scene banner, cards in order, tree as a list.
-4. Toggle the night theme (moon button) — text stays legible.
+3. **390×844**, stacked story: scene banner, cards in order, tree as a list.
+4. Toggle the night theme (moon button), text stays legible.
 5. Check the other tabs you touched (Home / Experience / About / Contact) and
    run the same commands once more.
-6. `git status` / `git diff --stat` — only the files you meant to change; no
+6. `git status` / `git diff --stat`, only the files you meant to change; no
    `resume/` or PDF files staged. The phone number and the PDF must never
    appear in `content/` or `build/`.
 
-If a test fails, read its message — it names the exact list (skills, roles,
+If a test fails, read its message, it names the exact list (skills, roles,
 stops, counts) that no longer matches; update that expectation to the new
 resume fact and re-run.
 
@@ -338,9 +338,9 @@ resume fact and re-run.
 
 ## 9. Related docs
 
-- `CONTENT_GUIDE.md` — full schema for projects and case studies, publishing
+- `CONTENT_GUIDE.md`, full schema for projects and case studies, publishing
   rules, screenshots, verification.
-- `KNOWLEDGE.md` — architecture, the Skills-tab ride timeline, mode
+- `KNOWLEDGE.md`, architecture, the Skills-tab ride timeline, mode
   thresholds, gotchas.
-- `DESIGN.md` — visual system; the "Skills tab — The Skill Trail" section.
-- `PLAN.md`, `TESTING.md` — scope, acceptance criteria and recorded evidence.
+- `DESIGN.md`, visual system; the "Skills tab, The Skill Trail" section.
+- `PLAN.md`, `TESTING.md`, scope, acceptance criteria and recorded evidence.

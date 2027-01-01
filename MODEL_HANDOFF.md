@@ -1,6 +1,6 @@
 # Model Handoff
 
-## Sticky detail breadcrumbs — also uncommitted (2027-01-01)
+## Sticky detail breadcrumbs, also uncommitted (2027-01-01)
 
 - On top of the uncommitted dedupe pass below (still no commits/push), the
   owner asked for sticky breadcrumbs wherever present. Both breadcrumbs
@@ -28,12 +28,12 @@
 - Still **uncommitted** on `main` (`d4ac946`) together with the dedupe pass;
   owner review pending, no commit/push.
 
-## Uncommitted dedupe pass — read this first (2026-12-31)
+## Uncommitted dedupe pass, read this first (2026-12-31)
 
 - HEAD is still `d4ac946` on `main`. **The working tree is dirty on purpose:**
   a portfolio dedupe + humanise pass (M1–M6 in `PLAN.md` / `PROGRESS.md`) is
   implemented and verified but **uncommitted, pending owner review**.
-  Owner instruction: no commits, no push — do not commit, discard or push it
+  Owner instruction: no commits, no push, do not commit, discard or push it
   unless the owner asks in a later session.
 - What changed: slimmed `Profile`/`Project`/`TrailChapter`/`trailFinish`
   content model; Home §02/§04 now derive from `caseStudies`/projects; About
@@ -69,10 +69,10 @@
   video slot, sticky tab sub-headers, consistent scroll fades), native
   scrolling + default pointer, and the Skills tab ("The Skill Trail").
 - Branches:
-  - `main` — everything (fast-forwarded from `feat/skills-trail` at release).
-  - `archive/main-signal-city` — the old `main` (`9425bfe`, Signal City era
+  - `main`, everything (fast-forwarded from `feat/skills-trail` at release).
+  - `archive/main-signal-city`, the old `main` (`9425bfe`, Signal City era
     plus its scroll-feel commits) kept as a local archive branch.
-  - `feat/pastel-journey-redesign`, `feat/skills-trail` — merged and deleted
+  - `feat/pastel-journey-redesign`, `feat/skills-trail`, merged and deleted
     after release (history is in `main`).
 - Remote: **`origin` → `https://github.com/codeabider/portfolio.git`** (repo
   was empty before the first push). Pages: **GitHub Actions** source; the
@@ -92,7 +92,7 @@
 
 ## Session history (all in `main`)
 
-1. Original portfolio (Ink & signal) and "Signal City" redesign — commits up
+1. Original portfolio (Ink & signal) and "Signal City" redesign, commits up
    to `9425bfe` (now `archive/main-signal-city`).
 2. Pastel Journey redesign on `feat/pastel-journey-redesign`:
    `0f724f7` plan+deps → `b1912ac` M1 tokens/night toggle/fonts →
@@ -110,16 +110,16 @@
    `TODO(video previews)` in `ProjectCard.svelte`,
    `static/videos/projects/`).
 5. Simplification pass: `cf3d33a` removed the custom cursor (`CursorRing`),
-   the wheel glide (`SmoothScroll`) and the settle-snap system — native
+   the wheel glide (`SmoothScroll`) and the settle-snap system, native
    scrolling everywhere, default pointer.
 6. Freshness: `62b6cd5` `refresh:github` script + `predev` hook.
 7. Sticky tab sub-headers + consistent fades: `5aa94b5` (`fade.ts` engine,
    `RevealProse.svelte`, `Subhead.svelte` fixed overlay bar, home GH panel
    wrapped in `Reveal`).
-8. Skills tab: `f6037aa` ("The Skill Trail" — `/skills/` route + nav entry,
+8. Skills tab: `f6037aa` ("The Skill Trail", `/skills/` route + nav entry,
    `content/skills.ts`, `TrailScene`, `SkillTree`, `ride.ts`, tests) and
    `7859ea9` (`EDITING_GUIDE.md`).
-9. Client-side navigation fix: `db1f9be` — stateless fade engine +
+9. Client-side navigation fix: `db1f9be`, stateless fade engine +
    `scroll-behavior: smooth` removed (fades/sticky had broken on tab clicks).
 10. Release pass: README structure fix, `configure-pages` `enablement: true`,
     refreshed GitHub snapshot, full verification, old `main` archived,
@@ -132,7 +132,7 @@ underlying release is complete and **live**. `main` is pushed to `origin`
 (`https://github.com/codeabider/portfolio.git`, up to date with local `main`).
 Pages is enabled (GitHub Actions source, HTTPS enforced) and the Deploy
 workflow run 52957792055 (attempt 2) is green: build + deploy succeeded.
-Live URL: **https://codeabider.github.io/portfolio/** — verified 200 on home
+Live URL: **https://codeabider.github.io/portfolio/**, verified 200 on home
 (3D scene live, GitHub panel refreshed in CI), all 7 inner routes, assets and
 the custom 404; live client-side navigation, scroll fades and the 53px sticky
 bar were re-checked. The daily cron (`17 4 * * *` UTC) refreshes the GitHub
@@ -157,7 +157,7 @@ snapshot and redeploys; every push to `main` also deploys.
 ## Outstanding issues / owner-only items (MISSING_INFO.md)
 
 - Case-study `needsReview` approvals, contact posture, optional local-project
-  demos — unchanged.
+  demos, unchanged.
 - `og-image.png` old world; accepted quirks (three logs one caught
   `console.error` with WebGL disabled; stack fading needs JS; resting exactly
   on a home stack boundary (±~22px) can leave the hand-over partly faded;

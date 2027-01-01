@@ -26,7 +26,7 @@ Categories (`CATEGORIES` in `src/lib/types.ts`): `Frontend`, `AI Agents`,
 ### Honest links
 
 - Local-only projects: set `repoUrl: null, demoUrl: null` and write a
-  `linksNote` such as “Local project — no public repository; walkthrough
+  `linksNote` such as “Local project, no public repository; walkthrough
   available on request”. Never invent a GitHub URL.
 - Estimates keep a `~` prefix; do not add metrics you cannot evidence.
 
@@ -45,7 +45,7 @@ steps, written in the order a request/feature actually travels.
 
 ```ts
 {
-  src: '/images/projects/<slug>/preview.jpg',      // path under static/
+  src: '/images/projects/<slug>/preview.jpg',     // path under static/
   srcSmall: '/images/projects/<slug>/preview-720.jpg', // optional 720–800px variant for srcset
   width: 1440, height: 900,
   kind: 'screenshot' | 'illustration',
@@ -74,20 +74,20 @@ order newest-first), `location`, `summary`, `bullets`, `technologies`,
 challenges, approach, collaboration, outcomes, lessons), optional
 `architecture` (generic original diagram) and `outcomes`.
 
-**`needsReview: true`** shows a “Draft case study — pending owner review
+**`needsReview: true`** shows a “Draft case study, pending owner review
 before publication” notice on the case-study page and a “Draft · review” pill
 on `/experience/`. To clear it: review the wording, then set
 `needsReview: false` in that file and rebuild. Content tests only require
 `needsReview` to be a boolean, so clearing flags never breaks `npm run test`
 or the deploy workflow. Never include proprietary code,
-internal screenshots, or confidential employer material — keep case studies
+internal screenshots, or confidential employer material, keep case studies
 grounded in resume statements only.
 
 ## Profile, contact & identity
 
 Edit `content/profile.ts` for name, role, positioning, summary,
 location, email, GitHub, LinkedIn, strengths, writing, talks,
-education (no percentages — evidence links point at project/case-study routes),
+education (no percentages, evidence links point at project/case-study routes),
 writing entries (`title` + optional `href`), talks (`title` + optional `href`),
 and education. `/about/` renders an external link when `href` is present and
 falls back to a plain title with an honest note when it is not. The phone

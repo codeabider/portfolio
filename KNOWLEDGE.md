@@ -1,4 +1,4 @@
-# Knowledge — portfolio
+# Knowledge, portfolio
 
 ## Stack & constraints
 
@@ -23,27 +23,27 @@
 
 ## Directory map (implemented)
 
-- `content/profile.ts` — profile, positioning, strengths, skills, highlights,
+- `content/profile.ts`, profile, positioning, strengths, skills, highlights,
   writing/talks, education, contact.
-- `content/projects/<slug>.ts` — one file per project (typed metadata +
+- `content/projects/<slug>.ts`, one file per project (typed metadata +
   Markdown body + gallery + architecture/data flow + decisions/challenges).
-- `content/experience/<slug>.ts` — roles/case studies (typed + Markdown body,
+- `content/experience/<slug>.ts`, roles/case studies (typed + Markdown body,
   `needsReview` flag).
-- `static/images/projects/<slug>/` — screenshots / original illustrations.
-- `static/` — favicon, og-image, `.nojekyll`.
-- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, RevealProse, Subhead, Breadcrumbs, JourneyScene, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
-  - `src/lib/reveal/fade.ts` — shared two-way scroll-fade engine (`registerFade(el)` → unregister; one rAF-throttled scroll listener; fade band `clamp(160px, 30vh, 280px)`; **stateless** — opacity/translateY are recomputed purely from `getBoundingClientRect()` plus `innerHeight` on every frame, with no "seen/entered" flags; a 90ms post-register re-measure covers SvelteKit's scroll reset; undo restores inline styles). Used by `Reveal.svelte` (wrapper + one-shot stagger cascade via IntersectionObserver) and `RevealProse.svelte` (registers each direct child of the rendered Markdown body, skipping `<hr>`).
-  - `src/lib/components/Subhead.svelte` — tab sub-header for `/projects/`, `/experience/`, `/about/`, `/contact/`: in-flow header (eyebrow, h1, lead, optional children + `compact` snippet) plus a **fixed overlay bar** (heading + compact chips) that fades in once a 1px sentinel after the header crosses under the main header (IntersectionObserver, `rootMargin: -69px 0 0 0`). While the bar is on: bar `aria-hidden=false`, in-flow extras `inert` + `aria-hidden=true`; while off the reverse. No layout height changes, so no jump/scroll-anchoring fight.
-  - `src/lib/components/Breadcrumbs.svelte` — pinned breadcrumb bar used by project and experience detail pages (the only breadcrumbs on the site). Rendered inside `<main>` before `.wrap` as an in-flow `.crumb-spacer` (height `--crumb-h: 2.8125rem`, defined in `app.css`) plus `.crumb-bar` (`position: fixed; top: var(--header-h); z-index: 40`, header bg/blur/border, height `--crumb-h`), so it stays under the site header at every scroll position including page bottom on short viewports; inner `<nav class="wrap">` aligns with page content. CSS-only, 44px link target, inset focus ring (`outline-offset: -3px`), current crumb ellipsizes; `@media (scripting: none) and (max-width: 720px)` hides the spacer and falls back to `position: sticky; top: 0` because the no-JS header flows in-page. Both detail pages' `.sidebar` sticky offset is `calc(var(--header-h) + var(--crumb-h) + 1rem)` to clear the bar.
-  - `src/lib/scene/journey.ts` — procedural three.js world (terrain, road ribbon, car, instanced trees/palms/rocks/umbrellas/wildflowers, coastal sea on the right, clouds, fireflies, time-of-day keys) and scroll controller; `createJourney(canvas, stage, { reduced, settings, onReady })` → `{ setSettings, dispose }`.
-  - `src/lib/scene/settings.ts` — three-free camera defaults `{ height: 88, back: 28, look: -6, fov: 36, shift: 7 }`, limits, clamping/sanitising (imported by both the scene and `JourneyScene.svelte`, so no three.js in the main chunk).
-  - `src/lib/components/JourneyScene.svelte` — fixed `aria-hidden` home stage: inline SVG sunrise poster (always rendered, permanent fallback), canvas, dawn/dusk/night grading layers, stars, sun/moon orbs; lazy `import('$lib/scene/journey')`.
+- `static/images/projects/<slug>/`, screenshots / original illustrations.
+- `static/`, favicon, og-image, `.nojekyll`.
+- `src/lib/`, types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, RevealProse, Subhead, Breadcrumbs, JourneyScene, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
+  - `src/lib/reveal/fade.ts`, shared two-way scroll-fade engine (`registerFade(el)` → unregister; one rAF-throttled scroll listener; fade band `clamp(160px, 30vh, 280px)`; **stateless**, opacity/translateY are recomputed purely from `getBoundingClientRect()` plus `innerHeight` on every frame, with no "seen/entered" flags; a 90ms post-register re-measure covers SvelteKit's scroll reset; undo restores inline styles). Used by `Reveal.svelte` (wrapper + one-shot stagger cascade via IntersectionObserver) and `RevealProse.svelte` (registers each direct child of the rendered Markdown body, skipping `<hr>`).
+  - `src/lib/components/Subhead.svelte`, tab sub-header for `/projects/`, `/experience/`, `/about/`, `/contact/`: in-flow header (eyebrow, h1, lead, optional children + `compact` snippet) plus a **fixed overlay bar** (heading + compact chips) that fades in once a 1px sentinel after the header crosses under the main header (IntersectionObserver, `rootMargin: -69px 0 0 0`). While the bar is on: bar `aria-hidden=false`, in-flow extras `inert` + `aria-hidden=true`; while off the reverse. No layout height changes, so no jump/scroll-anchoring fight.
+  - `src/lib/components/Breadcrumbs.svelte`, pinned breadcrumb bar used by project and experience detail pages (the only breadcrumbs on the site). Rendered inside `<main>` before `.wrap` as an in-flow `.crumb-spacer` (height `--crumb-h: 2.8125rem`, defined in `app.css`) plus `.crumb-bar` (`position: fixed; top: var(--header-h); z-index: 40`, header bg/blur/border, height `--crumb-h`), so it stays under the site header at every scroll position including page bottom on short viewports; inner `<nav class="wrap">` aligns with page content. CSS-only, 44px link target, inset focus ring (`outline-offset: -3px`), current crumb ellipsizes; `@media (scripting: none) and (max-width: 720px)` hides the spacer and falls back to `position: sticky; top: 0` because the no-JS header flows in-page. Both detail pages' `.sidebar` sticky offset is `calc(var(--header-h) + var(--crumb-h) + 1rem)` to clear the bar.
+  - `src/lib/scene/journey.ts`, procedural three.js world (terrain, road ribbon, car, instanced trees/palms/rocks/umbrellas/wildflowers, coastal sea on the right, clouds, fireflies, time-of-day keys) and scroll controller; `createJourney(canvas, stage, { reduced, settings, onReady })` → `{ setSettings, dispose }`.
+  - `src/lib/scene/settings.ts`, three-free camera defaults `{ height: 88, back: 28, look: -6, fov: 36, shift: 7 }`, limits, clamping/sanitising (imported by both the scene and `JourneyScene.svelte`, so no three.js in the main chunk).
+  - `src/lib/components/JourneyScene.svelte`, fixed `aria-hidden` home stage: inline SVG sunrise poster (always rendered, permanent fallback), canvas, dawn/dusk/night grading layers, stars, sun/moon orbs; lazy `import('$lib/scene/journey')`.
   - Theme lives in `src/app.css` tokens (`:root` day, `:root[data-theme='night']`), toggled in `+layout.svelte`, applied pre-paint by the inline script in `src/app.html` from `localStorage.theme`.
   - Removed in the pastel redesign: `SignalField`, `AutoGallery`, `Parallax` components and the `.snap-gallery`/`.grid-bg`/`.glow`/`.drift` CSS.
-- `src/routes/` — prerendered SvelteKit routes: `/`, `/projects`, `/projects/[slug]`, `/experience`, `/experience/[slug]`, `/about`, `/contact`, `+error` (fallback `404.html`).
-- `tests/content.test.ts` — Vitest content-integrity suite (run via `npm run test`).
-- `static/images/projects/<slug>/` — birthday-card real screenshot (+720px srcset variant); all other projects use hand-authored SVG illustrations labelled "Illustrative preview" (workout-tracker and thank-you-note-threejs live UIs gate behind sign-in/name input, so screenshots were not representative).
-- `.github/workflows/deploy.yml` — GitHub Pages deployment.
+- `src/routes/`, prerendered SvelteKit routes: `/`, `/projects`, `/projects/[slug]`, `/experience`, `/experience/[slug]`, `/about`, `/contact`, `+error` (fallback `404.html`).
+- `tests/content.test.ts`, Vitest content-integrity suite (run via `npm run test`).
+- `static/images/projects/<slug>/`, birthday-card real screenshot (+720px srcset variant); all other projects use hand-authored SVG illustrations labelled "Illustrative preview" (workout-tracker and thank-you-note-threejs live UIs gate behind sign-in/name input, so screenshots were not representative).
+- `.github/workflows/deploy.yml`, GitHub Pages deployment.
 
 - `/` home (redesign 2026-12-31, second pass): fixed journey scene right on desktop / full-viewport behind on mobile; 01 hero + scroll cue; 02 highlights and 03 featured projects are both pinned stacks (`.stack` + `.stack-step` + `.stack-pin`, `100svh` steps, sticky pins at 24vh / 16vh, shared `--stack-o` cross-fade; 03 = two rows of two cards); 04 AI list; 05 contact panel; `.site-footer.is-home` left-column footer on desktop and transparent on mobile. Without JS/reduced motion both stacks are plain lists.
 - Experience cards show descending indices (`04 / 04` → `01 / 04`) and a trail (dots + "Next ↓ Company" / "End of the road"). A fixed "Tune scene" panel (icon-only on phones) edits the camera live and persists `localStorage['journey-settings']`.
@@ -58,8 +58,8 @@
 - Real screenshots for deployed apps; original abstract illustrations for
   local-only AI projects (clearly labelled).
 - Professional case studies stay resume-grounded and flagged `needsReview`.
-- **No `scroll-behavior: smooth` on `html`** (removed in the sixth pass): SvelteKit's navigation scroll-reset and history restoration use programmatic scrolling, which CSS smooth turned into a slow animated glide — the new page sat at the old scroll offset for hundreds of ms after a nav click and scroll-linked fades picked up wrong positions. With `auto`, nav clicks jump to top instantly and Back/Forward restore instantly.
-- **Fade engine must stay stateless:** an earlier version marked nodes "entered" at first sighting; because SvelteKit mounts the new page before/around its scroll reset, the first sighting happened at the old page's scroll offset and every card ended up permanently opaque after client-side navigation (no fades on any tab, GitHub panel never fading). Tests that only do full page loads do not catch this — always exercise client-side nav in probes (click nav links from a scrolled page).
+- **No `scroll-behavior: smooth` on `html`** (removed in the sixth pass): SvelteKit's navigation scroll-reset and history restoration use programmatic scrolling, which CSS smooth turned into a slow animated glide, the new page sat at the old scroll offset for hundreds of ms after a nav click and scroll-linked fades picked up wrong positions. With `auto`, nav clicks jump to top instantly and Back/Forward restore instantly.
+- **Fade engine must stay stateless:** an earlier version marked nodes "entered" at first sighting; because SvelteKit mounts the new page before/around its scroll reset, the first sighting happened at the old page's scroll offset and every card ended up permanently opaque after client-side navigation (no fades on any tab, GitHub panel never fading). Tests that only do full page loads do not catch this, always exercise client-side nav in probes (click nav links from a scrolled page).
 - Scrolling is **native**: `SmoothScroll` (wheel glide), the idle settle-snap (`bus.ts`/`snap.ts`/`SettleSnap.svelte`), the Reveal `snap` prop and the custom cursor (`CursorRing.svelte`) were removed after the owner reported trackpad scrolling as finicky and the pointer as buggy. Nothing calls `preventDefault()` on wheel/touch, nothing writes `window.scrollTo` outside explicit user-driven UI (lightbox lock, in-page anchors/SvelteKit). Scroll-linked visuals (scene, stack `--stack-o` cross-fade, Reveal fades) only read scroll on rAF-throttled listeners. The stack hand-over completes within ±0.025 viewport; Reveal fades over `clamp(90px, 16vh, 180px)` at each edge.
 - Day-default pastel design with an opt-in night theme (owner brief): all colour goes through semantic CSS tokens, so inner pages picked up the new palette without layout/behaviour changes.
 - Real-time 3D scene (three.js) rather than a decorative canvas: the owner asked for a low-poly top-view car journey with a scroll-driven day cycle. It is lazy-loaded, procedural (no model assets), and always backed by an inline SVG poster for no-JS, WebGL failure and reduced-motion-before-load.
@@ -79,9 +79,9 @@
 
 ## Gotchas
 
-- ESLint rule `svelte/prefer-svelte-reactivity` flags `new Map()` / `new Set()` inside `.svelte` scripts — use plain arrays/objects for non-reactive lookups in components.
+- ESLint rule `svelte/prefer-svelte-reactivity` flags `new Map()` / `new Set()` inside `.svelte` scripts, use plain arrays/objects for non-reactive lookups in components.
 - The three.js chunk is large; keep `import('$lib/scene/journey')` dynamic and do not import `$lib/scene/journey` types at runtime (type-only imports are erased).
-- Svelte prunes CSS selectors it cannot see in markup: runtime classes (`is-live`, `is-on`) must be written as `:global(.is-live)` / `:global(.is-on)` in component styles or they are removed (and `svelte-check` warns). `class:` directives are deprecated in this Svelte version — use class strings.
+- Svelte prunes CSS selectors it cannot see in markup: runtime classes (`is-live`, `is-on`) must be written as `:global(.is-live)` / `:global(.is-on)` in component styles or they are removed (and `svelte-check` warns). `class:` directives are deprecated in this Svelte version, use class strings.
 - `roadBag.quad` winding matters: faces are culled if wound clockwise viewed from above. Current order: `(p0, p1, p2, p3)` with p0→p1 across the road to the right, p2 along travel.
 - On the home page the fixed `.journey-stage` (z-index 0) sits behind `main` content; in no-JS mobile the header must stay `position: relative; z-index: 10` or the stage paints over it. `.cursor-pebble` starts `display: none` until JS adds `.is-on` (otherwise a ring shows at the top-left corner without JS).
 - Mobile scene camera: `camK = clamp(0.95 / aspect, 1, 1.75)` raises the camera and aims _behind_ the car (`pz - CAM_LOOK * camK * 1.5`) so the car sits in the upper third above the copy; desktop keeps looking ahead (`CAM_LOOK = -4`).
@@ -111,7 +111,7 @@
 - Night grade is plum-indigo (`.grade-night` multiply) and night light keys are violet (`#c7b9ff`/`#a58ff0`/`#7a5fb8` → `#d0c4ff`/`#a693f2`/`#775dbb`).
 - `og-image.png` is still the old Signal City card (owner follow-up); everything else (UI, scene, poster, SVG previews, favicon) uses Butter & Plum.
 
-## Skills tab — "The Skill Trail" (2026-12-31, branch `feat/skills-trail`)
+## Skills tab, "The Skill Trail" (2026-12-31, branch `feat/skills-trail`)
 
 - Route `/skills/` (`src/routes/skills/+page.svelte`); nav label **Skills**
   between Experience and About (same `nav` array feeds desktop + mobile nav).
@@ -122,7 +122,7 @@
   the Feb 2026 resume; the only non-resume content is the three owner-supplied
   personal tags (Weekend cyclist, PS5 gamer, Kobo reader). Tests:
   `tests/skills.test.ts`.
-- Timeline math: `src/lib/trail/ride.ts` — `buildTimeline(holds, transition)`,
+- Timeline math: `src/lib/trail/ride.ts`, `buildTimeline(holds, transition)`,
   `positionAt(units, timeline)`, `holdCenter(i, timeline)`, `clamp`.
   Page uses `HOLDS = [0.35, 0.42, 0.42, 0.9, 0.42, 0.42, 0.5]` viewport heights
   and `TRANSITION = 0.8` → total 8.23vh (wrapper height = vh × 9.23). Holds keep
@@ -133,7 +133,7 @@
   matches and `prefers-reduced-motion` is not set. Media-query `change` events
   call `syncMode()` which toggles the class, sets/clears the wrapper height
   (`vh × (total + 1)` px) and the stage CSS vars. Verified fit at 1440×900,
-  1366×768, 1280×720, 1200×720, 1024×768, 1024×736 — re-measure with
+  1366×768, 1280×720, 1200×720, 1024×768, 1024×736, re-measure with
   `fit.mjs`-style probes before changing copy or card sizes.
 - **Ride rendering:** `.trail-stage` is `position: sticky; top: 0;
 height: 100svh; overflow: clip`, pulled under the header with
@@ -143,12 +143,12 @@ height: 100svh; overflow: clip`, pulled under the header with
   `--dusk = clamp((x − 3.6) / 1.6)`, `--night = clamp((x − 4.9) / 1.0)` on the
   stage; the scene (background tiles, clouds, road dashes, sun/moon, tints,
   stars, wheels/crank) reads those vars. No scroll writing from scroll handlers.
-- **User-driven scroll writes only:** `goTo(index, {focus, instant})` —
+- **User-driven scroll writes only:** `goTo(index, {focus, instant})`, 
   HUD dot buttons, in-slide anchors delegated on `.trail` (`#skill-tree`,
   `#start`; `data-focus="target"` moves focus to the target heading, which has
   `tabindex="-1"`), and the initial `#hash` on load. In stacked mode anchors are
   left native (`.slide { scroll-margin-top: calc(var(--header-h) + 12px) }`).
-  `focusin` on the track pans an off-screen slide in (instant) — guarded by
+  `focusin` on the track pans an off-screen slide in (instant), guarded by
   `suppressFocusRescue` while `goTo` moves focus itself.
 - **Components:** `TrailScene.svelte` (aria-hidden scene: sky, sun/moon, 4
   clouds, 3 parallax hill tiles from `static/images/skills/hills-{far,mid,near}.svg`
@@ -168,7 +168,7 @@ height: 100svh; overflow: clip`, pulled under the header with
 - **Gotchas:** 7 dots/5 chips etc. are small stable arrays; Svelte 5 `class:`
   directives are deprecated in this version (use class strings). `h2#skill-tree-h`
   and the hero `h1` need `tabindex="-1"` for the focus hand-off. Night theme
-  (UI) puts the hero copy on a dark plate (`.trail.is-ride` + night only) — the
+  (UI) puts the hero copy on a dark plate (`.trail.is-ride` + night only), the
   hero copy is otherwise unplated over the scene in day theme. `TrailScene`
   scene colours are its own pastel palette (not theme tokens); night theme only
   filters the scene slightly. HUD and ride mode never exist without JS
@@ -188,7 +188,7 @@ height: 100svh; overflow: clip`, pulled under the header with
   (use `role`), `strengths`, `aiFocus`, `highlights` or `skillGroups`;
   `Project` has no `contribution`. Home §02 renders from `caseStudies`
   (company, role, `summary`, slug link) and §04 from non-featured projects in
-  `AI Agents`/`RAG` (title, tagline, slug link) — do not re-add hand-written
+  `AI Agents`/`RAG` (title, tagline, slug link), do not re-add hand-written
   copies in `content/profile.ts`.
 - **Skills trail:** `TrailChapter` is company/role/timeframe/location, one
   `line`, and a case-study link (no `story`/`loot`/`achievement`, no `short`).

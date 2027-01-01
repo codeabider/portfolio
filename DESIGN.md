@@ -1,6 +1,6 @@
 ---
-name: Harshdeep Bilaiya — Portfolio
-description: Relaxed "Butter & Plum" pastel road-trip — butter-cream paper, deep plum type and pill buttons, Outfit geometric sans, coral/teal accents, a scroll-driven low-poly journey scene with sea on the right, and an opt-in night theme.
+name: Harshdeep Bilaiya, Portfolio
+description: Relaxed "Butter & Plum" pastel road-trip, butter-cream paper, deep plum type and pill buttons, Outfit geometric sans, coral/teal accents, a scroll-driven low-poly journey scene with sea on the right, and an opt-in night theme.
 colors:
   bg: '#fbf4dc'
   bg-2: '#f5ebcd'
@@ -96,8 +96,8 @@ reference image.
 The home page is the signature piece: a fixed, scroll-driven, top-down
 low-poly world rides along the right 58vw while copy scrolls in a 66vw left
 column that feathers into the scene. A coral car leaves a country lane, winds
-through a forest and wildflower hills, then runs along the coast — sea and
-beach on the **right** of the road — to a beach lookout at night. Camera
+through a forest and wildflower hills, then runs along the coast, sea and
+beach on the **right** of the road, to a beach lookout at night. Camera
 defaults are deliberately high and wide (`height 88, back 28, look −6,
 fov 36, shift 7`) and live-adjustable from the **Tune scene** panel. On phones
 the scene spans the viewport behind 70vw centred copy, with frosted paper
@@ -108,27 +108,27 @@ plates where text would otherwise sit on the picture.
 Every component reads semantic tokens from `src/app.css`; raw colour appears
 only inside the token blocks and the scene palette.
 
-- **Day ground `#fbf4dc` / `#f5ebcd`** — butter-cream paper with soft peach,
+- **Day ground `#fbf4dc` / `#f5ebcd`**, butter-cream paper with soft peach,
   lilac and mint ambient washes and 3.5% grain.
-- **Surfaces `#fff9ea` → `#f3e6c6`** — cards, panels, inputs; warm cream.
-- **Ink `#3b1e45`, ink-2 `#553360`, muted `#6e5478`** — plum text ramp;
+- **Surfaces `#fff9ea` → `#f3e6c6`**, cards, panels, inputs; warm cream.
+- **Ink `#3b1e45`, ink-2 `#553360`, muted `#6e5478`**, plum text ramp;
   measured ≥ 5.9:1 on day grounds/surfaces (ink 13.1:1).
-- **Accent plum `#4a2255`** — primary buttons, links, current nav, eyebrows,
+- **Accent plum `#4a2255`**, primary buttons, links, current nav, eyebrows,
   focus rings, selection; hover `#5e2e6b`; text on plum is `#fff8e6` (12:1).
-- **Secondary teal `#177377`** — XP/AI indices, footer dot, progress-gradient
+- **Secondary teal `#177377`**, XP/AI indices, footer dot, progress-gradient
   partner, past trail dots (5.0:1).
 - **Coral `#b54b37`** (text-safe, 4.74:1) and **coral-pop `#e9836c`**
   (decorative: monogram dot, positioning dot, scroll-cue dot, current trail
   dot, trail arrow, cursor dot).
-- **Pastels peach / rose / butter / mint / sky / lilac / sand** — scene
+- **Pastels peach / rose / butter / mint / sky / lilac / sand**, scene
   palette, monogram gradient, contact-panel wash, default decorative art;
   surfaces rather than text colours (on-pastel ink `#3b1e45`).
-- **Warn `#8a5a12`** — draft / review notices only.
+- **Warn `#8a5a12`**, draft / review notices only.
 - **Night theme** (`:root[data-theme='night']`): ground `#1d1329`, surfaces
   `#2a1d3d` → `#40305a`, ink `#fbf2e2`, accent butter-gold `#f6ce8e`
   (accent-ink `#2a1630`), secondary `#86d9d2`, coral `#f29a82`; text/accent
   pairs ≥ 6.7:1; `color-scheme` switches with the theme.
-- **Borders** — plum-tinted `rgba(59,30,69,.14/.30)` day,
+- **Borders**, plum-tinted `rgba(59,30,69,.14/.30)` day,
   `rgba(251,242,226,.16/.32)` night.
 
 ## Typography
@@ -166,9 +166,9 @@ minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
   stars grid, sun and moon orbs. Sunrise warm → day → golden → coral sunset →
   violet dusk → moonlit night.
 - **Scene tuner:** a fixed "Tune scene" pill (bottom-right, icon-only on
-  phones) toggles a compact panel with five live sliders — Camera height
+  phones) toggles a compact panel with five live sliders, Camera height
   50–140 (88), Tilt back 0–60 (28), Look ahead −24–24 (−6), Zoom/FOV 26–50
-  (36), Coast drift 0–24 (7) — with read-outs and "Reset to defaults".
+  (36), Coast drift 0–24 (7), with read-outs and "Reset to defaults".
   Values persist in `localStorage['journey-settings']`; defaults live in the
   three-free `src/lib/scene/settings.ts`.
 - **Fallbacks:** the SVG poster (sunrise fields, winding road, sea, parked
@@ -185,7 +185,7 @@ minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
   the header gutter and a fixed paper wash that feathers the scene in over the
   column's last third (transparent by 94% of the column).
 - Home sections: 01 hero (eyebrow, name, role, positioning tag, lead, both
-  CTAs, "Scroll — the journey begins" cue), 02 highlights, 03 featured
+  CTAs, "Scroll, the journey begins" cue), 02 highlights, 03 featured
   projects, 04 AI list, 05 contact panel. **02 and 03 are pinned stacks:**
   each step is 100svh, its card (or row of two project cards) is sticky
   (XP top 24vh, work top 16vh) and cross-fades via `--stack-o`; 03 has two
@@ -203,26 +203,26 @@ minimum (14px ≤720px). Fraunces and Space Grotesk are retired.
 
 ## Motion & scroll
 
-- **Scrolling is fully native** — wheel, trackpad momentum, diagonal gestures,
+- **Scrolling is fully native**, wheel, trackpad momentum, diagonal gestures,
   touch, keyboard (space / arrows / PageUp-Down), scrollbar and pinch-zoom are
   never intercepted, prevented or re-animated by the site. No JS scroll
   writing, no scroll snapping, no custom cursor: the browser's default pointer
   and selection behaviour are left alone (`::selection` stays plum/cream).
   (Earlier passes tried an inertial wheel glide, idle settle-snaps and a
   custom cursor ring; all were removed as unreliable/finicky.)
-- **Scroll-linked visuals are passive** — they only read scroll position on a
+- **Scroll-linked visuals are passive**, they only read scroll position on a
   rAF-throttled listener:
   - **Journey scene** on home: car position + time of day from page progress.
   - **Pinned stacks (02, 03):** each 100svh step pins its card/row; opacity
     `--stack-o` holds at 1 until the step's centre reaches the viewport centre
-    and completes the hand-over within ~±0.025 viewport (≈22px) — so scrolling
+    and completes the hand-over within ~±0.025 viewport (≈22px), so scrolling
     reads as a crisp snap-in-place, and a resting card is opaque unless you
     stop within that ~22px boundary.
   - **Reveal:** two-way fade over `clamp(160px, 30vh, 280px)` at each viewport
     edge (≈270px at 900px tall) plus a one-shot 70ms-staggered rise for
     `stagger` children. Cards on Work, Experience, About and Contact fade in
     as they enter from the bottom **and** fade back in from the top edge when
-    scrolling up, and dim out past the top — smooth and clearly perceptible.
+    scrolling up, and dim out past the top, smooth and clearly perceptible.
     The GitHub activity panel on home is wrapped in the same Reveal.
   - **Case-study prose (`RevealProse`):** each block of the Markdown body
     (heading, paragraph, list, quote…) is registered individually with the
@@ -269,7 +269,7 @@ Icon buttons are 44px circles.
   stretched title link, clickable demo/repo links and the focus ring on the
   card. Only real screenshots carry the HTML `Screenshot` badge.
 - **Experience cards (02):** descending index (`04 / 04` → `01 / 04`, order
-  unchanged) plus a trail under each card — progress dots (past teal, current
+  unchanged) plus a trail under each card, progress dots (past teal, current
   coral, upcoming hollow), a dashed connector and "Next ↓ {next company}"
   (last card: "End of the road") with a gently bobbing coral arrow.
 - **Badges/tags:** mono pills, 13px desktop / 14px mobile, `nowrap`,
@@ -287,7 +287,7 @@ Icon buttons are 44px circles.
   with a one-time staggered entrance. Once it has scrolled up behind the
   fixed site header, a slim **fixed overlay bar** fades in under the header
   (53px with filters on desktop, 49–51px on phones; full-width, frosted
-  `--header-bg`, hairline border, no description) showing only the heading —
+  `--header-bg`, hairline border, no description) showing only the heading, 
   and, on Work, the filter chips on the right. Because the bar is an overlay
   and not a shrinking sticky block, nothing below it ever jumps or reflows.
   Only one copy of the filters is interactive at a time: the bar is
@@ -301,13 +301,13 @@ Icon buttons are 44px circles.
   legend, "Created N commits in M repositories · last 30 days" with teal→plum
   bars per repo, a short recent-activity list with coral dots, a
   "github.com/codeabider ↗" pill and a snapshot-date footnote. Rendered from
-  the build-time `src/lib/github-activity.ts` snapshot — no runtime requests.
+  the build-time `src/lib/github-activity.ts` snapshot, no runtime requests.
 - **Project-card video slot (commented):** a `TODO(video previews)` block in
   `ProjectCard.svelte` shows the exact `<video autoplay muted loop playsinline
 preload="metadata" poster=…>` markup to drop in 20-second clips from
   `static/videos/projects/` (same 16:10 frame, `object-fit: cover`).
 
-## Skills tab — "The Skill Trail" (2026-12-31)
+## Skills tab, "The Skill Trail" (2026-12-31)
 
 An interactive, scroll-driven career story; a new nav tab (`/skills/`) rather
 than a replacement for the existing About/Experience pages. Its own palette
@@ -332,7 +332,7 @@ out as the ride reaches UBS and the finish line.
   road dashes, wheels, crank, sun/moon and dusk/night washes read the same
   variable. The cyclist stays at bottom-left on the road; slide bottom padding
   keeps every card clear of the rider at all supported heights.
-- **HUD:** frosted pill at top-right — `NN / 07`, stop name and 7 dot buttons
+- **HUD:** frosted pill at top-right, `NN / 07`, stop name and 7 dot buttons
   (`aria-current="step"`), click to ride to a stop. Hidden outside ride mode.
 - **Chapter cards:** paper card with mono kicker (`Level 0N · dates ·
 location`), h2 company, role line, 2 resume-grounded paragraphs, "loot"
@@ -359,7 +359,7 @@ location`), h2 company, role line, 2 resume-grounded paragraphs, "loot"
 
 ## Do's and Don'ts
 
-- Do keep scrolling native and passive — never preventDefault wheel/touch or
+- Do keep scrolling native and passive, never preventDefault wheel/touch or
   write scroll position from JS; do keep the default OS pointer and selection.
 - Do keep day (butter-cream) as the default and night (aubergine) as an
   opt-in persisted toggle.

@@ -1,15 +1,15 @@
-# Critique — portfolio (handoff target for a fresh session)
+# Critique, portfolio (handoff target for a fresh session)
 
-**Status:** Critique complete (2026-12-30) of the old "Ink & signal" build. **Update (2026-12-31):** the Signal City redesign fixed all 24 findings, a fresh dual-agent re-critique scored the redesigned site **32/40** (0 P0, 1 P1, 1 P2, 10 P3) and its findings were then fixed too — see "Re-critique after the Signal City redesign" at the bottom of this file. The original report below is kept as history.
-**Scope:** the whole portfolio site — every route, shared component, and relevant content/styles — at 1440×900 and 390×844.
+**Status:** Critique complete (2026-12-30) of the old "Ink & signal" build. **Update (2026-12-31):** the Signal City redesign fixed all 24 findings, a fresh dual-agent re-critique scored the redesigned site **32/40** (0 P0, 1 P1, 1 P2, 10 P3) and its findings were then fixed too, see "Re-critique after the Signal City redesign" at the bottom of this file. The original report below is kept as history.
+**Scope:** the whole portfolio site, every route, shared component, and relevant content/styles, at 1440×900 and 390×844.
 **Method:** two isolated passes: (1) an independent design review using source, live-browser screenshots and DOM/keyboard probes; (2) an independent detector/browser-evidence pass using `impeccable detect`, alignment/optical measurements, live feedback overlay, screenshots, and console/network capture. Findings were synthesized below.
-**Score at review:** 28 / 40 — acceptable (one Fix-first hierarchy issue caps the band). Totals: 24 findings — 1 Fix first, 11 Worth fixing, 12 Polish.
+**Score at review:** 28 / 40, acceptable (one Fix-first hierarchy issue caps the band). Totals: 24 findings, 1 Fix first, 11 Worth fixing, 12 Polish.
 **Local archive:** `.impeccable/critique/2026-12-30T14-05-26Z__src-routes.md` (gitignored runtime state); this file mirrors the delivered report and reference block so it travels with the repo.
 
 ## How a fresh session should proceed
 1. Read `PRODUCT.md` first and preserve its binding constraints: evidence-backed content only; never publish phone, resume PDF, proprietary code, internal screenshots or confidential employer material; local-only projects stay honest about missing public links; case studies stay `needsReview: true` until the owner approves them; no push/deploy without explicit owner instruction.
 2. Work in the report's order: **Fix first** (home information architecture that buries employer credibility), then **Worth fixing**, then **Polish**. Most fixes are UI/CSS/component changes; where copy is inaccurate (footer hosting claim, projects lead), correct it to match reality rather than inventing new claims.
-3. Do not treat visual-world specifics as up for redesign — this is a refinement/critique of the incumbent "Ink & signal" identity, not a rebrand. Preserve honest labels, draft notices, and content file structure.
+3. Do not treat visual-world specifics as up for redesign, this is a refinement/critique of the incumbent "Ink & signal" identity, not a rebrand. Preserve honest labels, draft notices, and content file structure.
 4. Re-verify after changes: `npm run check`, `npm run test`, `npm run lint`, `npm run build`, and `BASE_PATH=/portfolio npm run build`; re-check rendered pages at 390×844 and 1440×900; specifically re-test lightbox mobile enlargement, no-JS mobile navigation, heading outline, focus order, reduced motion, and mobile overflow.
 5. Run `/impeccable critique` again after fixes to compare scores. Do not push or deploy.
 
@@ -19,13 +19,13 @@
 - **Verdict:** specific, authored design ("Ink & signal" holds across nine routes; honesty devices and evidence-linked skills are real strengths); specificity slips in the home page's information architecture, which puts AI personal projects and generic strengths ahead of a decade of enterprise credibility.
 - **Strengths:** coherent identity/typography/canvas signature; honesty as design material; solid interaction plumbing (reduced motion, no-JS desktop reveals, lightbox focus/inert/Esc, filter URL state, skip link, no overflow 320–1440px).
 - **What fails:** home order/credibility burial (the only Fix-first issue); craft defects on Experience (stretched draft badge, stray timeline dots in bullets) and cards (overlay badges over artwork/captions); inaccurate footer hosting claim and projects lead copy; duplicated case-study sidebar; long home page and long lines; mobile lightbox that does not enlarge; no-JS mobile navigation unusable; 10.88px functional micro-labels (added from detector evidence).
-- **Heuristics:** 28/40 — visibility 3, real-world match 2, control/freedom 3, consistency 2, error prevention 4, recognition 3, flexibility 3, minimalist design 2, error recovery 3, help 3.
+- **Heuristics:** 28/40, visibility 3, real-world match 2, control/freedom 3, consistency 2, error prevention 4, recognition 3, flexibility 3, minimalist design 2, error recovery 3, help 3.
 - **Cognitive load:** 5 of 8 checklist items fail at real decision points (minimal choices, single focus on home, hierarchy, consistency, recognition); component behaviors are mostly sound, but the home spine does not prune.
 - **Persona red flags:** recruiters reach employer names around screen 5 desktop / 8 mobile; first-timers read the stretched draft badge as a rendering bug; screen-reader/keyboard users hit H1→H3 on Projects, duplicate Outcomes H2s, double copy-email announcements, 35px lightbox controls; mobile users get a modal with zero enlargement; fast scanners face long pages and 122–129 character lines.
 - **Unverified in this pass:** real screen reader (VoiceOver/NVDA), axe/Lighthouse; some mobile slices generated but not individually viewed; menu tab order/scroll containment, post-keyboard filter focus, SVG lightbox, real clipboard success, Safari/Firefox/bfcache.
 
 ### Detector and browser evidence pass
-- **Source scan:** 19 route/component files scanned (25 including `src`), 0 findings — but regex-only mode for `.svelte`/`.ts`, so parsed-page rules (tiny text, contrast, etc.) did not run; this is an undercount, not a clean bill.
+- **Source scan:** 19 route/component files scanned (25 including `src`), 0 findings, but regex-only mode for `.svelte`/`.ts`, so parsed-page rules (tiny text, contrast, etc.) did not run; this is an undercount, not a clean bill.
 - **Rendered URL scans:** 7 valid pages × 2 viewports = 14 scans; 167 raw findings (100 warning, 67 advisory, 0 error) across 10 rule IDs. `/does-not-exist/` scans were refused by the detector because it rejects HTTP 404; that page was covered by screenshots, align/optical and console checks.
 - **Rule totals:** undersized-ui-text 58 (all 10.88px functional text), straggler 42, line-length 17 (1440px only), kicker-above-heading 16, numbered-section-labels 10, hero-eyebrow-chip 7, em-dash-overuse 6, unbalanced-heading 5, nested-cards 4, skipped-heading 2. Ruled intentional/false positive: eyebrow/kicker/numbered labels (33), em-dash overuse (6), nested diagram cards (4), wordmark alignment hit (42.4px = monogram+name lockup), wrapped filter chip 6.7px edge.
 - **Real findings adopted from this pass:** micro-label size (new), line length on project/experience/case-study/About pages (extends existing finding), heading skip / stragglers / unbalanced headings (match design review).
@@ -36,20 +36,20 @@
 
 ---
 
-## Harshdeep Bilaiya — Portfolio: design critique
+## Harshdeep Bilaiya, Portfolio: design critique
 
 ### The short version
-The portfolio has a real authored identity — "Ink & signal" holds across every route, and its honesty devices (illustrative-preview labels, draft notices, evidence links, candid limitations) build trust that most portfolios never earn. The visual system and interaction plumbing are largely solid: lightbox focus handling, filter URL state, reduced-motion and no-JS reveals all work. What fails is the front door: the home page spends four to eight screens on personal projects and generic strengths before showing any employer, which contradicts the stated frontend-first positioning. Fix that hierarchy first, then repair a handful of craft defects — a stretched draft badge, timeline dots leaking into bullets, overlays stamping over illustrations, and 11px functional labels — that undercut the claim of senior craft. The automated detector and browser passes found no broken routes, no horizontal overflow, no console errors, and no confirmed alignment misses.
+The portfolio has a real authored identity, "Ink & signal" holds across every route, and its honesty devices (illustrative-preview labels, draft notices, evidence links, candid limitations) build trust that most portfolios never earn. The visual system and interaction plumbing are largely solid: lightbox focus handling, filter URL state, reduced-motion and no-JS reveals all work. What fails is the front door: the home page spends four to eight screens on personal projects and generic strengths before showing any employer, which contradicts the stated frontend-first positioning. Fix that hierarchy first, then repair a handful of craft defects, a stretched draft badge, timeline dots leaking into bullets, overlays stamping over illustrations, and 11px functional labels, that undercut the claim of senior craft. The automated detector and browser passes found no broken routes, no horizontal overflow, no console errors, and no confirmed alignment misses.
 
 ### Does it feel made for this portfolio?
-Yes — it is specific, not a template. Olive-black surfaces, cream serif display type, mono section numerals (`01`–`06`), a single lime signal accent, copper reserved for caution, and the canvas SignalField hero read as one authored system across nine routes. The content is even more specific: measured RAG evaluation numbers with stated weak spots, "Illustrative preview — not a screenshot" labels, "Draft review" notices, evidence links under each skill card, honest "no public repo" notes, and a 404 with actual voice. Where specificity slips is information architecture: the home page order (AI personal projects → generic strengths → AI rows → employers last) is the structure any AI-curious developer's portfolio would have, and it contradicts the stated frontend-first positioning and the enterprise audiences in `PRODUCT.md`.
+Yes, it is specific, not a template. Olive-black surfaces, cream serif display type, mono section numerals (`01`–`06`), a single lime signal accent, copper reserved for caution, and the canvas SignalField hero read as one authored system across nine routes. The content is even more specific: measured RAG evaluation numbers with stated weak spots, "Illustrative preview, not a screenshot" labels, "Draft review" notices, evidence links under each skill card, honest "no public repo" notes, and a 404 with actual voice. Where specificity slips is information architecture: the home page order (AI personal projects → generic strengths → AI rows → employers last) is the structure any AI-curious developer's portfolio would have, and it contradicts the stated frontend-first positioning and the enterprise audiences in `PRODUCT.md`.
 
 ### What the automated scan found
-The source scan of 19 route and component files returned no rule hits, but it ran in regex-only mode on `.svelte`/`.ts`, so parsed-page rules (tiny text, contrast) did not run — an undercount, not a clean bill. Rendered scans of all seven valid pages at 1440×900 and 390×844 produced 167 raw hits across 10 rules; the 404 page was refused by the URL scanner (it rejects HTTP 404), so its evidence comes from screenshots, alignment and optical measurements only. After merging duplicates with the design review, one rule family added a new issue — functional badges and labels at 10.88px across five pages (58 instances) — and the line-length rule extended the home-page finding to four more page types (17 instances). Heading skip, unbalanced headings, straggler line endings and line length matched the review; four advisory families were judged intentional and dropped: mono eyebrows/section numerals (33), em-dash use (6), and nested diagram cards (4). Alignment and optical checks produced no confirmed misalignment: nine raw alignment hits were all false positives (the wordmark lockup is the 42.4px monogram-plus-name pair; a wrapped filter chip's rounded edge sits 6.7px inside the card edge by design), and optical found zero hits across 16 runs. The in-page overlay loaded cleanly on five pages, and browser checks found zero console errors, failed requests or horizontal overflow across 16 page/viewport combinations.
+The source scan of 19 route and component files returned no rule hits, but it ran in regex-only mode on `.svelte`/`.ts`, so parsed-page rules (tiny text, contrast) did not run, an undercount, not a clean bill. Rendered scans of all seven valid pages at 1440×900 and 390×844 produced 167 raw hits across 10 rules; the 404 page was refused by the URL scanner (it rejects HTTP 404), so its evidence comes from screenshots, alignment and optical measurements only. After merging duplicates with the design review, one rule family added a new issue, functional badges and labels at 10.88px across five pages (58 instances), and the line-length rule extended the home-page finding to four more page types (17 instances). Heading skip, unbalanced headings, straggler line endings and line length matched the review; four advisory families were judged intentional and dropped: mono eyebrows/section numerals (33), em-dash use (6), and nested diagram cards (4). Alignment and optical checks produced no confirmed misalignment: nine raw alignment hits were all false positives (the wordmark lockup is the 42.4px monogram-plus-name pair; a wrapped filter chip's rounded edge sits 6.7px inside the card edge by design), and optical found zero hits across 16 runs. The in-page overlay loaded cleanly on five pages, and browser checks found zero console errors, failed requests or horizontal overflow across 16 page/viewport combinations.
 
 ### What's working
 - **A real, coherent identity.** Typography, surface tones, mono numerals and the SignalField canvas carry one point of view across every route instead of relying on stock imagery.
-- **Honesty as a design material.** Illustrative previews are labelled, known limitations are stated, no metrics are invented, and each About skill group links to its evidence — rare and credible.
+- **Honesty as a design material.** Illustrative previews are labelled, known limitations are stated, no metrics are invented, and each About skill group links to its evidence, rare and credible.
 - **Interaction plumbing done with care.** Reduced motion is respected, content stays visible without JavaScript, lightbox focus/inert/Esc handling works, filters keep `?category=` state with `aria-pressed`, the skip link comes first in tab order, and there is zero horizontal overflow from 320px to 1440px.
 
 ### Fix first (1)
@@ -75,7 +75,7 @@ Fix: remove the HTML overlay badges; put kind/status in a metadata strip above o
 Where: `src/lib/components/ProjectCard.svelte:24-28,69-78`; `src/routes/projects/[slug]/+page.svelte:246-250`.
 
 **The footer claims the site is "hosted on GitHub Pages" before it is deployed.**
-Every page, including the 404, states a hosting fact the project's own no-push state contradicts — a small but checkable honesty failure.
+Every page, including the 404, states a hosting fact the project's own no-push state contradicts, a small but checkable honesty failure.
 Fix: remove that clause or replace it with a true statement such as "Built with SvelteKit · static"; restore the hosting line only after deployment.
 Where: `src/routes/+layout.svelte:90`; contradicts `PRODUCT.md`.
 
@@ -110,7 +110,7 @@ Fix: render mobile nav links always and toggle them with CSS (`:focus-within`/`:
 Where: `src/routes/+layout.svelte` header; `src/app.css` breakpoint rules; verified with Blink no-JS at 390px.
 
 **Functional badges and labels render at 10.88px across the site.**
-The rendered-page scans flagged 58 instances of functional text at 10.88px — badge and status labels, preview badges, "Draft · review" pills and related micro-labels on five pages — below comfortable legibility, especially on phones.
+The rendered-page scans flagged 58 instances of functional text at 10.88px, badge and status labels, preview badges, "Draft · review" pills and related micro-labels on five pages, below comfortable legibility, especially on phones.
 Fix: raise the smallest functional label size to at least 12px (ideally 13–14px on mobile) while keeping the mono/uppercase tracking; verify badges and tags on cards, detail pages and the Experience list.
 Where: `src/app.css:197-229` (`.badge`, `.tag`); badge labels in `ProjectCard.svelte`, `experience/+page.svelte`, `projects/[slug]/+page.svelte`, `Lightbox.svelte`.
 
@@ -118,26 +118,26 @@ Where: `src/app.css:197-229` (`.badge`, `.tag`); badge labels in `ProjectCard.sv
 - **"Data flow" sub-heading touches the architecture diagram.** Computed gap is 0px; give `h3` after the diagram a top margin (~1.5rem). Where: `src/routes/projects/[slug]/+page.svelte:109`; `src/app.css` h3 rule.
 - **Orphaned last words appear in headings and paragraphs.** The About h1 strands "by." on its own line, and the detector found 42 straggler line endings and 5 unbalanced headings across routes; use `text-wrap: balance` on display headings and `text-wrap: pretty` on paragraphs/list items, or shorten the About headline to "Frontend depth, AI close by." Where: `src/routes/about/+page.svelte:18`; `src/app.css:91-109`.
 - **The About intro repeats the lead.** The lead already states the Svelte/SvelteKit and USA/UK/EU points; rewrite paragraph 2 to add something new (best work, for whom, with what outcomes). Where: `src/routes/about/+page.svelte:19-30`; `content/profile.ts:10`.
-- **The About Writing list is plain text with no links or explanation.** Link published pieces, or label unpublished ones and add one honest line such as "Not published online yet — ask me for a copy." Where: `src/routes/about/+page.svelte:59-63`; `content/profile.ts:171-177`.
+- **The About Writing list is plain text with no links or explanation.** Link published pieces, or label unpublished ones and add one honest line such as "Not published online yet, ask me for a copy." Where: `src/routes/about/+page.svelte:59-63`; `content/profile.ts:171-177`.
 - **The About page ends with no next step.** After Education, add a compact band linking to case studies and contact. Where: `src/routes/about/+page.svelte` end.
 - **Every lightbox shows dead gallery chrome.** Each of the 8 projects has a single gallery item, so the dialog always shows "1 / 1" plus two disabled arrows; render counter and arrows only when `items.length > 1`. Where: `src/lib/components/Lightbox.svelte`; `content/projects/*.ts`.
 - **Lightbox controls are 35×35px, below the 44px touch target.** Give `.nav-btn` a ≥44×44px hit area on coarse pointers while keeping the glyph size. Where: `src/lib/components/Lightbox.svelte:179-188`.
 - **The projects index skips a heading level (H1 → H3).** Make card titles `<h2>` on the index or add a visually hidden "All projects" `<h2>`. Where: `src/routes/projects/+page.svelte`; also flagged by the detector on both viewports.
 - **Each project card exposes the same destination across multiple tab stops.** The preview, title and "View project" are separate links; use one anchor per card (a stretched title link with the focus ring on the card) and make "View project →" a non-focusable affordance. Where: `src/lib/components/ProjectCard.svelte`.
 - **The filter row offers six overlapping choices whose counts do not add up.** Eight projects produce counts summing to 24, and nothing says a project can sit in multiple categories; reduce to 3–4 essential categories or use a `<select>` on mobile, replace per-chip counts with "Showing X of 8", and note that categories overlap. Keep URL state, `aria-pressed`, keyboard activation and invalid-category fallback. Where: `src/routes/projects/+page.svelte:53-65`.
-- **The copy-email failure message misdiagnoses the cause and can double-announce.** Any rejection says "Clipboard unavailable", and the changing button label plus the live status region speak twice; use cause-neutral wording ("Couldn't copy automatically — the address is selected, press Ctrl/Cmd + C") and one live region. Where: `src/lib/components/CopyEmail.svelte:12-22,35-42`.
+- **The copy-email failure message misdiagnoses the cause and can double-announce.** Any rejection says "Clipboard unavailable", and the changing button label plus the live status region speak twice; use cause-neutral wording ("Couldn't copy automatically, the address is selected, press Ctrl/Cmd + C") and one live region. Where: `src/lib/components/CopyEmail.svelte:12-22,35-42`.
 - **The copy-email button wraps below the field at desktop width.** The input grows to 307×45px on its own row at 1440×900; reduce its basis (`flex: 1 1 12rem; min-width: 0`) so the row fits, or stack deliberately with a full-width button. Where: `src/lib/components/CopyEmail.svelte:45-52`.
 
 ### How different visitors fare
-- **A hiring manager or recruiter** — employer names, scope and outcomes first appear around screen five on desktop and eight on mobile; the footer hosting claim is checkable and false.
-- **A staff or principal engineer** — the lightbox offers dead gallery controls, and cards promise a public-repo note the previews never show.
-- **A product or design leader** — the stretched draft oval and stray lime dots on Experience are the loudest craft signal on the page meant to prove craft.
-- **An AI-product team lead** — well served by measured RAG numbers and candid limitations, but still meets badge overlaps and dead gallery chrome.
-- **A first-time visitor** — a giant copper draft oval reads as a rendering bug, filter counts do not add up, and stray dots look like broken CSS.
-- **A screen-reader or keyboard user** — the projects index jumps from H1 to H3, case studies have two Outcomes H2s and duplicate bullets, copy-email can announce twice, lightbox arrows are 35px and the mobile lightbox does not enlarge.
-- **Someone scanning quickly** — the page says frontend-first, then shows 4.8 desktop or 7.9 mobile screens before any employer; long lines and very long pages slow scanning.
-- **Someone on a phone with JavaScript off** — the hamburger is the only header control and opens nothing, leaving no route to Work, Experience, About or Contact.
-- **A keyboard power user** — skip link, filters and lightbox focus handling work; repeated card tab stops and disabled arrows waste keystrokes.
+- **A hiring manager or recruiter**, employer names, scope and outcomes first appear around screen five on desktop and eight on mobile; the footer hosting claim is checkable and false.
+- **A staff or principal engineer**, the lightbox offers dead gallery controls, and cards promise a public-repo note the previews never show.
+- **A product or design leader**, the stretched draft oval and stray lime dots on Experience are the loudest craft signal on the page meant to prove craft.
+- **An AI-product team lead**, well served by measured RAG numbers and candid limitations, but still meets badge overlaps and dead gallery chrome.
+- **A first-time visitor**, a giant copper draft oval reads as a rendering bug, filter counts do not add up, and stray dots look like broken CSS.
+- **A screen-reader or keyboard user**, the projects index jumps from H1 to H3, case studies have two Outcomes H2s and duplicate bullets, copy-email can announce twice, lightbox arrows are 35px and the mobile lightbox does not enlarge.
+- **Someone scanning quickly**, the page says frontend-first, then shows 4.8 desktop or 7.9 mobile screens before any employer; long lines and very long pages slow scanning.
+- **Someone on a phone with JavaScript off**, the hamburger is the only header control and opens nothing, leaving no route to Work, Experience, About or Contact.
+- **A keyboard power user**, skip link, filters and lightbox focus handling work; repeated card tab stops and disabled arrows waste keystrokes.
 
 ### Design health: 28 of 40, acceptable
 | | Score | What would raise it |
@@ -146,7 +146,7 @@ Where: `src/app.css:197-229` (`.badge`, `.tag`); badge labels in `ProjectCard.sv
 | Speaks the visitor's language | 2 | Home order reflects frontend-first positioning; footer hosting claim is true; projects lead copy matches the projects and labels. |
 | Easy to undo and get out | 3 | Mobile no-JS navigation is reachable; verify menu scroll containment. |
 | Consistent | 2 | Draft badge keeps pill shape; timeline bullets reset; overlay badges stop covering labels; gallery chrome only for multi-image; projects H2; lightbox touch targets. |
-| Prevents mistakes | 4 | — |
+| Prevents mistakes | 4 |, |
 | Nothing to remember | 3 | Remove the duplicated case-study sidebar; fix filter counts and overlap. |
 | Fast for people who come back | 3 | Home order; collapse repeated home sections; lightbox enlarges; About next step; one card anchor; simplify filters. |
 | Nothing unnecessary | 2 | Badge overlays, repeated home sections, duplicate sidebar, long lines, dead gallery chrome, wrapping copy row. |
@@ -155,7 +155,7 @@ Where: `src/app.css:197-229` (`.badge`, `.tag`); badge labels in `ProjectCard.sv
 
 ### Worth thinking about
 - **Tonal mismatch:** the hero speaks as an enterprise frontend engineer for banking products, while the first four screens speak as an AI tinkerer with a magical wand and a birthday card. Whose "this is for me" should win the first scroll?
-- Would the page be stronger if "A decade in BFS & enterprise" were section 02 and AI were section 04 — and if not, which audience is the site actually optimised for?
+- Would the page be stronger if "A decade in BFS & enterprise" were section 02 and AI were section 04, and if not, which audience is the site actually optimised for?
 - Should the honesty rule that labels every draft and illustration also cover the footer's hosting claim and the index lead's "each one local-first"?
 - Does a sidebar that repeats the article earn its place, and does "Draft · review" on every role tell a visitor anything except that everything is unfinished?
 
@@ -192,7 +192,7 @@ Where: `src/app.css:197-229` (`.badge`, `.tag`); badge labels in `ProjectCard.sv
 
 #### Run Details
 Method: dual-agent (A: ses_d38d38080ffe5toIbSyzS33tlz · B: ses_d38d3807dffe6w6T2w5OcZtH17)
-- CLI source scan: 19 files (src/routes, src/lib/components) and 25 with src; 0 findings; regex-only mode, so parsed-page rules (tiny-text, low-contrast, other element rules) did not run — undercount, not a clean bill.
+- CLI source scan: 19 files (src/routes, src/lib/components) and 25 with src; 0 findings; regex-only mode, so parsed-page rules (tiny-text, low-contrast, other element rules) did not run, undercount, not a clean bill.
 - URL scans: 7 valid pages × 1440×900 and 390×844 = 14 scans, 167 raw findings (100 warning, 67 advisory, 0 error) across 10 rule ids; `/does-not-exist/` URL scans failed by design (detector refuses HTTP 404); align/optical/screenshots/console ran for it.
 - Overlay: succeeded on 5 pages via live-server + CDP; `[impeccable]` console messages observed; live-server stopped with `--keep-inject`; no CSP violation, no scan failure.
 - Alignment/optical: 16 align and 16 optical runs; 9 raw align hits all classified false positives after viewing 1x crops (wordmark lockup 42.4px on all 8 pages; wrapped filter chip 6.7px on /projects/ 390); optical 0 hits; 0 confirmed candidates.
@@ -211,12 +211,12 @@ scans, 16 align + 16 optical runs, console/network/overflow/heading checks, over
 (`opencode-go/deepseek-v4.1-flash`). Findings were fixed afterwards and re-verified; the table
 records each finding and its resolution.
 
-**Score at re-critique: 32 / 40 — good** (was 28/40). Heuristics: visibility 3, real-world match
+**Score at re-critique: 32 / 40, good** (was 28/40). Heuristics: visibility 3, real-world match
 3, control/freedom 3, consistency 3, error prevention 4, recognition 3, flexibility 3,
 minimalist design 3, error recovery 4, help 3. 0 P0, 1 P1, 1 P2, 10 P3. Cognitive load: 8/8
 checklist items pass.
 
-**Design-specificity verdict:** yes — "Signal City" lands on every route and the content devices
+**Design-specificity verdict:** yes, "Signal City" lands on every route and the content devices
 (proof timeline directly under the hero, card anatomy, honest Screenshot/Illustrative labels,
 evidence links, authored architecture diagrams, "Not linked here yet" notes) belong to this
 product. Generic residue noted: drifting card carousel, lagging cursor ring, full-screen
@@ -227,21 +227,21 @@ which was only partial at review time (F3 below).
 
 | # | P | Finding | Resolution |
 |---|---|---|---|
-| F1 | P1 | No-JS mobile: fixed 347px header (always-open nav) painted over the hero/H1 | **Fixed** — `@media (scripting: none) and (max-width: 720px)` makes the header static and drops `main` padding-top; H1 now starts at 418px, below the 347px header, on `/` and `/about/`; reveals still opacity 1; nav links visible |
-| F2 | P2 | Home gallery auto-advanced while reading on touch; pause control undisclosed; "Pause auto-scroll, pressed" contradictory | **Fixed** — auto-scroll starts only on fine pointers + wide screens (touch/narrow starts still); any manual scroll/drag/pointerdown turns it off permanently; constant visible "Auto-scroll" pill with `aria-pressed`; hint names the button. Verified: desktop scrollLeft 0 → 540 in 4.3s, stops after toggle or pointerdown; mobile stays at 0 until Play is pressed (then 348 after 4.3s) |
-| F3 | P3 | Mobile lightbox grew the image 32px inside a full-height dialog with ~430px of dead bands | **Fixed further** — phone dialog now hugs its content (390×413, painted image 390×243 vs inline 356×223, no letterbox bands; landscape shrinks inside the box); desktop dialog widened to 1400px → painted 1181×738 vs inline 1118×699 at 1440×900. Inherent limit recorded: at 1280×800 and landscape phones the inline preview already fills the viewport, so a viewport-fitting lightbox cannot exceed it |
-| F4 | P3 | Wordmark 36px, footer links 42px, desktop nav 39px (<44px) | **Fixed** — wordmark 44×44, desktop nav links 44px tall, footer links 44px tall |
-| F5 | P3 | DESIGN.md claimed uppercase tags/metadata strips while CSS renders mixed case | **Fixed in docs** — DESIGN.md now says labels/badges/eyebrows uppercase; tags and metadata strips mono, mixed case |
-| F6 | P3 | No-JS filters looked live but did nothing | **Fixed** — toolbar hidden under `scripting: none` with static note "All 8 projects are listed below; category filtering needs JavaScript."; all 8 cards visible |
-| F7 | P3 | Cyan accent fill diluted by `Screenshot` / project-kind badges | **Fixed** — `Screenshot` badge neutral on cards; detail header kind neutral, accent only on status starting "Live" (birthday-card and workout-tracker accent; magical-companion none); DESIGN.md updated |
-| F8 | P3 | Experience cards restated the summary as bullets | **Fixed** — summary paragraph removed from list cards (kept as the case-study lead) |
-| F9 | P3 | Four amber "Draft · review" pills made the proof page read as provisional | **Fixed** — list cards show a quiet muted mono "Draft · pending review" note; amber notice stays on case-study pages; page lead still discloses |
-| F10 | P3 | Contact email card stated address/action three times (link, readonly input, full-width button) | **Fixed** — email link + compact "Copy" button on one line; readonly input only revealed after a failed copy (focused + selected); status line below; single live region |
-| F11 | P3 | Scrollbars hidden globally (document + gallery) | **Accepted trade-off** — deliberate "no visual scrollbars anywhere" decision in PLAN redesign M1 / DESIGN.md; wheel, touch and keyboard scrolling unaffected; gallery has arrows + labelled Auto-scroll toggle + hint |
-| F12 | P3 | RAG/BM25/SPARQL unglossed for non-AI evaluators | **Fixed** — "RAG = retrieval-augmented generation — answers grounded in your own documents." under the projects filters; home AI row opens "Retrieval-augmented generation (RAG): …" |
-| B1 | — | Detector pass: lightbox smaller than inline preview on desktop | **Fixed** (same as F3) |
-| B2 | — | Invalid `?category=Bogus` stayed in the URL | **Fixed** — unknown category normalises the URL to `/projects/` via `replaceState`; `?category=RAG` deep link unchanged |
-| B3 | — | 52 DESIGN.md conformance advisories in source (50 font-size literals off the documented ramp, 1 5px radius, 1 shadow rgba) | **Recorded, not user-facing** — docs drift between the DESIGN.md ramp and layout-specific sizes; behaviour, contrast and targets unaffected |
+| F1 | P1 | No-JS mobile: fixed 347px header (always-open nav) painted over the hero/H1 | **Fixed**, `@media (scripting: none) and (max-width: 720px)` makes the header static and drops `main` padding-top; H1 now starts at 418px, below the 347px header, on `/` and `/about/`; reveals still opacity 1; nav links visible |
+| F2 | P2 | Home gallery auto-advanced while reading on touch; pause control undisclosed; "Pause auto-scroll, pressed" contradictory | **Fixed**, auto-scroll starts only on fine pointers + wide screens (touch/narrow starts still); any manual scroll/drag/pointerdown turns it off permanently; constant visible "Auto-scroll" pill with `aria-pressed`; hint names the button. Verified: desktop scrollLeft 0 → 540 in 4.3s, stops after toggle or pointerdown; mobile stays at 0 until Play is pressed (then 348 after 4.3s) |
+| F3 | P3 | Mobile lightbox grew the image 32px inside a full-height dialog with ~430px of dead bands | **Fixed further**, phone dialog now hugs its content (390×413, painted image 390×243 vs inline 356×223, no letterbox bands; landscape shrinks inside the box); desktop dialog widened to 1400px → painted 1181×738 vs inline 1118×699 at 1440×900. Inherent limit recorded: at 1280×800 and landscape phones the inline preview already fills the viewport, so a viewport-fitting lightbox cannot exceed it |
+| F4 | P3 | Wordmark 36px, footer links 42px, desktop nav 39px (<44px) | **Fixed**, wordmark 44×44, desktop nav links 44px tall, footer links 44px tall |
+| F5 | P3 | DESIGN.md claimed uppercase tags/metadata strips while CSS renders mixed case | **Fixed in docs**, DESIGN.md now says labels/badges/eyebrows uppercase; tags and metadata strips mono, mixed case |
+| F6 | P3 | No-JS filters looked live but did nothing | **Fixed**, toolbar hidden under `scripting: none` with static note "All 8 projects are listed below; category filtering needs JavaScript."; all 8 cards visible |
+| F7 | P3 | Cyan accent fill diluted by `Screenshot` / project-kind badges | **Fixed**, `Screenshot` badge neutral on cards; detail header kind neutral, accent only on status starting "Live" (birthday-card and workout-tracker accent; magical-companion none); DESIGN.md updated |
+| F8 | P3 | Experience cards restated the summary as bullets | **Fixed**, summary paragraph removed from list cards (kept as the case-study lead) |
+| F9 | P3 | Four amber "Draft · review" pills made the proof page read as provisional | **Fixed**, list cards show a quiet muted mono "Draft · pending review" note; amber notice stays on case-study pages; page lead still discloses |
+| F10 | P3 | Contact email card stated address/action three times (link, readonly input, full-width button) | **Fixed**, email link + compact "Copy" button on one line; readonly input only revealed after a failed copy (focused + selected); status line below; single live region |
+| F11 | P3 | Scrollbars hidden globally (document + gallery) | **Accepted trade-off**, deliberate "no visual scrollbars anywhere" decision in PLAN redesign M1 / DESIGN.md; wheel, touch and keyboard scrolling unaffected; gallery has arrows + labelled Auto-scroll toggle + hint |
+| F12 | P3 | RAG/BM25/SPARQL unglossed for non-AI evaluators | **Fixed**, "RAG = retrieval-augmented generation, answers grounded in your own documents." under the projects filters; home AI row opens "Retrieval-augmented generation (RAG): …" |
+| B1 |, | Detector pass: lightbox smaller than inline preview on desktop | **Fixed** (same as F3) |
+| B2 |, | Invalid `?category=Bogus` stayed in the URL | **Fixed**, unknown category normalises the URL to `/projects/` via `replaceState`; `?category=RAG` deep link unchanged |
+| B3 |, | 52 DESIGN.md conformance advisories in source (50 font-size literals off the documented ramp, 1 5px radius, 1 shadow rgba) | **Recorded, not user-facing**, docs drift between the DESIGN.md ramp and layout-specific sizes; behaviour, contrast and targets unaffected |
 
 ### Evidence after the fixes (2026-12-31)
 

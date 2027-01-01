@@ -1,4 +1,4 @@
-# Deployment — Vercel (primary) + GitHub Pages
+# Deployment, Vercel (primary) + GitHub Pages
 
 Primary production target: `https://harshdeep-bilaiya.vercel.app/`.
 Secondary mirror: `https://codeabider.github.io/portfolio/` (project site, repo
@@ -19,7 +19,7 @@ The GitHub activity panel has been removed from the site; there is no
 snapshot to refresh.
 
 All routes are prerendered; unknown paths serve `build/404.html` (the
-Svelte not-found page) — GitHub Pages handles this automatically for a
+Svelte not-found page), GitHub Pages handles this automatically for a
 `404.html` at the site root.
 
 ## Release outcome (2026-12-31)
@@ -55,7 +55,7 @@ Svelte not-found page) — GitHub Pages handles this automatically for a
   (fast-forward) and removed.
 - The workflow's `actions/configure-pages@v5` step runs with
   `enablement: true`. On the very first run the workflow token could not
-  create the Pages site (step failed before Pages existed) — Pages was then
+  create the Pages site (step failed before Pages existed), Pages was then
   enabled once through the API (`build_type: workflow`), after which the
   workflow has run green and needs no manual step. On a fresh clone/account,
   either enable **Settings → Pages → Source: GitHub Actions** before the first
@@ -74,13 +74,13 @@ Svelte not-found page) — GitHub Pages handles this automatically for a
 ## What GitHub Pages can host (and limits)
 
 - Everything here is static (prerendered HTML, CSS, JS, fonts, images, JSON-in-
-  TS snapshot, optional MP4 clips) — Pages serves it all; there is no server,
+  TS snapshot, optional MP4 clips), Pages serves it all; there is no server,
   database or runtime API call.
 - Page weight: the first-load JS/CSS is small; `three.js` (~145 KB gzip) is a
   lazy chunk loaded after first paint; fonts are self-hosted (~150 KB total).
 - Soft limits: published site ≤ 1 GB (recommended), ≤ 100 GB bandwidth/month,
   ≤ 10 builds/hour; hard file limit 100 MB per file on push. **Git LFS is not
-  supported for Pages** — commit video/image assets as normal files.
+  supported for Pages**, commit video/image assets as normal files.
 - 20-second muted screen recordings compressed to 720p–1080p H.264 are
   typically 1–4 MB each; eight of them plus the current assets stay far below
   every limit. See `static/videos/projects/README.md` for the ffmpeg recipe.
@@ -101,7 +101,7 @@ that canonical/OG URLs use `https://codeabider.github.io/portfolio`.
 
 Note: `static/robots.txt` is deployed at `/portfolio/robots.txt`; crawlers
 only honour `robots.txt` at the domain root, so on this project subpath it is
-effectively informational — harmless, but do not rely on it for SEO control.
+effectively informational, harmless, but do not rely on it for SEO control.
 
 ## Deployment targets and canonical URLs
 

@@ -1,8 +1,8 @@
-# Portfolio — Harshdeep Bilaiya
+# Portfolio, Harshdeep Bilaiya
 
 A static, prerendered portfolio for a senior frontend engineer who also builds
-practical local-first AI systems. Design: **Pastel Journey — Butter & Plum**
-— butter-cream paper, deep plum type and pill buttons, Outfit display sans,
+practical local-first AI systems. Design: **Pastel Journey, Butter & Plum**
+, butter-cream paper, deep plum type and pill buttons, Outfit display sans,
 coral/teal accents, an optional night theme, and a scroll-driven low-poly
 road-trip scene (country lane → forest → wildflower hills → coastal road with
 the sea on the right, sunrise → night) with a live "Tune scene" camera panel;
@@ -14,7 +14,7 @@ workflow on every push to `main` and refreshed daily).
 ## Stack
 
 - SvelteKit 2 + Svelte 5 (runes) + TypeScript (strict) + Vite
-- `@sveltejs/adapter-static` — every route prerendered, `404.html` fallback
+- `@sveltejs/adapter-static`, every route prerendered, `404.html` fallback
 - Content layer: typed TypeScript files in `content/` (one file per project /
   case study, Markdown bodies rendered with `marked`)
 - Self-hosted fonts (no runtime Google Fonts requests, all via
@@ -71,8 +71,8 @@ tests/                  # content integrity, markdown, skills/ride
 
 ## Editing content
 
-See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) — adding a project is one new file in
-`content/projects/` plus images in `static/images/projects/<slug>/` — and
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md), adding a project is one new file in
+`content/projects/` plus images in `static/images/projects/<slug>/`, and
 [EDITING_GUIDE.md](EDITING_GUIDE.md) for keeping resume-derived UI copy
 (profile, highlights, skills, Skill Trail) in sync with the resume.
 

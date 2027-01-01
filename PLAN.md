@@ -1,9 +1,9 @@
-# Plan — Personal Portfolio (Harshdeep Bilaiya)
+# Plan, Personal Portfolio (Harshdeep Bilaiya)
 
 ## Goal
 
 Build a complete, polished, static-deployable personal portfolio for Harshdeep
-Bilaiya — a senior frontend engineer (10+ years) who also builds practical local
+Bilaiya, a senior frontend engineer (10+ years) who also builds practical local
 AI systems (RAG, voice/vision assistants, model integrations, coding-agent
 workflows). The site must feel like the work of an experienced frontend
 engineer, present only evidence-backed content, support editable Markdown/TS
@@ -33,9 +33,9 @@ case studies and projects, and deploy to GitHub Pages at
   `actions/deploy-pages`). Nothing is pushed or deployed externally without the
   owner's explicit instruction.
 
-## Design direction (redesign 2026-12-30 — replaces "Ink & signal")
+## Design direction (redesign 2026-12-30, replaces "Ink & signal")
 
-- **Identity:** "Signal City" — Apple product-site polish × cyberpunk.
+- **Identity:** "Signal City", Apple product-site polish × cyberpunk.
   Obsidian-blue surfaces (`#05070d`–`#18263f`), electric cyan signal
   (`#2fe6ff`), sparing magenta spark (`#ff4fd8`), amber only for draft/caution.
   Huge expressive type, generous space, sharp detail, confident motion.
@@ -49,7 +49,7 @@ case studies and projects, and deploy to GitHub Pages at
   field (cyan/magenta, paused for `prefers-reduced-motion`, offscreen or
   hidden tab; static fallback). First employer appears within the first two
   viewport heights.
-- **Motion:** Apple-style scroll storytelling — inertial wheel glide
+- **Motion:** Apple-style scroll storytelling, inertial wheel glide
   (`SmoothScroll`: wheel-only eased momentum; touch, keyboard, scrollbar,
   programmatic scrolls and reduced motion stay native), two-way scroll-linked
   section fade (brighten entering, dim leaving; first viewport never dimmed),
@@ -68,27 +68,27 @@ case studies and projects, and deploy to GitHub Pages at
 
 ### Redesign milestones (2026-12-30, fixing all 24 CRITIQUE.md findings)
 
-- **M1 — Foundation + shell** ✅ (2026-12-30, `c710278` + `a97e428`): new
+- **M1, Foundation + shell** ✅ (2026-12-30, `c710278` + `a97e428`): new
   tokens, hidden scrollbars, header/nav/footer, no-JS mobile nav, truthful
   footer, ≥13px labels, `DESIGN.md` generated. Acceptance: check/test/lint
   green; 390×844 and 1440×900 screenshots; no overflow;
   keyboard/no-JS/reduced-motion verified.
-- **M2 — Home** ✅ (2026-12-30, `bacecc5`): hero → proof/timeline (02) →
+- **M2, Home** ✅ (2026-12-30, `bacecc5`): hero → proof/timeline (02) →
   featured snap gallery (2 frontend-forward + 2 applied-AI) → one "AI, applied"
   section linking only non-featured work → contact band. No repeated
   meta/strengths/AI rows.
-- **M3 — Projects gallery + detail + lightbox** ✅ (2026-12-31, see
+- **M3, Projects gallery + detail + lightbox** ✅ (2026-12-31, see
   `PROGRESS.md`): metadata strips instead of overlay badges, honest status
   labels, truthful lead, 4 filters with "Showing X of 8" + overlap note, one
   focusable link per card, H2 card titles on the index, mobile-enlarging
   lightbox with ≥44px SVG controls, single-image chrome hidden, Signal City
   migration of detail page, ArchitectureDiagram and SVG illustrations.
-- **M4 — Experience + case studies + About + Contact + 404** ✅ (2026-12-31,
+- **M4, Experience + case studies + About + Contact + 404** ✅ (2026-12-31,
   `b9f990d`): badge pill fix, bullet timeline reset, de-duplicated case-study
   sidebar and Outcomes, About headline / intro / writing honesty / next-step
   band, cause-neutral single-live-region CopyEmail with deliberate stacked
   layout, complete `--sage`/`--copper` token cleanup, 64ch measures.
-- **M5 — Site-wide QA + docs** ✅ (2026-12-31): full check/test/lint/build +
+- **M5, Site-wide QA + docs** ✅ (2026-12-31): full check/test/lint/build +
   BASE_PATH build + crawl, all routes at both viewports (CDP sweep), no-JS /
   keyboard / reduced-motion checks, detector scans both viewports,
   `measure align`/`optical`, docs cleanup (README, PRODUCT, package.json +
@@ -98,50 +98,50 @@ case studies and projects, and deploy to GitHub Pages at
 
 ## Information architecture
 
-- `/` Home — hero, intro, CTAs, selected projects, engineering strengths, AI
+- `/` Home, hero, intro, CTAs, selected projects, engineering strengths, AI
   work, professional highlights, contact band.
-- `/projects/` Gallery — category filters (All, Frontend, AI Agents, RAG,
+- `/projects/` Gallery, category filters (All, Frontend, AI Agents, RAG,
   Full Stack, Experiments) with counts, polished preview cards, kind/status
   badges, links.
-- `/projects/[slug]/` Project detail — overview/motivation, gallery +
+- `/projects/[slug]/` Project detail, overview/motivation, gallery +
   accessible lightbox, main features, architecture diagram, data flow, my
   contribution, technical decisions & trade-offs, challenges & lessons,
   stack, repo/demo links, related projects.
-- `/experience/` — readable timeline of 4 roles + case study cards.
-- `/experience/[slug]/` — professional case study pages (markdown): company
+- `/experience/`, readable timeline of 4 roles + case study cards.
+- `/experience/[slug]/`, professional case study pages (markdown): company
   or anonymized description, role/timeframe, product context, ownership,
   technical challenges, architecture approach, collaboration/leadership,
   verified outcomes only, technologies, lessons. Flagged `needsReview` where
   the owner should review before publishing.
-- `/about/` — narrative, grouped skills with evidence links (no percentages),
+- `/about/`, narrative, grouped skills with evidence links (no percentages),
   writing & talks, education.
-- `/contact/` — email, GitHub, LinkedIn, location, copy-email affordance.
-- 404 — useful not-found experience linking back to home/projects.
+- `/contact/`, email, GitHub, LinkedIn, location, copy-email affordance.
+- 404, useful not-found experience linking back to home/projects.
 
 ## Projects (8 curated, evidence-backed)
 
-1. `magical-companion` — Magical Companion (Lumos) — local-first, voice-first
+1. `magical-companion`, Magical Companion (Lumos), local-first, voice-first
    AI companion (Svelte 5 + Three.js + FastAPI + Ollama + hybrid RAG +
-   faster-whisper/Kokoro + wake phrase). [AI Agents, RAG] — local project.
-2. `local-ai-observer` — Local AI Observer — private local voice + vision
+   faster-whisper/Kokoro + wake phrase). [AI Agents, RAG], local project.
+2. `local-ai-observer`, Local AI Observer, private local voice + vision
    assistant (Svelte 5 + FastAPI + Ollama vision + Moonshine STT + Kokoro TTS
    - macOS camera + WebSockets + SQLite). [AI Agents, Full Stack].
-3. `workout-buddy` — Workout Buddy — local-first AI workout coach: MediaPipe
+3. `workout-buddy`, Workout Buddy, local-first AI workout coach: MediaPipe
    Pose Landmarker in-browser + deterministic TS rep engine + Ollama coach.
    [AI Agents, Frontend].
-4. `magic-wand` — Magic Wand — Raspberry Pi 5 AI wand: Moonshine ASR + Gemma 3
+4. `magic-wand`, Magic Wand, Raspberry Pi 5 AI wand: Moonshine ASR + Gemma 3
    1B via Ollama, spellbook fast path, LED effects, Telegram bot; software
    tested, Pi hardware wiring pending. [AI Agents, Experiments].
-5. `ai-agent-tutorial` — AI Agent Tutorial — learn-by-uncommenting local AI
+5. `ai-agent-tutorial`, AI Agent Tutorial, learn-by-uncommenting local AI
    companion (Svelte + FastAPI + Ollama + RAG + streaming + voice + optional
    OpenCode Go, LESSON_01–30). [RAG, Full Stack].
-6. `workout-tracker` — Workout Tracker — local-first strength/body tracker
+6. `workout-tracker`, Workout Tracker, local-first strength/body tracker
    with optional Supabase sync; live at
    https://codeabider.github.io/workout-tracker/ . [Frontend, Full Stack].
-7. `birthday-card` — Birthday Card — interactive multi-scene SvelteKit
+7. `birthday-card`, Birthday Card, interactive multi-scene SvelteKit
    birthday experience; live at https://codeabider.github.io/birthday-card/ .
    [Frontend, Experiments].
-8. `thank-you-note-threejs` — Thank You Note (Three.js) — personalised
+8. `thank-you-note-threejs`, Thank You Note (Three.js), personalised
    Three.js 3D thank-you note; live at
    https://codeabider.github.io/thank-you-note-threejs/ . [Experiments,
    Frontend].
@@ -164,7 +164,7 @@ case studies and projects, and deploy to GitHub Pages at
 
 ## Milestones & acceptance criteria
 
-### M1 — Scaffold, content layer, docs ✅ (2026-12-30, commit 5f9c5c6)
+### M1, Scaffold, content layer, docs ✅ (2026-12-30, commit 5f9c5c6)
 
 - SvelteKit + TS + adapter-static scaffold, design tokens, fonts, favicon,
   base-path helper, 404, SEO component.
@@ -174,7 +174,7 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: `npm run dev`, `npm run check`, `npm run test`, `npm run lint`,
   `npm run build` work; `BASE_PATH=/portfolio npm run build` emits all routes.
 
-### M2 — Pages & components ✅ (2026-12-30)
+### M2, Pages & components ✅ (2026-12-30)
 
 - Layout/header/footer, home, project gallery + filters, project details,
   experience + case studies, about/skills, contact, 404.
@@ -184,7 +184,7 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: all routes render; navigation works; filters/lightbox keyboard
   accessible; content matches brief.
 
-### M3 — Assets & visual polish ✅ (2026-12-30)
+### M3, Assets & visual polish ✅ (2026-12-30)
 
 - Real screenshots (headless Chrome) for deployed projects; original abstract
   SVG illustrations for local AI projects; OG image; favicon; image `srcset`
@@ -193,7 +193,7 @@ case studies and projects, and deploy to GitHub Pages at
 - Acceptance: screenshots/illustrations labelled correctly; zero horizontal
   overflow; no console errors; AA contrast.
 
-### M4 — Verification & docs ✅ (2026-12-30, review + 2 remediation cycles; see PROGRESS.md)
+### M4, Verification & docs ✅ (2026-12-30, review + 2 remediation cycles; see PROGRESS.md)
 
 - Vitest content tests; svelte-check; lint; production build with and without
   `BASE_PATH`; local static serve of `build/` under `/portfolio/` verifying
@@ -245,19 +245,19 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
 - **Stack additions:** `three` (dynamically imported scene chunk only) and
   `@fontsource-variable/fraunces` (display serif; self-hosted). Space Grotesk
   is retired.
-- **Design direction — "Pastel Journey":** warm cream paper (`#FBF5EC`) with
+- **Design direction, "Pastel Journey":** warm cream paper (`#FBF5EC`) with
   terracotta accent, iris secondary, pastel peach/rose/butter/mint/sky/lilac
   surfaces; Fraunces Variable display + Inter Variable body + JetBrains Mono
   labels. Night theme via `data-theme="night"` on `<html>` (localStorage,
   day default) swapping the same semantic tokens.
-- **M1 — Design foundation** ✅ (`b1912ac`, 2026-12-31): day/night token sets, fonts, theme toggle in the
+- **M1, Design foundation** ✅ (`b1912ac`, 2026-12-31): day/night token sets, fonts, theme toggle in the
   shell, cursor, header/footer, shared components (cards, buttons, badges,
   lightbox, diagrams, chips) and all inner pages restyled through tokens only.
   Acceptance: check/test/lint/build green; day + night screenshots of
   `/experience/`, `/about/`, `/contact/`, `/projects/`, project + case study,
   404; no hardcoded old-palette hex/rgba outside tokens; theme persists across
   navigation; no overflow at 390/1440.
-- **M2 — 3D journey scene** ✅ (`388575f`, `dfec8a0`): procedural low-poly Three.js world (terrain,
+- **M2, 3D journey scene** ✅ (`388575f`, `dfec8a0`): procedural low-poly Three.js world (terrain,
   winding road ribbon, car, trees, fields, hills, beach, sea, sun/moon,
   clouds, stars) driven by home scroll progress; sunrise → day → sunset →
   night; sky/lighting keys; static SVG poster for no-JS, reduced motion,
@@ -265,7 +265,7 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
   390; sampled scroll positions show car travel + time-of-day change; no
   console errors; frame loop pauses when hidden/offscreen; reduced-motion and
   no-JS show the poster; dynamic chunk split in build.
-- **M3 — Home journey layout** ✅ (`cbabc5a`): hero 01 with scroll cue, 02 single-card
+- **M3, Home journey layout** ✅ (`cbabc5a`): hero 01 with scroll cue, 02 single-card
   experience stack, 03 two-up featured project grid (4 projects, 2 rows),
   04 AI list, 05 contact band + footer; fixed scene right on desktop / top on
   mobile; copy preserved. Remove now-unused SignalField/AutoGallery/Parallax.
@@ -273,7 +273,7 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
   visible at a time; 2 cards per row; scene progress spans page; 390 mobile
   composed (no overlap collisions, no horizontal overflow); reduced motion
   and no-JS keep all content visible.
-- **M4 — Polish, QA, docs** ✅ (final commits on the branch, 2026-12-31): illustration/SVG palette consistency where
+- **M4, Polish, QA, docs** ✅ (final commits on the branch, 2026-12-31): illustration/SVG palette consistency where
   cheap, favicon, docs (DESIGN, PLAN, PROGRESS, TESTING, KNOWLEDGE,
   MODEL_HANDOFF, README if needed), full regression (check, 17 tests, lint,
   build, BASE_PATH build + crawl, CDP sweep of routes × viewports, day/night,
@@ -284,7 +284,7 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
 - Home 03 is a 2-column grid (2 cards per row, 2 rows); its lead changed from
   "scroll the gallery, or let it drift" to "scroll for the full set" because
   the horizontal gallery + auto-scroll controls no longer exist. A scroll cue
-  ("Scroll — the journey begins") and `01 / 04` XP indices are the only added
+  ("Scroll, the journey begins") and `01 / 04` XP indices are the only added
   copy. Everything else is verbatim.
 - The home footer is confined to the left column on desktop (transparent on
   mobile) so the night beach scene remains visible to the bottom edge.
@@ -301,51 +301,51 @@ replaces the cyan ring. Mobile must be acceptable, a11y basics only.
 `npm run check`, `npm run test`, `npm run lint`, `npm run build`,
 `BASE_PATH=/portfolio npm run build`, headless Chrome CDP probes.
 
-## Pastel Journey — second pass (owner review of first draft, 2026-12-31)
+## Pastel Journey, second pass (owner review of first draft, 2026-12-31)
 
 Owner notes (1–8) + an inspiration reference image ("Olivia Studio": butter
 cream page, deep plum type/buttons, rounded geometric sans, pastel 3D scene
 with coral car, white-dashed grey road, turquoise sea on the right, flower
-beds — keep the layout and unboxed scene, adopt colours/fonts/scene tones).
+beds, keep the layout and unboxed scene, adopt colours/fonts/scene tones).
 
-- **N1 — Coastal finale, zoomed-out camera, Scene tuner** ✅ (`e189cb2`):
+- **N1, Coastal finale, zoomed-out camera, Scene tuner** ✅ (`e189cb2`):
   route ends on a coastal leg with beach + sea on the right; camera further
   up/zoomed out (`height 88, back 28, look −6, fov 36, shift 7`); live
   "Tune scene" panel (5 sliders, Reset, localStorage).
-- **N2 — Home stacks** ✅ (`1814365`): 03 becomes two pinned two-card rows
+- **N2, Home stacks** ✅ (`1814365`): 03 becomes two pinned two-card rows
   like 02; shared `installSettleSnap` makes both stacks settle on a fully
   visible step instead of resting half-faded; XP numbering descends
   `04 / 04 → 01 / 04`; trail under each XP card (dots + "Next ↓ company" /
   "End of the road"); glide time constant 200→120ms with a per-gesture travel
   cap (~0.85 viewport).
-- **N3 — Inner-page consistency** ✅ (`a44bef3`): Work + Experience intros
+- **N3, Inner-page consistency** ✅ (`a44bef3`): Work + Experience intros
   and cards get the same stagger cascade as About/Contact; every chapter on
   the four tab pages is a `<Reveal stagger snap>` that fades in/out with
   scroll and resolves ghosts at rest via the smallest move (`SettleSnap`).
-- **N4 — Scroll feel** ✅ (`a44bef3`): verified single tick lands exactly;
+- **N4, Scroll feel** ✅ (`a44bef3`): verified single tick lands exactly;
   bursts capped to about one viewport; snap/glide coordination via
   `scrollBus`.
-- **N5 — Butter & Plum palette + Outfit + scene colour refresh** ✅
+- **N5, Butter & Plum palette + Outfit + scene colour refresh** ✅
   (`07e3bde`): butter-cream ground, plum ink/buttons, teal + coral accents,
   Outfit Variable display (Fraunces + Space Grotesk retired), aubergine night
   theme, refreshed turquoise sea / grey road / white dashes / wildflower
   borders / coral car, violet night grade, recoloured poster/SVG
   previews/favicon, icon-only mobile tuner.
-- **N6 — Final QA + docs** ✅ (final commit): snap/glide regression fix
+- **N6, Final QA + docs** ✅ (final commit): snap/glide regression fix
   (`lastSetY` resync after a snap), full checks, BASE_PATH crawl, 18-combo
   sweep, fallbacks, docs.
 
-### Third pass — GitHub history + video slot (2026-12-31)
+### Third pass, GitHub history + video slot (2026-12-31)
 
-- **G1 — GitHub activity panel** ✅: build-time snapshot script
+- **G1, GitHub activity panel** ✅: build-time snapshot script
   (`scripts/fetch-github-activity.mjs` → `src/lib/github-activity.ts`),
   `GitHubActivity.svelte` rendered on home between 03 and 04 (contribution
   heatmap, stats, "Created N commits in M repositories" bars, recent activity,
   snapshot date), workflow refresh step + daily `schedule` cron.
-- **G2 — Video preview slot** ✅: commented `TODO(video previews)` `<video>`
+- **G2, Video preview slot** ✅: commented `TODO(video previews)` `<video>`
   block in `ProjectCard.svelte`, `static/videos/projects/` drop-in directory
   with README + `.gitkeep`, `.preview :global(video)` CSS ready.
-- **G3 — Hosting answer + docs** ✅: `DEPLOYMENT.md` updated (static-only
+- **G3, Hosting answer + docs** ✅: `DEPLOYMENT.md` updated (static-only
   fit, Pages limits, LFS caveat, schedule caveat), README/KNOWLEDGE/TESTING/
   PROGRESS/MODEL_HANDOFF updated, full QA re-run.
 
@@ -361,14 +361,14 @@ beds — keep the layout and unboxed scene, adopt colours/fonts/scene tones).
   one viewport; no horizontal scroller.
 - `static/og-image.png` is still the old-world card (owner follow-up).
 
-## Fourth pass — simplify scrolling + default pointer (2026-12-31)
+## Fourth pass, simplify scrolling + default pointer (2026-12-31)
 
 Owner: pointer looks buggy → restore the default OS pointer (selection colour
 untouched); scrolling is finicky/hit-or-miss with trackpad (keyboard is fine)
 → simplify, consistent and snappy, check touch too.
 
 - Removed the custom cursor (`CursorRing.svelte` + `--cursor-*` tokens).
-- Removed the inertial wheel glide (`SmoothScroll.svelte`) — scrolling is
+- Removed the inertial wheel glide (`SmoothScroll.svelte`), scrolling is
   100% native for wheel/trackpad (including diagonal gestures and momentum),
   touch, keyboard, scrollbar and zoom; nothing calls `preventDefault()` on
   wheel/touch or drives `scrollTo` on the user's behalf.
@@ -380,12 +380,12 @@ untouched); scrolling is finicky/hit-or-miss with trackpad (keyboard is fine)
 - Docs updated; native wheel/diagonal/touch/keyboard scroll and no-snap-rest
   verified via CDP; full regression re-run.
 
-## Fifth pass — sticky tab sub-headers + consistent scroll fades (2026-12-31)
+## Fifth pass, sticky tab sub-headers + consistent scroll fades (2026-12-31)
 
 Owner test notes: (1) GitHub widget should fade like the other cards; (2–6)
 Projects / Experience / About (and Contact for consistency) get a compact
-sticky sub-header under the main header — heading + filters, description hidden
-when stuck — plus smooth, perceptible scroll fade-in for cards from both
+sticky sub-header under the main header, heading + filters, description hidden
+when stuck, plus smooth, perceptible scroll fade-in for cards from both
 bottom and top; (7) case-study body fades per paragraph/block.
 
 - `src/lib/reveal/fade.ts` extracted as the shared fade engine; `Reveal.svelte`
@@ -405,10 +405,10 @@ bottom and top; (7) case-study body fades per paragraph/block.
   - focus fallback, fade in/out from bottom/top on cards and prose, GH fade,
     reduced-motion/no-JS fallbacks, 18/18 sweep, BASE_PATH crawl, builds/tests.
 
-## Skills tab — "The Skill Trail" (branch `feat/skills-trail`, from `feat/pastel-journey-redesign`, 2026-12-31)
+## Skills tab, "The Skill Trail" (branch `feat/skills-trail`, from `feat/pastel-journey-redesign`, 2026-12-31)
 
 Owner brief: add a new **Skills** tab inspired by the interactive-resume
-side-scroller (rleonardi.com/interactive-resume) — not a copy — personalised
+side-scroller (rleonardi.com/interactive-resume), not a copy, personalised
 for a weekend cycling enthusiast, PS5 gamer and Kobo reader, in the existing
 Butter & Plum pastel theme. Tell a 5–8 slide story built only from the resume
 PDF (`resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf`), with the
@@ -419,29 +419,29 @@ hallucinated facts.
 
 Seven stops in reading order (each a full slide):
 
-0. **Start line** — hero (h1, positioning lead, CTAs, player card with
+0. **Start line**, hero (h1, positioning lead, CTAs, player card with
    "Off the clock: Weekend cyclist / PS5 gamer / Kobo reader").
-1. **Level 01 — Cognizant Technology Solutions, Programmer Analyst**
-   (Feb 2016 – May 2018, Pune): reusable components; WCAG interfaces tested
+1. **Level 01, Cognizant Technology Solutions, Programmer Analyst**
+   (Feb 2016 - May 2018, Pune): reusable components; WCAG interfaces tested
    with JAWS, NVDA, TalkBack and VoiceOver for 100,000+ users; shared
    component library across 5+ modules for US-based BFS clients.
-2. **Level 02 — Globant India, Software Designer (Tech Lead)**
-   (May 2018 – May 2022, Pune): React 17 team of 3 (~15% fewer post-release
+2. **Level 02, Globant India, Software Designer (Tech Lead)**
+   (May 2018 - May 2022, Pune): React 17 team of 3 (~15% fewer post-release
    issues); AEM → micro-frontends, JSP + React (nearly 50% smaller bundles and
    faster loads); Three.js / react-three-fiber 360° car visualiser; Angular 8
    airline booking (~30% faster).
-3. **Checkpoint — The skill tree**: all 12 resume skills in 4 branches, rank
+3. **Checkpoint, The skill tree**: all 12 resume skills in 4 branches, rank
    pips (Beginner 1 → Intermediate 2 → Proficient 3 → Advanced 4) + years
    bars, filterable by rank.
-4. **Level 03 — Nagarro Enterprise, Staff Engineer** (Jun 2022 – Jul 2025,
+4. **Level 03, Nagarro Enterprise, Staff Engineer** (Jun 2022 - Jul 2025,
    Pune, remote): Angular 13 → 18 (~10% smaller bundle); Node.js / Express
    mock server (~20% less related effort); 15+ engineers trained on Angular;
    ~10% fewer user-reported bugs.
-5. **Level 04 — UBS Business Solutions, Associate Director (Tech Engineer)**
-   (Aug 2025 – present, Pune): SvelteKit SSR upgrade Svelte 3 → 5; enterprise
+5. **Level 04, UBS Business Solutions, Associate Director (Tech Engineer)**
+   (Aug 2025 - present, Pune): SvelteKit SSR upgrade Svelte 3 → 5; enterprise
    knowledge graph with SPARQL + SvelteFlow; AI-enablement tools for
    structured enterprise data.
-6. **Finish line** — four resume strengths, route timeline (education + four
+6. **Finish line**, four resume strengths, route timeline (education + four
    roles), webinar / articles / talk line, CTAs and "Back to the start ↑".
 
 Rules: story copy paraphrases only resume statements; every number on the
@@ -456,7 +456,7 @@ beyond the three owner-supplied tags; no phone number, no resume PDF.
   a static pastel scene banner (landscape + cyclist) then the 7 stops as
   paper cards. No JS is needed to read anything.
 - **Ride mode** (JS + no reduced motion + `(min-width:1024px) and
-(min-height:736px)`, or `(min-width:1200px) and (min-height:720px)` — the
+(min-height:736px)`, or `(min-width:1200px) and (min-height:720px)`, the
   sizes where every stop is measured to fit):
   `.trail.is-ride` makes a `100svh` sticky stage; native vertical scroll
   (never intercepted) drives `--x` 0→6 through hold zones (panel centred and
@@ -547,7 +547,7 @@ beyond the three owner-supplied tags; no phone number, no resume PDF.
   the stacked story; mobile/a11y polish kept proportional (owner: desktop
   first). Evidence: `TESTING.md` K1–K16; self-review findings F1–F8 there too.
 
-## Sixth pass — fix fades/sticky after client-side navigation (2026-12-31)
+## Sixth pass, fix fades/sticky after client-side navigation (2026-12-31)
 
 Owner report: "scrolling is off again", the GitHub widget doesn't fade like the
 experience cards, and no tab shows cards fading in on scroll. Root cause found
@@ -575,7 +575,7 @@ feeling).
   crawl clean, check 0/0, lint 0, 32 tests (incl. skills'), builds green,
   reduced-motion/no-JS/WebGL-off fallbacks pass.
 
-## Seventh pass — release: docs audit, merge to main, push & Pages (2026-12-31)
+## Seventh pass, release: docs audit, merge to main, push & Pages (2026-12-31)
 
 Owner: review history + all docs, update what is stale, make sure the branch
 has everything from every session, merge to `main` (archive the old `main`),
@@ -597,7 +597,7 @@ push and let it deploy.
   BASE_PATH crawl clean, 18/18 route×viewport sweep (incl. `/skills/`), no
   PDF/resume/private files in `build/`, `npm ci --dry-run` clean.
 
-## Eighth pass — portfolio dedupe + humanise copy (2026-12-31, uncommitted)
+## Eighth pass, portfolio dedupe + humanise copy (2026-12-31, uncommitted)
 
 Owner instruction: solo work, **no commits, no push**; every change stays in
 the working tree for owner review/discard. Goal: each career/project fact is
@@ -644,7 +644,7 @@ facts. Tabs kept: Home, About, Skills, Projects (+detail), Experience
   evidence, About as credibility (strengths, writing/talks, education),
   Contact as the next step. Evidence: `TESTING.md` S1–S4. Still uncommitted.
 
-## Ninth pass — sticky detail breadcrumbs (2027-01-01, owner request, uncommitted)
+## Ninth pass, sticky detail breadcrumbs (2027-01-01, owner request, uncommitted)
 
 - **Goal:** breadcrumbs stay reachable from anywhere on the page. Present
   only on project detail (`/projects/<slug>/`) and experience detail

@@ -2,11 +2,11 @@
 
 ## Current milestone
 
-**"Signal City" redesign complete (2026-12-31)** — replaces the accepted "Ink & signal" build (`331ccb1`). Redesign M1 (foundation + shell), M2 (home), M3 (projects gallery + detail + lightbox), M4 (Experience, case studies, About, Contact, 404) and M5 (site-wide QA, cleanup, docs, fresh critique) are done. Fresh dual-agent re-critique: **32/40** (was 28/40), 0 P0; its 1 P1, 1 P2 and 10 P3 findings were fixed and re-verified (see `CRITIQUE.md` bottom and "Re-critique fixes" below). Checks green on the final tree; nothing pushed or deployed — owner actions only. See the redesign entries at the bottom of this file and `MODEL_HANDOFF.md`.
+**"Signal City" redesign complete (2026-12-31)**, replaces the accepted "Ink & signal" build (`331ccb1`). Redesign M1 (foundation + shell), M2 (home), M3 (projects gallery + detail + lightbox), M4 (Experience, case studies, About, Contact, 404) and M5 (site-wide QA, cleanup, docs, fresh critique) are done. Fresh dual-agent re-critique: **32/40** (was 28/40), 0 P0; its 1 P1, 1 P2 and 10 P3 findings were fixed and re-verified (see `CRITIQUE.md` bottom and "Re-critique fixes" below). Checks green on the final tree; nothing pushed or deployed, owner actions only. See the redesign entries at the bottom of this file and `MODEL_HANDOFF.md`.
 
 ## Log
 
-- 2026-12-30 — Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
+- 2026-12-30, Project docs scaffolded after reading `INSTRUCTIONS.md`, resume
   (`resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf`), local
   project folders in `/Users/harshdeep/Documents/webdev`, and the public
   GitHub profile (`codeabider`). Architecture and content plan recorded in
@@ -14,10 +14,10 @@
 
 ## Verification (2026-12-30)
 
-- `npm run check` — 0 errors, 0 warnings.
-- `npm run test` — 12 passed (content integrity: 8 projects, unique slugs, required fields, valid categories, related slugs exist, gallery files exist, illustrations labelled, honest links, 4 case studies newest-first all needsReview, profile links, no phone/TODO/lorem/PDF, og-image 1200×630).
-- `npm run lint` — exit 0.
-- `npm run build` and `BASE_PATH=/portfolio npm run build` — both succeed; 17 prerendered `index.html` routes + `404.html`.
+- `npm run check`, 0 errors, 0 warnings.
+- `npm run test`, 12 passed (content integrity: 8 projects, unique slugs, required fields, valid categories, related slugs exist, gallery files exist, illustrations labelled, honest links, 4 case studies newest-first all needsReview, profile links, no phone/TODO/lorem/PDF, og-image 1200×630).
+- `npm run lint`, exit 0.
+- `npm run build` and `BASE_PATH=/portfolio npm run build`, both succeed; 17 prerendered `index.html` routes + `404.html`.
 - BASE_PATH build: no unprefixed `href="/projects|experience|about|contact|favicon"` or `src` in HTML; all `/portfolio/`-prefixed; canonical/OG absolute.
 - Served `build/` under `/portfolio/`: all 8 checked URLs 200; unknown path → HTTP 404 with the Svelte `404.html` fallback (client-rendered).
 - CDP interaction checks: `?category=RAG` filter → aria-pressed=true, 2 cards, URL synced; lightbox opens, focus lands on close button, Esc closes.
@@ -29,7 +29,7 @@
 
 - None (owner review of case studies and optional asset upgrades tracked in MISSING_INFO.md).
 
-## Remediation cycle 2 — final (2026-12-30)
+## Remediation cycle 2, final (2026-12-30)
 
 - `prefixBase` now takes an explicit base (`basePath = base` default) and uses
   `/\b(href|src)="\/(?!\/)[^"]*"/g`, so bare `href="/"` is prefixed too.
@@ -41,7 +41,7 @@
 - Verification: check 0/0, test 16 passed (2 files), lint exit 0, build +
   BASE_PATH build green, 0 unprefixed internal links.
 
-## Remediation cycle 1 — verification evidence (2026-12-30)
+## Remediation cycle 1, verification evidence (2026-12-30)
 
 - `npm run check` 0 errors / 0 warnings; `npm run test` 14 passed (2 files);
   `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build`
@@ -74,11 +74,11 @@
 
 ## Log (continued)
 
-- 2026-12-30 — M1 committed: `5f9c5c6 feat: scaffold SvelteKit portfolio with typed content layer`.
-- 2026-12-30 — M2–M4 committed: `25ce54d feat: complete all routes, assets, docs and GitHub Pages workflow` (includes check/test/lint/build fixes and the "All 8" + Reveal-fallback fixes).
-- 2026-12-30 — Final verification as recorded above. git status clean at end of session.
+- 2026-12-30, M1 committed: `5f9c5c6 feat: scaffold SvelteKit portfolio with typed content layer`.
+- 2026-12-30, M2–M4 committed: `25ce54d feat: complete all routes, assets, docs and GitHub Pages workflow` (includes check/test/lint/build fixes and the "All 8" + Reveal-fallback fixes).
+- 2026-12-30, Final verification as recorded above. git status clean at end of session.
 
-## Final acceptance — orchestrator (2026-12-30)
+## Final acceptance, orchestrator (2026-12-30)
 
 - Independent review (`reviewer`): 1 High (projects filter history/state), 2 Medium (lightbox focus trap/inert/scroll lock; tests blocking documented workflow), plus Lows. All fixed by implementer in remediation cycles 1–2; focused re-review of the delta confirmed all prior findings resolved; the 2 new Lows in the delta were fixed in cycle 2.
 - Final verification re-run by orchestrator on HEAD `331ccb1`: `npm run check` 0/0; `npm run test` 16 passed (content 12 + markdown 4); `npm run lint` exit 0; `npm run build` and `BASE_PATH=/portfolio npm run build` succeed; link crawl 17 routes + 404.html, 0 broken routes/assets, 0 unprefixed internal URLs; no PDF/phone in `build/`; `resume/` ignored and untracked; `git status` clean.
@@ -88,7 +88,7 @@
 
 ## Next steps
 
-- Owner: review case studies (clear `needsReview` where approved — tests no longer require them to stay true), optionally supply article URLs / local-project demos; then push to `codeabider/portfolio` and enable GitHub Pages (see DEPLOYMENT.md). Remaining owner decisions are listed in MISSING_INFO.md.
+- Owner: review case studies (clear `needsReview` where approved, tests no longer require them to stay true), optionally supply article URLs / local-project demos; then push to `codeabider/portfolio` and enable GitHub Pages (see DEPLOYMENT.md). Remaining owner decisions are listed in MISSING_INFO.md.
 
 ## Impeccable init (2026-12-30)
 
@@ -98,15 +98,15 @@
 - Docs-only session: no UI, content, dependency, test, or build changes; verification was not re-run. Commit `f88a885`.
 - `DESIGN.md` was intentionally not created; recording or replacing the visual world belongs to `document`/`new-work`.
 
-## Impeccable critique — handoff target (2026-12-30)
+## Impeccable critique, handoff target (2026-12-30)
 
 - Dual-pass critique of the whole portfolio (independent design review + independent detector/browser evidence), docs-only: no site code, content, tests, or build changed. Committed report/evidence/handoff target in `CRITIQUE.md` (`f5adc11`); Impeccable archive at `.impeccable/critique/2026-12-30T14-05-26Z__src-routes.md` (gitignored runtime state).
-- Result: design health 28/40, acceptable (one Fix-first issue caps the band); 24 findings — 1 Fix first (home order buries employer credibility; first employer ~4.8 desktop / ~7.9 mobile screens down), 11 Worth fixing, 12 Polish. New from detector: 10.88px functional labels on 5 pages (58 instances) and long lines on 4 more page types (17 instances); heading skip/stragglers matched review.
+- Result: design health 28/40, acceptable (one Fix-first issue caps the band); 24 findings, 1 Fix first (home order buries employer credibility; first employer ~4.8 desktop / ~7.9 mobile screens down), 11 Worth fixing, 12 Polish. New from detector: 10.88px functional labels on 5 pages (58 instances) and long lines on 4 more page types (17 instances); heading skip/stragglers matched review.
 - Detector/browser evidence: source scan 0 findings on 19 files (regex-only caveat); 14 URL scans (7 valid pages × 2 viewports) → 167 raw findings across 10 rules; 404 URL scans refused by detector; overlay succeeded on 5 pages; 16 align + 16 optical runs → 0 confirmed misses (9 align hits all false positives after 1x crop inspection); 16 screenshots; 0 console errors/warnings, 0 failed requests, 0 horizontal overflow.
 - Process notes: design-review subagent's report was recovered from the child session transcript after its handoff failed; subagent then stopped at owner request. Preview dev server (:4173) and live-server (:8400) stopped. Verification checks were not re-run (docs-only).
 - Next: fixes deferred to a fresh session/model; start from `CRITIQUE.md` + `PRODUCT.md` and see `MODEL_HANDOFF.md`.
 
-## Redesign M1 — Foundation + shell (2026-12-30)
+## Redesign M1, Foundation + shell (2026-12-30)
 
 - Replaced "Ink & signal" with "Signal City": obsidian-blue surfaces,
   electric cyan `#2fe6ff` + magenta spark `#ff4fd8`, Space Grotesk display
@@ -122,24 +122,24 @@
   non-reduced-motion only, native cursor kept).
 - Header/footer rebuilt: glass 68px header, SVG menu icon, always-rendered
   mobile nav shown via `.menu-open` and via `@media (scripting: none)`
-  (button hidden) — no-JS 390px navigation works. Footer hosting claim
+  (button hidden), no-JS 390px navigation works. Footer hosting claim
   removed: "Built with SvelteKit · static site."
 - Created `DESIGN.md` from the built tokens; updated `PLAN.md` design
   direction + redesign M1–M5.
 - Verification: check 0/0, test 16 passed, lint exit 0, `npm run build` and
   `BASE_PATH=/portfolio npm run build` succeed; fonts resolve under
   `/portfolio/` at root and nested depths. `impeccable shot` home at
-  1440×900 and 390×844 inspected — new world renders, mobile wraps cleanly
+  1440×900 and 390×844 inspected, new world renders, mobile wraps cleanly
   (earlier plain `--window-size` capture used a wrong server root and was
   discarded). No-JS dump-dom against the `/portfolio/` build contains
   `#mobile-nav` with all 4 links and no hosting claim. Source detect: only
   advisories (grid backdrop is intentional blueprint surface; 4px focus
-  radius) — no critical/high/medium. URL detect on home: eyebrow/kicker hits
+  radius), no critical/high/medium. URL detect on home: eyebrow/kicker hits
   are the explicitly-ignored intentional advisories; hero lead line-length
   fixed by tightening the measure to 64ch.
 - Next: M2 home redesign.
 
-## Redesign M2 — Home (2026-12-30)
+## Redesign M2, Home (2026-12-30)
 
 - New order: hero (compact, "Frontend-first, AI applied" positioning tag,
   no duplicated meta strip) → 02 proof/timeline (sticky intro on desktop,
@@ -157,13 +157,13 @@
   green. `impeccable shot` 1440×900 + 390×844: hero, first employer,
   gallery controls and first card render correctly; mobile wraps cleanly.
   URL detect 1440×900: 11 findings, all intentional advisories
-  (eyebrow/kicker, numbered sections, em-dashes, grid backdrop) — no
+  (eyebrow/kicker, numbered sections, em-dashes, grid backdrop), no
   undersized text, line-length or straggler hits. Note: full-page
   capture shows Reveal-hidden below-fold text (capture artifact; reveals
   fire on scroll / tall viewport, as in the tall-viewport capture).
 - Next: M3 projects gallery + detail + lightbox.
 
-## Redesign M3 — Projects gallery + detail + lightbox (2026-12-31)
+## Redesign M3, Projects gallery + detail + lightbox (2026-12-31)
 
 - **ProjectCard** (finishes the interrupted uncommitted change): `level` prop
   (index cards render `<h2>`, home/related stay `<h3>`); overlay badges removed;
@@ -176,7 +176,7 @@
   don't hit hero scale.
 - **Projects index:** lead rewritten (no "each one local-first", no "the
   preview says so"): "A mix of local-first tools, applied AI and front-end
-  builds — each documented honestly, including what is still pending.
+  builds, each documented honestly, including what is still pending.
   Local-only projects have no public repo, and their cards say so." Filters
   reduced 6 → 4 (All, Frontend, AI Agents, RAG; every project matches at
   least one); per-chip counts removed; `role="status"` line "Showing X of 8
@@ -207,7 +207,7 @@
   swapped to Signal City tokens (ink, surface ramp, cyan, amber, magenta-free),
   layer/note labels 13px, connector arrow is an SVG chevron instead of a
   unicode glyph. All 7 `illustration.svg` files recolored with the same
-  mapping (no geometry/content edits; baked-in "ILLUSTRATIVE PREVIEW — NOT A
+  mapping (no geometry/content edits; baked-in "ILLUSTRATIVE PREVIEW, NOT A
   SCREENSHOT" caption retained; serif chat labels → Helvetica Neue/Arial).
 - **Verification (root build served at 127.0.0.1:4173, CDP + headless Chrome):**
   `npm run check` 0/0, `npm run test` 16 passed, `npm run lint` exit 0;
@@ -228,9 +228,9 @@
   kept on the pressed chip, `?category=AI+Agents` URL sync. Reduced motion:
   reveals at opacity 1 with transition disabled.
 - Commit: see `feat: redesign projects gallery, detail page and lightbox`.
-- Next: M4 — Experience + case studies + About + Contact + 404.
+- Next: M4, Experience + case studies + About + Contact + 404.
 
-## Redesign M4 — Experience, case studies, About, Contact, 404 (2026-12-31)
+## Redesign M4, Experience, case studies, About, Contact, 404 (2026-12-31)
 
 - **Token cleanup:** `--sage`, `--copper`, old green-black rgba borders and
   the lime accent shadow are gone from `src/`; all remaining pages/components
@@ -239,7 +239,7 @@
 - **Experience list:** timeline selectors are child combinators
   (`.timeline > li`, `.timeline > li::before`) so nested bullets no longer
   inherit the rail, dots, border or padding; `.role-head` aligns the badge to
-  flex-start and uses `badge-warn` — "Draft · review" renders as a
+  flex-start and uses `badge-warn`, "Draft · review" renders as a
   147×33px pill on desktop / 156×35px on mobile; summary, bullets, company
   note and teaser copy capped at `var(--measure)` (64ch); `.t-company` 13px;
   teaser `h2` scaled down from display size; cyan list markers.
@@ -255,19 +255,19 @@
   Angular 13 → 18 / Svelte 3 → 5, monolith → micro-frontends, shared
   component libraries; Node.js mock server ~20% effort cut, Angular training
   for 15+ engineers, Svelte & SvelteKit webinar); Writing list gains
-  "Not linked here yet — ask me for a copy or a link." and Talks gains "No
+  "Not linked here yet, ask me for a copy or a link." and Talks gains "No
   recording or slides linked yet." (no links invented); new next-step band
   after Education linking to `/experience/` and `/contact/`; section h2s
   scaled to section size; intro, lists, notes and education copy at 64ch;
   writing titles balanced; cyan list markers.
 - **Contact + CopyEmail:** failure message is cause-neutral ("Couldn't copy
-  automatically — the address is selected, press Ctrl/Cmd + C.") and there is
+  automatically, the address is selected, press Ctrl/Cmd + C.") and there is
   one live region only (the button label stays "Copy email", no `aria-live`
   on the button; status turns amber on failure and focuses + selects the
   input); input and full-width button are deliberately stacked (307px wide
   in the 360px card at 1440, 305px at 390) so nothing wraps unexpectedly;
   contact card `h2`s 1.35rem; note muted at 64ch; cards get cyan markers.
-- **404:** no change needed — already uses Signal City tokens; verified H1 +
+- **404:** no change needed, already uses Signal City tokens; verified H1 +
   three CTAs, 0 overflow, 0 sub-13px text.
 - **Verification (root build, CDP headless Chrome at 1440×900 and 390×844):**
   check 0/0, test 16 passed, lint exit 0, build + BASE_PATH build green.
@@ -281,9 +281,9 @@
   cause-neutral status, input focused with selection [0,19], status class
   `failed`; input/button stacked at both viewports; 0 overflow. 404: clean.
 - Commit: see `feat: redesign experience, case study, about and contact pages`.
-- Next: M5 — site-wide QA, cleanup, docs and fresh critique.
+- Next: M5, site-wide QA, cleanup, docs and fresh critique.
 
-## Redesign M5 — Site-wide QA, cleanup, docs (2026-12-31)
+## Redesign M5, Site-wide QA, cleanup, docs (2026-12-31)
 
 - **Automated checks (final tree):** `npm run check` 0 errors / 0 warnings;
   `npm run test` 16 passed (2 files); `npm run lint` exit 0; `npm run build`
@@ -295,7 +295,7 @@
   overflow, 0 functional text below 13px, 0 heading-level skips, exactly one
   H1 and alt text on every image. (Navigating straight to `/404.html` on the
   static server logs one expected SvelteKit "Not found" console error because
-  that URL is not a route — probe artifact only.)
+  that URL is not a route, probe artifact only.)
 - **No-JS at 390×844** (`/`, `/about/`, `/projects/`): `#mobile-nav` display
   block with Work / Experience / About / Contact links, menu button hidden,
   `.reveal` opacity 1, all 8 project cards present.
@@ -343,12 +343,12 @@
 
 ## Re-critique fixes (2026-12-31, after the dual-agent re-critique)
 
-- **F1 (P1) — no-JS mobile header covered the hero:** in
+- **F1 (P1), no-JS mobile header covered the hero:** in
   `@media (scripting: none) and (max-width: 720px)` the header is now
   `position: static` and `main` has `padding-top: 0`. Verified at 390×844 with
   scripting disabled: header 347px flows above the page, H1 top 418px on `/`
   and 426px on `/about/` (below the header), reveals opacity 1, 4 nav links.
-- **F2 (P2) — gallery autoplay/toggle:** AutoGallery auto-starts only on fine
+- **F2 (P2), gallery autoplay/toggle:** AutoGallery auto-starts only on fine
   pointers and wide screens (touch/narrow starts still); any manual
   scroll/drag/pointerdown sets `auto = false` permanently until re-enabled; the
   toggle is now a visible "Auto-scroll" pill with constant name and
@@ -356,38 +356,38 @@
   desktop `aria-pressed=true`, scrollLeft 0 → 540px in 4.3s, 0 movement after
   toggle; pointerdown → `aria-pressed=false`; mobile starts `false` with
   scrollLeft 0 after 4.3s, pressing Play scrolls 348px.
-- **F3 / B1 (P3) — lightbox enlargement:** phone dialog hugs its content
+- **F3 / B1 (P3), lightbox enlargement:** phone dialog hugs its content
   (390×413 centered, painted image 390×243 vs inline 356×223, no letterbox
   bands; landscape 844×390 shows 430×268 inside the box); desktop dialog
   widened to 1400px → painted 1181×738 vs inline 1118×699 at 1440×900 (at
   1280×800 the inline preview already fills the viewport, so the lightbox
-  cannot exceed it — recorded limit).
-- **F4 (P3) — 44px targets:** wordmark 44×44, desktop nav links 44px tall,
+  cannot exceed it, recorded limit).
+- **F4 (P3), 44px targets:** wordmark 44×44, desktop nav links 44px tall,
   footer links 44px tall (menu button, gallery controls, lightbox controls
   already 44px).
-- **F5 (P3) — DESIGN.md drift:** tags/metadata strips documented as mono mixed
+- **F5 (P3), DESIGN.md drift:** tags/metadata strips documented as mono mixed
   case; accent-badge meaning and lightbox/gallery behaviour updated.
-- **F6 (P3) — no-JS filters:** `.toolbar` hidden under `scripting: none` with
+- **F6 (P3), no-JS filters:** `.toolbar` hidden under `scripting: none` with
   static note "All 8 projects are listed below; category filtering needs
   JavaScript." (verified display none/block, 8 cards).
-- **F7 (P3) — accent badge meaning:** `Screenshot` badge neutral on cards;
+- **F7 (P3), accent badge meaning:** `Screenshot` badge neutral on cards;
   detail header kind neutral, accent only on status starting "Live"
   (birthday-card / workout-tracker accent, magical-companion none).
-- **F8/F9 (P3) — Experience list:** duplicated summary paragraph removed from
+- **F8/F9 (P3), Experience list:** duplicated summary paragraph removed from
   list cards; amber per-card badge replaced by a quiet muted mono
   "Draft · pending review" note (4 notes, color #9db1d4, 0 amber badges, 0
   summaries); amber notice stays on case-study pages; page lead still
   discloses.
-- **F10 (P3) — Contact email card:** email link + compact "Copy" button on one
+- **F10 (P3), Contact email card:** email link + compact "Copy" button on one
   line (link 171px + button 71×44, same row at 1440 and 390); readonly input
   only rendered after a failed copy (307px wide, focused, selection [0,19]);
   one live region; success leaves the input out of the DOM.
-- **F12 (P3) — glosses:** "RAG = retrieval-augmented generation — answers
+- **F12 (P3), glosses:** "RAG = retrieval-augmented generation, answers
   grounded in your own documents." under the projects filters; home AI row now
   opens "Retrieval-augmented generation (RAG): …".
-- **B2 — invalid filter URL:** `?category=Bogus` now normalises to `/projects/`
+- **B2, invalid filter URL:** `?category=Bogus` now normalises to `/projects/`
   (All pressed, 8 cards); `?category=RAG` deep link unchanged (2 cards).
-- **F11 — hidden scrollbars:** accepted as a deliberate design decision
+- **F11, hidden scrollbars:** accepted as a deliberate design decision
   (PLAN redesign M1, DESIGN.md); noted in `CRITIQUE.md`.
 - **Re-verification after fixes:** check 0/0, test 16 passed, lint exit 0,
   build + BASE_PATH build green, BASE_PATH crawl clean (8 routes 200 + 404,
@@ -414,14 +414,14 @@
   `Profile.talks: TalkItem[]`.
 - `content/profile.ts`: the five writing items carry their Medium URLs; the
   UINXT talk carries its YouTube URL. The resume PDF itself is still not
-  published — only the six public URLs were copied.
+  published, only the six public URLs were copied.
 - `/about/`: Writing and Talks items render as external links
   (`target="_blank" rel="noopener noreferrer"`, accent cyan, `↗` aria-hidden)
   when `href` is present; the "Not linked here yet…" and "No recording or
   slides linked yet." notes now render only if an item lacks a link (so both
   are gone for the current content). Experience teaser updated: "Five
   technical articles on Medium and a UINXT 2021 India Edition bonus talk on
-  Svelte, recorded on YouTube — all linked from the About page."
+  Svelte, recorded on YouTube, all linked from the About page."
 - Tests: new `writing and talks link to public sources` (≥5 writing items and
   ≥1 talk, each with a non-empty title and `https://` href) → **17 tests pass**.
 - Docs: `MISSING_INFO.md` marks both Writing items done; `PRODUCT.md` open
@@ -433,14 +433,14 @@
   0 text <13px; screenshots reviewed.
 - Commit: see `feat: link Medium articles and UINXT talk from About`.
 
-## Scroll feel upgrade — smooth glide + scroll story (2026-12-31)
+## Scroll feel upgrade, smooth glide + scroll story (2026-12-31)
 
 - Owner asked for a fancier "slide scroll" feel. Options (smooth glide,
   slide-snap sections, both, animations only) were offered; owner chose
   **smooth glide + scroll story**, which keeps free-wheel reading and the
   spirit of "no scroll hijacking". After a first pass the owner said it felt
   unchanged and asked for **sections that fade in/out in both scroll
-  directions** ("no v-scroll", i.e. keep native scrolling — approved).
+  directions** ("no v-scroll", i.e. keep native scrolling, approved).
 - New `SmoothScroll.svelte`: wheel/trackpad input is eased into an inertial
   glide (exponential approach, ~200ms time constant, the last few px snap so
   the landing is exact). It intercepts wheel input only on fine pointers and
@@ -461,7 +461,7 @@
   page does not scroll (404); decorative (`aria-hidden`).
 - `Reveal.svelte` rewritten as a **scroll-linked two-way fade** driven by one
   shared rAF loop: every Reveal's opacity/transform derives from its viewport
-  position — brightens entering from below (26px travel over a 140–320px
+  position, brightens entering from below (26px travel over a 140–320px
   zone), dims as it leaves above, fully reversible in both directions.
   - CSS keeps content visible by default: without JavaScript or with
     reduced motion nothing is ever hidden (verified opacity 1 /
@@ -487,14 +487,14 @@
   findings; 20 URL scans → **38 raw findings** (20 warning + 18 advisory,
   0 error): intentional eyebrow system (hero-eyebrow-chip 10 +
   kicker-above-heading 10) and intentional advisories (em-dash 8,
-  numbered-section-labels 8, grid background 2) — the 7 transient
+  numbered-section-labels 8, grid background 2), the 7 transient
   low-contrast warnings seen with an earlier mid-fade draft are gone after
   the initial-viewport rule; no undersized-text / line-length / heading /
   straggler findings. `measure align`/`optical` not re-run (motion-only).
 - Commits: `feat: smooth glide scrolling and scroll-story motion` (a8dca91)
   and the follow-up checkpoint commit (see git log).
 
-## Pastel Journey M1 — Design foundation (2026-12-31, branch `feat/pastel-journey-redesign`)
+## Pastel Journey M1, Design foundation (2026-12-31, branch `feat/pastel-journey-redesign`)
 
 - Branch cut from `main` at `9425bfe`; planned in `0f724f7` (+ `three`,
   `@fontsource-variable/fraunces` installed as dev deps for Vite bundling).
@@ -507,7 +507,7 @@
   pre-paint theme bootstrap from `localStorage.theme`, theme-color updated.
 - `+layout.svelte`: theme toggle (🌙/☀️ SVG, 44px, label reflects action),
   persists + navigates; header/monogram/nav/footer restyled via tokens.
-- `CursorRing.svelte`: new "pastel pebble" pointer — trailing iris ring +
+- `CursorRing.svelte`: new "pastel pebble" pointer, trailing iris ring +
   inner terracotta dot, opens/tints on interactive targets, shrinks on press;
   hidden for coarse pointers and reduced motion; native cursor kept.
 - Hardcoded Signal City colours replaced with tokens in `ScrollProgress`,
@@ -515,12 +515,12 @@
   `projects/+page`, `projects/[slug]/+page`, `experience/[slug]/+page`.
 - Verified (CDP, build served on 4173): day/night screenshots of About,
   Contact, Experience, Projects, project detail, case study, 404 at 1440×900
-  and mobile 390×844 day/night — 0 horizontal overflow, 1 H1 each; toggle
+  and mobile 390×844 day/night, 0 horizontal overflow, 1 H1 each; toggle
   day→night sets `data-theme=night` + localStorage + label + theme-color,
   survives client nav and reload; Fraunces renders; check 0/0, 17 tests, lint
   0, build green.
 
-## Pastel Journey M2 — 3D journey scene (2026-12-31)
+## Pastel Journey M2, 3D journey scene (2026-12-31)
 
 - `src/lib/scene/journey.ts`: procedural three.js low-poly world (no external
   assets): faceted terrain with country quilt fields → forest → wildflower
@@ -548,13 +548,13 @@
   lights raised; check 0/0, lint 0, build green.
 - SignalField (canvas hero) is superseded by the scene and removed from home.
 
-## Pastel Journey M3 — Home journey layout (2026-12-31)
+## Pastel Journey M3, Home journey layout (2026-12-31)
 
 - `src/routes/+page.svelte` rewritten around the fixed scene:
   01 hero (eyebrow, name, role, positioning tag, lead, both CTAs, new
-  "Scroll — the journey begins" cue with animated line), 02 highlights as a
+  "Scroll, the journey begins" cue with animated line), 02 highlights as a
   single-card pinned stack (each step 100svh, card sticky at 27vh, per-step
-  `--xp-o` cross-fade on rAF scroll; JS + non-reduced-motion only — otherwise
+  `--xp-o` cross-fade on rAF scroll; JS + non-reduced-motion only, otherwise
   a plain visible list), 03 featured projects as a 2-column grid (4 cards,
   2 rows; lead updated from "scroll the gallery, or let it drift" to "scroll
   for the full set", the only necessary copy change), 04 AI list, 05 contact
@@ -567,7 +567,7 @@
   70vw centred for hero + XP cards, 84vw frosted "paper plates" for section
   headers / AI list, project cards 86vw; footer transparent on home so the
   stage's veil fades into it.
-- Layout: home footer gets `.is-home` — on desktop confined to the left 70vw
+- Layout: home footer gets `.is-home`, on desktop confined to the left 70vw
   with a right-fading background so the night beach scene survives to the
   bottom edge; mobile footer transparent.
 - Removed now-unused `AutoGallery.svelte`, `Parallax.svelte` (and the stale
@@ -577,15 +577,15 @@
   above the mobile copy; mobile mask/veil adjusted (scene visible to ~58%,
   bg from 58%).
 - Verified (CDP, build on 4173): desktop 1440×900 at p=0/.15/.30/.45/.60/
-  .75/.88/1 — 0 overflow, 2 columns of 357px cards, exactly one XP card at
+  .75/.88/1, 0 overflow, 2 columns of 357px cards, exactly one XP card at
   opacity 1 at p=.15/.30/.45, sunrise hero → forest XP cards → sunset
   projects → night AI list → night beach finale with moon, stars, palm,
   headlights and contact panel + footer in the left column; mobile 390×844
-  at p=0/.20/.36/.62/.76/.86/1 — 0 overflow, car at top-centre in the hero,
+  at p=0/.20/.36/.62/.76/.86/1, 0 overflow, car at top-centre in the hero,
   XP card readable, frosted AI plate legible, still one card per step; no
   console errors. check 0/0, lint 0, build green.
 
-## Pastel Journey M4 — Palette consistency, fallback fixes, QA and docs (2026-12-31)
+## Pastel Journey M4, Palette consistency, fallback fixes, QA and docs (2026-12-31)
 
 - Palette consistency: all 7 original SVG project previews recoloured from the
   Signal City hex/rgba set to the Pastel Journey tokens (cream panels, ink
@@ -622,7 +622,7 @@
   `PLAN.md` (milestones + scope decisions), `TESTING.md` (P1–P12 statuses +
   review log), `MODEL_HANDOFF.md`.
 
-## Pastel Journey — second pass (owner review notes 1–8, 2026-12-31)
+## Pastel Journey, second pass (owner review notes 1–8, 2026-12-31)
 
 Owner notes: (1) sea/beach on the right of the road, camera further up /
 zoomed out + UI controls to tweak, (2) 03 featured projects as 2-per-row
@@ -632,14 +632,14 @@ below, (6) same init/scroll animation on Work + Experience as About +
 Contact, (7) all 4 tabs fade cards in/out and settle snapped, (8) lighter,
 more controlled wheel glide.
 
-### N1 — Coastal finale, zoomed-out camera, Scene tuner
+### N1, Coastal finale, zoomed-out camera, Scene tuner
 
 - `src/lib/scene/settings.ts` (three-free): `JourneySettings` (height, back,
   look, fov, shift), limits, defaults `{ height: 88, back: 28, look: -6,
 fov: 36, shift: 7 }`, sanitizer/clamp helpers.
 - `journey.ts`: route re-routed so the last leg runs along the coast (hills
   ≈ z −430, then a coastal lane around x 0–4 to z −520); the sea now sits to
-  the **right (+X)** of that road — `seaEdgeX(z)` gates the shoreline in from
+  the **right (+X)** of that road, `seaEdgeX(z)` gates the shoreline in from
   the right between z −350 and −430 and then runs parallel with a gentle
   wave; beach is 30 units inland; sea mesh re-centred to the east side with
   shallow→deep colour by distance from the shoreline; palms (14) and beach
@@ -659,10 +659,10 @@ fov: 36, shift: 7 }`, sanitizer/clamp helpers.
   palms, umbrellas and headlight beams; tuner opens, slider changes persist
   across reload and Reset restores defaults (88/28/−6/36/7); 0 console errors.
 
-### N2 — Home stacks: work rows pinned, settle-snap, descending numbers, trail
+### N2, Home stacks: work rows pinned, settle-snap, descending numbers, trail
 
 - `src/lib/scroll/bus.ts` (`gliding` / `snapping` flags) and
-  `src/lib/scroll/snap.ts` (`installSettleSnap`): shared idle settle-snap —
+  `src/lib/scroll/snap.ts` (`installSettleSnap`): shared idle settle-snap, 
   when scrolling rests with the element owning the viewport centre half-faded
   (< 0.985), animate (ease-out cubic, 240–520ms) to its nearest fully-visible
   position; never runs while the wheel glide, touch or keys are active; any
@@ -689,14 +689,14 @@ fov: 36, shift: 7 }`, sanitizer/clamp helpers.
   of 163px cards, 0 overflow, snap settles (596 → 6023, op 1.000). check 0/0,
   lint 0, build green, 0 console errors.
 
-### N3 — Inner-page consistency: init cascade, card fades, ghost-free settle
+### N3, Inner-page consistency: init cascade, card fades, ghost-free settle
 
 - `Reveal.svelte` gained a `snap` prop rendering `data-snap` on its wrapper.
   `SettleSnap.svelte` (used on `/projects/`, `/experience/`, `/about/`,
   `/contact/`) runs a settle pass when scrolling rests: any `[data-snap]`
   chapter that is visible and still half-faded (0.025 < opacity < 0.985) at a
-  viewport edge is resolved by the smallest move — pull it fully in or push
-  it fully out of the fade zone (≤ half the fade window, ~135px desktop) —
+  viewport edge is resolved by the smallest move, pull it fully in or push
+  it fully out of the fade zone (≤ half the fade window, ~135px desktop), 
   via the shared ease-out snap; reduced motion opts out.
 - Work (`/projects/`): intro block is now `<Reveal stagger snap>` with the
   toolbar inside it (filters, "Showing…" and gloss cascade in like About /
@@ -704,7 +704,7 @@ fov: 36, shift: 7 }`, sanitizer/clamp helpers.
   (one-shot rise on first appearance + scroll-linked fade in/out); empty
   state wrapped too.
 - Experience: intro, each role card and the teaser are `<Reveal stagger snap>`
-  — same init cascade as About/Contact.
+, same init cascade as About/Contact.
 - About: skills split into a staggered header + one `<Reveal stagger snap>`
   per skill card (equal-height flex cards); writing/talks columns, each
   education card (new `.edu-list` wrapper) and the next-step band all use
@@ -718,7 +718,7 @@ fov: 36, shift: 7 }`, sanitizer/clamp helpers.
   before y 547 with a top-edge ghost at opacity 0.056 → settled y 562, zero
   visible half-faded chapters; 0 console errors; 0 horizontal overflow.
 
-### N4 — Lighter, bounded wheel glide
+### N4, Lighter, bounded wheel glide
 
 - `SmoothScroll.svelte`: exponential time constant 200ms → 120ms; a wheel
   "gesture" (events less than 200ms apart) can travel at most ~0.85 viewport
@@ -728,7 +728,7 @@ fov: 36, shift: 7 }`, sanitizer/clamp helpers.
   parallel burst of 10×120px (1200px requested) → settles at ~765px
   (0.85 × 900); 25×160px burst → still ≈ one viewport.
 
-### N5 — "Butter & Plum" palette + Outfit type + scene colour refresh (inspiration image)
+### N5, "Butter & Plum" palette + Outfit type + scene colour refresh (inspiration image)
 
 Owner supplied an inspiration reference (butter-cream page, deep plum type and
 pill button, rounded geometric sans, pastel clay-like 3D scene with a coral
@@ -750,7 +750,7 @@ the layout and unboxed scene, adopt the colours/fonts/scene tones.
 - Night tokens: deep aubergine ground `#1d1329` / surfaces `#2a1d3d` →
   `#40305a`, cream ink `#fbf2e2`, butter-gold accent `#f6ce8e` (ink `#2a1630`),
   teal accent-2 `#86d9d2`; app.html + toggle theme-color updated.
-- Scene (`journey.ts`): palette warmed/refreshed — turquoise sea (`#a6ede2` →
+- Scene (`journey.ts`): palette warmed/refreshed, turquoise sea (`#a6ede2` →
   `#3fc4cf`), grey road `#b7b4c3` with white edge lines and white dashes, paler
   golden sand, richer pastel greens, coral car `#ef8a76` with plum glass; new
   instanced wildflower beds (≈190 clusters, 6 colours) scattered along both
@@ -770,7 +770,7 @@ the layout and unboxed scene, adopt the colours/fonts/scene tones.
   header/nav, cursor hidden), reduced motion and WebGL-off fallbacks still
   pass; check 0/0, lint 0, 17 tests, build green.
 
-### N6 — Second-pass regression fix, final QA, docs (2026-12-31)
+### N6, Second-pass regression fix, final QA, docs (2026-12-31)
 
 - Fixed a regression found in self-review: after a settle-snap, SmoothScroll's
   `lastSetY` was stale, so the first wheel tick after a snap could cancel its
@@ -788,10 +788,10 @@ build` green; crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed; 18/18
   `PRODUCT.md`, `KNOWLEDGE.md`, `PLAN.md`, `TESTING.md` (Q1–Q10 + review),
   `MODEL_HANDOFF.md`.
 
-## Third pass — GitHub activity panel + video preview slot (2026-12-31)
+## Third pass, GitHub activity panel + video preview slot (2026-12-31)
 
 - `scripts/fetch-github-activity.mjs` (new, no deps): fetches the public
-  contribution calendar (`github.com/users/codeabider/contributions` — 369
+  contribution calendar (`github.com/users/codeabider/contributions`, 369
   day cells with level + tooltip count), profile (37 public repos, joined 2016) and public events from the GitHub REST API; counts commits for repos
   active in the last 30 days via `/repos/:owner/:repo/commits?since=` (the
   events feed no longer carries commit counts). Writes the typed snapshot
@@ -805,7 +805,7 @@ build` green; crawl 8 routes 200 + 404 + 9 assets + 0 unprefixed; 18/18
   `GITHUB_TOKEN` and `continue-on-error: true`). Push to `main` still
   builds + deploys to Pages under `/portfolio/`.
 - `GitHubActivity.svelte` (new) on the home page between 03 and 04:
-  "GitHub — live from the profile" card with "81 contributions in the last
+  "GitHub, live from the profile" card with "81 contributions in the last
   year", stats sub-line, 53-week heatmap (teal ramp, month + weekday labels,
   Less→More legend, per-cell tooltips, aria-label summary), "Created 40
   commits in 1 repository · last 30 days" with a teal→plum bar, recent
@@ -827,7 +827,7 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
   - LFS caveat), `README.md`, `DESIGN.md`, `KNOWLEDGE.md`, `PLAN.md`,
     `TESTING.md` (G1–G7), `MODEL_HANDOFF.md`.
 
-## Fourth pass — simplify scrolling + default pointer (2026-12-31)
+## Fourth pass, simplify scrolling + default pointer (2026-12-31)
 
 - Owner feedback: custom pointer looked buggy → restore the default pointer
   (leave selection highlight); trackpad scrolling was hit-or-miss/finicky
@@ -843,7 +843,7 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
   scene progress, stack `--stack-o` cross-fade and Reveal fades.
 - Stack cross-fade hand-over narrowed to ±0.025 viewport (≈±22px at 900px),
   so a card holds full opacity until the midpoint and the next is opaque a
-  few pixels later — reads as a snap-in-place without moving the scroll.
+  few pixels later, reads as a snap-in-place without moving the scroll.
   Reveal fade window tightened to `clamp(90px, 16vh, 180px)` so resting cards
   are opaque except within ~140px of the viewport edge.
 - Verified (CDP): `/about/` wheel events `defaultPrevented: false`, scrollY
@@ -874,7 +874,7 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
   refreshed 2026-12-31T10:04Z). Docs updated (`README.md`, `KNOWLEDGE.md`,
   `DEPLOYMENT.md`, `MODEL_HANDOFF.md`).
 
-## Fifth pass — sticky tab sub-headers + consistent scroll fades (2026-12-31)
+## Fifth pass, sticky tab sub-headers + consistent scroll fades (2026-12-31)
 
 - Owner test notes: GitHub widget should fade like the cards; Projects,
   Experience, About (and Contact for consistency) need a compact sticky
@@ -902,7 +902,7 @@ playsinline preload="metadata" poster=…>` block in `ProjectCard.svelte`
   `aria-hidden` while the bar is on; SSR ships the bar hidden; no-JS never
   shows the bar. Projects focus fallback: if filtering hides the bar, focus
   moves to the matching in-flow chip.
-- Pages: Projects header now `<Subhead eyebrow="01 — Work" title="Projects"
+- Pages: Projects header now `<Subhead eyebrow="01, Work" title="Projects"
 lead=… compact={filterChips}>` with the toolbar (shared `filterChips`
   snippet) as children; filters keep working in the bar. Experience, About
   (`lead={profile.summary}`, `.intro` paragraphs in their own Reveal) and
@@ -919,15 +919,15 @@ lead=… compact={filterChips}>` with the toolbar (shared `filterChips`
 - Docs updated: `DESIGN.md`, `KNOWLEDGE.md`, `README.md`, `PLAN.md`,
   `TESTING.md` (T1–T8), `MODEL_HANDOFF.md`.
 
-## Skills tab — "The Skill Trail" (2026-12-31, branch `feat/skills-trail`)
+## Skills tab, "The Skill Trail" (2026-12-31, branch `feat/skills-trail`)
 
-- Owner brief: new "Skills" tab inspired by rleonardi.com/interactive-resume —
+- Owner brief: new "Skills" tab inspired by rleonardi.com/interactive-resume, 
   personalised (weekend cyclist, PS5 gamer, Kobo reader), Butter & Plum palette,
   a 5–8 slide story from the resume PDF only, with the resume's skills as a
   gamified chart in a middle slide. Branched from `feat/pastel-journey-redesign`
   (`feat/skills-trail`).
 - Added: `content/skills.ts` (7 stops: start, Cognizant, Globant, skill-tree
-  checkpoint, Nagarro, UBS, finish — every fact/date/number from the resume;
+  checkpoint, Nagarro, UBS, finish, every fact/date/number from the resume;
   only owner-supplied personal tags are non-resume); `src/lib/trail/ride.ts`
   (pure hold/transition timeline, unit-tested); `TrailScene.svelte` (pastel
   landscape + cyclist, parallax/tints driven by `--x`/`--dusk`/`--night`);
@@ -961,7 +961,7 @@ npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
 - Docs updated: `PLAN.md`, `TESTING.md`, `DESIGN.md`, `KNOWLEDGE.md`,
   `README.md`, `MODEL_HANDOFF.md`, `PROGRESS.md`.
 
-## Sixth pass — fades/sticky fixed for client-side navigation (2026-12-31)
+## Sixth pass, fades/sticky fixed for client-side navigation (2026-12-31)
 
 - Diagnosed the owner's report ("scrolling off again", GH widget not fading,
   no tab cards fading in): my probes had only used full page loads. With
@@ -970,11 +970,11 @@ npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
   scroll offset → everything stayed opaque with no fades; and
   `html { scroll-behavior: smooth }` animated SvelteKit's scroll-to-top, leaving
   the new page parked at the old offset for hundreds of ms.
-- Fix 1: `src/lib/reveal/fade.ts` rewritten stateless — `inP`/`outP` from the
+- Fix 1: `src/lib/reveal/fade.ts` rewritten stateless, `inP`/`outP` from the
   current rect each frame; removed `decided`/`entered`/restore-check; added a
   90ms post-register re-measure. `Reveal`/`RevealProse` APIs unchanged.
 - Fix 2: removed `scroll-behavior: smooth` (and its reduced-motion override)
-  from `html` in `app.css` — route changes and Back/Forward jump/restore
+  from `html` in `app.css`, route changes and Back/Forward jump/restore
   instantly.
 - Verified (CDP, client-side flows): home bottom → Work nav → y=0, ops
   [1,1,0×6]; wheel to 980 → [0.977, 0.977, 1, 1, 0×4] + bar on 53px; open
@@ -989,7 +989,7 @@ npm run build` green; BASE_PATH crawl 6 routes 200, unknown 404, tile 200,
   pass. Docs updated (KNOWLEDGE, DESIGN, PLAN, TESTING U1–U7, PROGRESS,
   MODEL_HANDOFF).
 
-## Release — merged to main, pushed, deployed (2026-12-31)
+## Release, merged to main, pushed, deployed (2026-12-31)
 
 - History audit: linear chain `9425bfe (old main) → 0f724f7 … 5aa94b5 (pastel
 redesign + all passes) → f6037aa (Skills tab) → 7859ea9 (EDITING_GUIDE) →
@@ -1032,7 +1032,7 @@ enablement)`. `main` was an ancestor of the tip; no commits existed on any
   [1,1,1,1,0,0,0,0] with 53px sticky bar; Skills tab loads; no unexpected
   console errors.
 
-## Portfolio dedupe + humanise copy — uncommitted, pending owner review (2026-12-31)
+## Portfolio dedupe + humanise copy, uncommitted, pending owner review (2026-12-31)
 
 Owner instruction for this pass: work solo, **no commits, no push**; all
 changes stay uncommitted in the working tree so the owner can discard or
@@ -1185,7 +1185,7 @@ commit. Baseline before edits: `npm run check` 0/0, `npm run test` 32 passed,
 - **Uncommitted** on `main` (`d4ac946`), together with the pending dedupe
   pass. No commit, push or deploy (owner said no commits until their review).
 
-### Sticky breadcrumbs — remediation after first self-critic pass (2027-01-01)
+### Sticky breadcrumbs, remediation after first self-critic pass (2027-01-01)
 
 - Self-critic (fresh context) confirmed B1–B7 and found: (medium) desktop
   sticky sidebar sat at `top: 84px`, clipped under the 68–113px bar;
@@ -1211,7 +1211,7 @@ commit. Baseline before edits: `npm run check` 0/0, `npm run test` 32 passed,
   (independent re-probe on port 4198; processes stopped/verified gone).
   Accepted as complete on top of the uncommitted dedupe pass; no commit/push.
 
-## Branch feat/portfolio-redesign — milestones 1–2 + reviewer fixes (2027-01-01)
+## Branch feat/portfolio-redesign, milestones 1–2 + reviewer fixes (2027-01-01)
 
 - Branch `feat/portfolio-redesign` created from `main` (`d4ac946`); 9 commits.
 - Milestone 1: hero positioning + proof chips, resume download (`static/resume.pdf`),

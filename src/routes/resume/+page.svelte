@@ -39,11 +39,11 @@
         <h2 id="links-h">Sections</h2>
       </Reveal>
       <ul class="plain">
-        <li><a href={withBase('/about/')}>About, summary, strengths and current focus</a></li>
+        <li><a href={withBase('/projects/')}>Work, selected projects</a></li>
         <li><a href={withBase('/experience/')}>Experience, four roles and case studies</a></li>
         <li><a href={withBase('/skills/')}>Skills, resume skill tree</a></li>
         <li><a href={withBase('/writing/')}>Writing, articles and talks</a></li>
-        <li><a href={withBase('/projects/')}>Projects, selected work</a></li>
+        <li><a href={withBase('/about/')}>About, summary, strengths and current focus</a></li>
         <li><a href={withBase('/contact/')}>Contact, email, GitHub, LinkedIn</a></li>
       </ul>
     </section>

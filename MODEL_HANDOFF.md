@@ -1,5 +1,67 @@
 # Model Handoff
 
+## Sticky detail breadcrumbs — also uncommitted (2027-01-01)
+
+- On top of the uncommitted dedupe pass below (still no commits/push), the
+  owner asked for sticky breadcrumbs wherever present. Both breadcrumbs
+  (project detail, experience detail) now use a shared
+  `src/lib/components/Breadcrumbs.svelte`: a CSS-only pinned bar rendered
+  inside `<main>` as an in-flow `.crumb-spacer` plus a
+  `position: fixed; top: var(--header-h); z-index: 40` bar (height token
+  `--crumb-h: 2.8125rem` in `app.css`, header-style translucent
+  background/blur/border). Fixed, not sticky, so it stays pinned at page
+  bottom even on short viewports; the spacer keeps layout height unchanged.
+  No-JS mobile falls back to sticky at `top: 0` (no spacer). Both detail-page
+  `.sidebar` sticky offsets are `calc(var(--header-h) + var(--crumb-h) + 1rem)`
+  to clear the bar; link focus uses an inset ring.
+- Also removed a duplicated CSS block accidentally left inside the
+  `@media (max-width: 900px)` rule of `src/routes/experience/[slug]/+page.svelte`
+  by the dedupe pass (now only `.sidebar { position: static }`).
+- Evidence: `TESTING.md` B1–B7 (first pass) + R1–R8 (after remediation);
+  check 0/0, 32 tests, lint 0, both builds; BASE_PATH crawl; CDP at 1440×900,
+  390×844, 844×390, 320×568: bar 68–113 in view at top and max scroll, back
+  link click from 844×390 page bottom, sidebar clears bar (cardTop 129), Tab
+  focus ring inset, night, reduced motion, SPA nav, no-JS mobile; no console
+  errors. First self-critic pass findings (sidebar clipped, sticky release at
+  short viewports, stale B-range, focus ring clipped) all fixed and
+  re-verified. Server and Chrome stopped and verified gone.
+- Still **uncommitted** on `main` (`d4ac946`) together with the dedupe pass;
+  owner review pending, no commit/push.
+
+## Uncommitted dedupe pass — read this first (2026-12-31)
+
+- HEAD is still `d4ac946` on `main`. **The working tree is dirty on purpose:**
+  a portfolio dedupe + humanise pass (M1–M6 in `PLAN.md` / `PROGRESS.md`) is
+  implemented and verified but **uncommitted, pending owner review**.
+  Owner instruction: no commits, no push — do not commit, discard or push it
+  unless the owner asks in a later session.
+- What changed: slimmed `Profile`/`Project`/`TrailChapter`/`trailFinish`
+  content model; Home §02/§04 now derive from `caseStudies`/projects; About
+  skills section replaced by a Skills pointer; Contact location card slimmed;
+  Experience list renders `summary`, experience detail renders
+  Responsibilities/Outcomes once with the single Draft badge; project detail
+  links only in the sidebar; Skills chapters/finish compacted; em dashes and
+  hedging filler removed from user-visible copy (verbatim article/talk titles
+  excepted); tests rewritten. No new facts; `needsReview: true` retained.
+- Evidence: `TESTING.md` D1–D6 (check 0/0, 32 tests, lint 0, both builds,
+  BASE_PATH crawl 18 routes + 404 with 0 broken/unprefixed URLs, grep proofs
+  at 0, CDP browser checks at 1440×900 + 390×844 including Skills ride holds).
+  Verification server/browsers were stopped and verified gone.
+- Resume validation (TESTING V1–V8) also done: identity, roles/dates/numbers,
+  skills table, education and article/talk URLs all match the Feb 2026 resume
+  PDF. Three fixes were applied and re-verified: LinkedIn URL now the
+  resume’s suffixed form, React summary wording restored to the resume’s,
+  and the Svelte & SvelteKit webinar sentence restored to About.
+- Engineering Strengths were then restored at the owner’s request
+  (2027-01-01, TESTING S1–S4): `Profile.strengths` (4 resume items) renders
+  only on About, and the summary’s “translating complex requirements…”
+  sentence is back. Every discrete resume fact is now covered (phone number
+  intentionally unpublished). Do not re-drop the strengths section without
+  owner instruction.
+- Next step is the owner's: review the diff (`git diff`), then discard
+  (`git checkout -- .` / `git restore .`) or commit it themselves. Live site
+  still serves the committed `d4ac946` release until then.
+
 ## Current state
 
 - **`main` is the release branch** and holds the complete site: Butter & Plum
@@ -65,7 +127,8 @@
 
 ## Current task
 
-None — release complete and **live**. `main` is pushed to `origin`
+Owner review of the uncommitted dedupe pass above (see top section). The
+underlying release is complete and **live**. `main` is pushed to `origin`
 (`https://github.com/codeabider/portfolio.git`, up to date with local `main`).
 Pages is enabled (GitHub Actions source, HTTPS enforced) and the Deploy
 workflow run 52957792055 (attempt 2) is green: build + deploy succeeded.
@@ -115,3 +178,15 @@ snapshot and redeploys; every push to `main` also deploys.
   GitHub Pages", then `https://codeabider.github.io/portfolio/` and deep links.
 - Probe scripts live in the orchestrator temp dir (not the repo); restart
   `vite preview` after each rebuild.
+
+
+## Reminder
+- Skill progress math in Skills tab needs rework (per-skill years vs org tenures).
+
+## Current branch state (2027-01-01)
+
+- Active branch: `feat/portfolio-redesign` (not `main`). `main` remains at `d4ac946`.
+- HEAD: `50772d2` (reviewer fixes). Working tree clean.
+- Milestones 1 and 2 implemented; dedupe refactor and footer fix applied.
+- Verification: check 0/0, tests 32/32, lint 0, build green.
+- Resume PDF privacy decision pending owner replacement of `static/resume.pdf`.

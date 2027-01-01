@@ -133,8 +133,8 @@ case studies and projects, and deploy to GitHub Pages at
    1B via Ollama, spellbook fast path, LED effects, Telegram bot; software
    tested, Pi hardware wiring pending. [AI Agents, Experiments].
 5. `ai-agent-tutorial` — AI Agent Tutorial — learn-by-uncommenting local AI
-   companion (Svelte + FastAPI + Ollama + RAG + streaming + voice, LEARN_01–18).
-   [RAG, Full Stack].
+   companion (Svelte + FastAPI + Ollama + RAG + streaming + voice + optional
+   OpenCode Go, LESSON_01–30). [RAG, Full Stack].
 6. `workout-tracker` — Workout Tracker — local-first strength/body tracker
    with optional Supabase sync; live at
    https://codeabider.github.io/workout-tracker/ . [Frontend, Full Stack].
@@ -596,3 +596,85 @@ push and let it deploy.
 - Verification before merge: check 0/0, 32 tests, lint 0, both builds green,
   BASE_PATH crawl clean, 18/18 route×viewport sweep (incl. `/skills/`), no
   PDF/resume/private files in `build/`, `npm ci --dry-run` clean.
+
+## Eighth pass — portfolio dedupe + humanise copy (2026-12-31, uncommitted)
+
+Owner instruction: solo work, **no commits, no push**; every change stays in
+the working tree for owner review/discard. Goal: each career/project fact is
+stated in full exactly once on its detail page, with plain copy and no new
+facts. Tabs kept: Home, About, Skills, Projects (+detail), Experience
+(+detail), Contact.
+
+- **M1 content model:** `Profile` keeps only name, role, positioning, summary,
+  location, email, github, linkedin, siteUrl, writing, talks, education
+  (removed `headline`, `strengths`, `aiFocus`, `highlights`, `skillGroups`/
+  `SkillGroup`); `Project.contribution` removed. `TrailChapter` is one `line`
+  per role; `trailFinish` is a short close + About link. Resume skillBranches
+  (12 skills, ranks/years) unchanged.
+- **M2 templates:** Home derives §02 from `caseStudies` and §04 from
+  non-featured AI Agents/RAG projects, duplicate experience button removed;
+  About uses the canonical summary lead, trimmed intro and a Skills pointer;
+  Contact location card is location + Experience link only, bottom note gone.
+- **M3 detail templates:** Experience list renders `summary` with no draft
+  chips and a one-line About teaser. Experience detail renders
+  Responsibilities (`bullets`), body without Responsibilities/Outcomes,
+  Outcomes (`outcomes[]`), then "Architecture", with the single Draft badge.
+  Project detail renders links/`linksNote` once in the sidebar, with no
+  contribution section and no sidebar status/timeframe repeats.
+- **M4 Skills:** 7-stop ride structure/ids kept; compact chapter slides and a
+  slim finish slide (off-clock only in the hero player card).
+- **M5 copy:** duplicated body sections and enumeration/limitation repeats
+  removed across the 8 projects and 4 case studies; `linksNote` and preview
+  captions shortened to one line; em dashes and hedging filler removed from
+  user-visible copy everywhere except verbatim external article/talk titles.
+  Hard rule: no new facts; `needsReview: true` retained on all case studies.
+- **M6 tests/docs:** content/skills tests rewritten for the slimmed model;
+  `TESTING.md` D1–D6 records baseline, checks, BASE_PATH crawl, grep proofs
+  and browser checks; `PROGRESS.md`, `KNOWLEDGE.md` and `MODEL_HANDOFF.md`
+  record the uncommitted state.
+- Acceptance: `npm run check && npm run test && npm run lint && npm run build`
+  plus `BASE_PATH=/portfolio npm run build` green, no broken internal links,
+  no em dashes in user-visible copy (verbatim titles excepted), each fact in
+  full exactly once per detail page. Status: implemented and verified,
+  **uncommitted pending owner review; no commit/push made**.
+- **Follow-up (2027-01-01, owner request):** Engineering Strengths restored
+  once on About (plus the summary’s “translating complex requirements…”
+  sentence), completing full resume coverage. Structure follows current
+  portfolio guidance: proof-first Home/Experience/Projects, Skills as
+  evidence, About as credibility (strengths, writing/talks, education),
+  Contact as the next step. Evidence: `TESTING.md` S1–S4. Still uncommitted.
+
+## Ninth pass — sticky detail breadcrumbs (2027-01-01, owner request, uncommitted)
+
+- **Goal:** breadcrumbs stay reachable from anywhere on the page. Present
+  only on project detail (`/projects/<slug>/`) and experience detail
+  (`/experience/<slug>/`); both become a pinned bar directly under the fixed
+  site header for the whole page.
+- **Approach:** new shared `src/lib/components/Breadcrumbs.svelte`, rendered
+  inside `<main>` (outside `.wrap`) on both detail pages as an in-flow spacer
+  plus a `position: fixed; top: var(--header-h); z-index: 40` bar (height
+  token `--crumb-h: 2.8125rem` in `app.css`), with the same translucent
+  header background, blur and bottom border as the site header / Subhead
+  bar; the inner `<nav class="wrap">` keeps page alignment. Fixed (not
+  sticky) so the bar stays pinned to the bottom of the page even on short
+  viewports; the spacer keeps layout height unchanged. No-JS mobile falls
+  back to sticky at `top: 0` because the site header flows in-page there.
+  Pure CSS (`<nav aria-label="Breadcrumb">`, `aria-current="page"`, 44px
+  link target, inset focus ring, current crumb ellipsizes on narrow
+  screens): no JS, no duplicate DOM, no layout shift. Both detail-page
+  `.sidebar` sticky offsets include `--crumb-h` so the sidebar clears the
+  bar.
+- Also fixed an accidental duplicated CSS block inside the
+  `@media (max-width: 900px)` rule of the experience detail page (introduced
+  by the uncommitted dedupe pass); it now only sets `.sidebar { position: static }`.
+- **Acceptance criteria:** breadcrumb bar sits flush under the header and
+  stays in view at all scroll positions, including page bottom, at 1440×900,
+  390×844 and short landscape (844×390); back link clickable and navigates
+  to the index page; sticky sidebar cards clear the bar on desktop; no
+  horizontal overflow; keyboard focus ring fully visible; correct in night
+  theme, reduced motion, client-side navigation, and no-JS mobile;
+  check/test/lint/build green. No other breadcrumbs exist to convert.
+  Status: implemented, first self-critic review raised 2 medium + 2 low
+  findings (sidebar clipped, sticky release at short viewports, stale doc
+  range, focus ring clipped), all remediated and re-verified (TESTING R1–R8,
+  full evidence B1–R8). Uncommitted pending owner review, no commit/push.

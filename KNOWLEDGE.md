@@ -31,9 +31,10 @@
   `needsReview` flag).
 - `static/images/projects/<slug>/` — screenshots / original illustrations.
 - `static/` — favicon, og-image, `.nojekyll`.
-- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, RevealProse, Subhead, JourneyScene, GitHubActivity, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
+- `src/lib/` — types, content loader (`content.ts`), markdown helper, `withBase()` helper, components (Seo, Reveal, RevealProse, Subhead, Breadcrumbs, JourneyScene, GitHubActivity, ScrollProgress, ProjectCard, Lightbox, ArchitectureDiagram, CopyEmail).
   - `src/lib/reveal/fade.ts` — shared two-way scroll-fade engine (`registerFade(el)` → unregister; one rAF-throttled scroll listener; fade band `clamp(160px, 30vh, 280px)`; **stateless** — opacity/translateY are recomputed purely from `getBoundingClientRect()` plus `innerHeight` on every frame, with no "seen/entered" flags; a 90ms post-register re-measure covers SvelteKit's scroll reset; undo restores inline styles). Used by `Reveal.svelte` (wrapper + one-shot stagger cascade via IntersectionObserver) and `RevealProse.svelte` (registers each direct child of the rendered Markdown body, skipping `<hr>`).
   - `src/lib/components/Subhead.svelte` — tab sub-header for `/projects/`, `/experience/`, `/about/`, `/contact/`: in-flow header (eyebrow, h1, lead, optional children + `compact` snippet) plus a **fixed overlay bar** (heading + compact chips) that fades in once a 1px sentinel after the header crosses under the main header (IntersectionObserver, `rootMargin: -69px 0 0 0`). While the bar is on: bar `aria-hidden=false`, in-flow extras `inert` + `aria-hidden=true`; while off the reverse. No layout height changes, so no jump/scroll-anchoring fight.
+  - `src/lib/components/Breadcrumbs.svelte` — pinned breadcrumb bar used by project and experience detail pages (the only breadcrumbs on the site). Rendered inside `<main>` before `.wrap` as an in-flow `.crumb-spacer` (height `--crumb-h: 2.8125rem`, defined in `app.css`) plus `.crumb-bar` (`position: fixed; top: var(--header-h); z-index: 40`, header bg/blur/border, height `--crumb-h`), so it stays under the site header at every scroll position including page bottom on short viewports; inner `<nav class="wrap">` aligns with page content. CSS-only, 44px link target, inset focus ring (`outline-offset: -3px`), current crumb ellipsizes; `@media (scripting: none) and (max-width: 720px)` hides the spacer and falls back to `position: sticky; top: 0` because the no-JS header flows in-page. Both detail pages' `.sidebar` sticky offset is `calc(var(--header-h) + var(--crumb-h) + 1rem)` to clear the bar.
   - `src/lib/scene/journey.ts` — procedural three.js world (terrain, road ribbon, car, instanced trees/palms/rocks/umbrellas/wildflowers, coastal sea on the right, clouds, fireflies, time-of-day keys) and scroll controller; `createJourney(canvas, stage, { reduced, settings, onReady })` → `{ setSettings, dispose }`.
   - `src/lib/scene/settings.ts` — three-free camera defaults `{ height: 88, back: 28, look: -6, fov: 36, shift: 7 }`, limits, clamping/sanitising (imported by both the scene and `JourneyScene.svelte`, so no three.js in the main chunk).
   - `src/lib/components/JourneyScene.svelte` — fixed `aria-hidden` home stage: inline SVG sunrise poster (always rendered, permanent fallback), canvas, dawn/dusk/night grading layers, stars, sun/moon orbs; lazy `import('$lib/scene/journey')`.
@@ -181,3 +182,50 @@ height: 100svh; overflow: clip`, pulled under the header with
   `sweep.mjs` (9 routes × 2 viewports). Headless CSS smooth scrolling is slow;
   poll until scrollY settles instead of fixed sleeps.
 - Still no new dependencies, no runtime fetch, no PDF/phone/private data.
+
+## Dedupe + humanise pass (2026-12-31, uncommitted)
+
+- **Content model is now single-source:** `Profile` has no `headline`
+  (use `role`), `strengths`, `aiFocus`, `highlights` or `skillGroups`;
+  `Project` has no `contribution`. Home §02 renders from `caseStudies`
+  (company, role, `summary`, slug link) and §04 from non-featured projects in
+  `AI Agents`/`RAG` (title, tagline, slug link) — do not re-add hand-written
+  copies in `content/profile.ts`.
+- **Skills trail:** `TrailChapter` is company/role/timeframe/location, one
+  `line`, and a case-study link (no `story`/`loot`/`achievement`, no `short`).
+  `trailFinish` is kicker/title/lead plus `aboutLabel`/`aboutHref` and
+  `backToStart` only (no `strengths`/`route`/`also`). Off-clock labels live
+  only in the hero player card. `skillBranches` (12 resume skills) unchanged.
+- **Detail pages render each fact once:** experience detail =
+  Responsibilities from `bullets`, body (its own Responsibilities/Outcomes
+  sections deleted in content), Outcomes from `outcomes[]`, Architecture
+  diagram. Project detail links/`linksNote` render only in the sidebar.
+  Experience list cards render `summary` only; About no longer lists skill
+  groups (Skills page owns resume skills, project pages own stacks).
+- **Copy rule:** no em dashes in user-visible copy (`src/`, `content/`,
+  `static/` artwork, `scripts/`); eyebrow/SEO separators use `·`/`|`.
+  The only em dashes left are the verbatim external article/talk titles in
+  `content/profile.ts` (keep those byte-for-byte). Case studies keep
+  `needsReview: true` and the single detail-page Draft badge.
+- **State:** all of the above is uncommitted on `main` (`d4ac946`) pending
+  owner review by explicit owner instruction; nothing was committed or
+  pushed. Verify with `TESTING.md` D1–D6 before committing.
+
+## Engineering Strengths restored (2027-01-01, supersedes the V7 omission)
+
+- Owner asked for the resume’s Engineering Strengths back, once. They now
+  live in `Profile.strengths` (`content/profile.ts`, 4 items using the
+  resume titles/wording) and render **only on About**, between the intro and
+  the Skills pointer: summary → intro (incl. webinar) → strengths → skills
+  pointer → writing/talks → education. Do not add them to Home or Skills;
+  Home stays proof-first (derived from case studies/projects) and Skills
+  stays the ranks/years evidence page.
+- `profile.summary` also carries the resume’s “translating complex
+  requirements into clean, accessible and user-friendly interfaces” sentence.
+  With the earlier LinkedIn/React/webinar fixes, every discrete resume fact
+  is now covered on the site (phone number intentionally unpublished).
+  Strength techniques (infinite scroll, lazy loading, SOLID, explainability,
+  architectural discussions, separation of concerns, mentor peers) each
+  appear exactly once, in `content/profile.ts`.
+- Still uncommitted on `main` (`d4ac946`), pending owner review; no
+  commit/push. Evidence: `TESTING.md` S1–S4.

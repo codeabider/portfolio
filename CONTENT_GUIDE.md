@@ -14,7 +14,7 @@ no runtime API calls. Edit a file, run the checks, and the site rebuilds.
 Required fields: `slug`, `title`, `tagline`, `description` (card text),
 `kind`, `status`, `timeframe`, `featured`, `categories`, `tags`, `stack`
 (grouped `[{label, items}]`), `gallery`, `body` (Markdown overview &
-motivation), `features`, `architecture`, `dataFlow`, `contribution`,
+motivation), `features`, `architecture`, `dataFlow`,
 `decisions`, `challenges`, `lessons`. Optional: `role`, `repoUrl`, `demoUrl`,
 `linksNote`, `related` (slugs; related projects are also auto-derived by shared
 category), `needsReview`.
@@ -85,9 +85,9 @@ grounded in resume statements only.
 
 ## Profile, contact & identity
 
-Edit `content/profile.ts` for name, role, headline, positioning, summary,
-location, email, GitHub, LinkedIn, strengths, AI focus, highlights, skill
-groups (no percentages — evidence links point at project/case-study routes),
+Edit `content/profile.ts` for name, role, positioning, summary,
+location, email, GitHub, LinkedIn, strengths, writing, talks,
+education (no percentages — evidence links point at project/case-study routes),
 writing entries (`title` + optional `href`), talks (`title` + optional `href`),
 and education. `/about/` renders an external link when `href` is present and
 falls back to a plain title with an honest note when it is not. The phone

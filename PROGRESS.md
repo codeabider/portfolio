@@ -1031,3 +1031,200 @@ enablement)`. `main` was an ancestor of the tip; no commits existed on any
   client-side nav home → Work: y=0, card ops [1,1,0,…]; wheel to 900 →
   [1,1,1,1,0,0,0,0] with 53px sticky bar; Skills tab loads; no unexpected
   console errors.
+
+## Portfolio dedupe + humanise copy — uncommitted, pending owner review (2026-12-31)
+
+Owner instruction for this pass: work solo, **no commits, no push**; all
+changes stay uncommitted in the working tree so the owner can discard or
+commit. Baseline before edits: `npm run check` 0/0, `npm run test` 32 passed,
+`npm run lint` exit 0, `npm run build` green (HEAD `d4ac946`).
+
+- **M1 content model:** removed `Profile.headline`, `Profile.strengths`,
+  `Profile.aiFocus`, `Profile.highlights`, `Profile.skillGroups` (+ `SkillGroup`
+  interface) and `Project.contribution` from `src/lib/types.ts` and all
+  content. `content/profile.ts` now keeps only name, role, positioning,
+  summary, location, email, github, linkedin, siteUrl, writing, talks,
+  education, with positioning/summary reworded plainly (same facts).
+  `TrailChapter` dropped `story`/`loot`/`achievement` for one `line` per role
+  (100,000+ users; nearly 50%; ~10%; Svelte 3 to 5). `trailFinish` dropped the
+  strengths grid, route timeline and writing/talks paragraph; it is now a
+  short close plus a link to About. The 12 resume skills are unchanged.
+- **M2 Home/About/Contact:** Home §02 derives from `caseStudies` (company,
+  role, summary, `/experience/<slug>/`); §04 derives from non-featured
+  AI Agents/RAG projects (title + tagline + link); duplicate "Full experience
+  timeline" button removed. About leads with the canonical summary, intro
+  trimmed with no metric enumeration, skills section replaced by a pointer to
+  the Skills page noting project stacks live on project pages. Contact
+  location card shows location + Experience link only; bottom phone/PDF note
+  removed.
+- **M3 Experience/Projects templates:** Experience list cards render
+  `summary`, no per-card Draft chips, no draft sentence in the lead, and the
+  writing teaser is one linked line to About. Experience detail keeps one
+  Draft badge ("Case study draft, pending my review."), renders
+  Responsibilities from `bullets`, body without its Responsibilities/Outcomes
+  sections, Outcomes from `outcomes[]`, then "Architecture". Project detail
+  has no My contribution section; demo/repo/`linksNote` render once in the
+  sidebar; sidebar Status/Timeframe repeats removed.
+- **M4 Skills page:** 7-stop ride structure and ids kept. Chapter slides are
+  compact (kicker, company, role, one `line`, case-study link; achievement
+  card removed). Finish slide is a short close + CTAs + About link; strengths
+  grid, route card and second off-clock block removed (off-clock remains only
+  in the hero player card).
+- **M5 copy:** experience bodies lost their Responsibilities/Outcomes
+  sections and the "High level only:" / "Verified from my resume:" /
+  UBS proprietary-code sentences. Project bodies trimmed stack enumerations
+  and limitation repeats (facts remain in features/decisions/challenges);
+  `linksNote` shortened to one factual line per local project; illustration
+  captions shortened to one short line keeping "Illustrative preview"
+  (Birthday Card screenshot caption kept factual). Em dashes removed from
+  all user-visible copy in `src/`, `content/`, `static/` artwork and
+  `scripts/` (verbatim external article/talk titles in `content/profile.ts`
+  are the only remaining em dashes), plus filler/hedging phrases. No new
+  facts: every number, date, employer, stack item and limitation already
+  existed in the previous text/resume sources. `needsReview: true` kept on
+  all 4 case studies with the single detail-page draft badge.
+- **M6 tests + docs:** `tests/content.test.ts` dropped contribution and
+  skillGroups assertions; `tests/skills.test.ts` rewritten for `line`
+  chapters and slim `trailFinish` (ids, dates, roles, hrefs, allowed
+  percentages, 12 resume skills, off-clock labels). Evidence in `TESTING.md`
+  (D1–D6 plus self-review, one remediation pass, final re-review).
+- **Verification (actual):** baseline above; after implementation and again
+  after remediation: check 0/0, 32 tests passed, lint 0, `npm run build` and
+  `BASE_PATH=/portfolio npm run build` green; served crawl 18 routes 200 +
+  unknown 404, 37 internal URLs, 0 broken, 0 unprefixed; grep proof 0 removed
+  -field references and 0 em dashes outside verbatim titles; CDP browser
+  checks at 1440×900 and 390×844 (Home, Skills ride holds at `--x` 0/2/6,
+  project + experience detail, About, Contact) with agreeing DOM counts and
+  screenshots reviewed. Verification server (127.0.0.1:4188) and headless
+  Chrome probes stopped and verified gone.
+- **Current state:** uncommitted working-tree changes only on `main`
+  (`d4ac946`); nothing committed, pushed or deployed. Owner to review, then
+  discard or commit as they choose.
+
+## Resume validation after dedupe (2026-12-31, still uncommitted)
+
+- Compared the full site content against
+  `resume/Harshdeep Bilaiya_FrontEnd_10_YoE_Resume_Feb_2026.pdf` (identity,
+  summary, all 17 experience bullets with dates/roles/numbers, the 12-row
+  skills table, education, articles/talk links). Evidence table V1–V8 in
+  `TESTING.md`.
+- **Verified correct:** roles/dates/locations/companies, every percentage
+  (~15%, nearly 50%, ~30%, ~10% ×2, ~20%), 100,000+ users, 5+ modules, 15+
+  engineers, Svelte 3→5, skills ranks/years, education, and exact
+  article/talk URL sets (PDF annotations == site hrefs). Resume phone number
+  is absent from site content.
+- **Fixed (3):** LinkedIn URL now uses the resume annotation
+  (`/in/harshdeep-bilaiya-362094158`, live-checked HTTP 200; the old short
+  URL returned LinkedIn’s HTTP 999), profile summary now says “working
+  exposure to React in large-scale production systems” (resume wording), and
+  the delivered Svelte & SvelteKit webinar sentence was restored to the
+  About intro (it had been lost in the intro trim and was absent from the
+  built site).
+- **Known intentional omissions** (owner’s dedupe instruction dropped the
+  strengths grid): infinite scroll, lazy loading, SOLID principles,
+  explainability, architectural discussions and clean separation of concerns
+  are not on the site; underlying bullet-supported facts remain covered.
+- Re-verification after fixes: check 0/0, 32 tests, lint 0, both builds green;
+  built About contains the webinar sentence and only the suffixed LinkedIn
+  URL. Still no commit/push.
+
+## Engineering Strengths restored, full resume coverage (2027-01-01, uncommitted)
+
+- Owner reversed the V7 omission: the resume’s four Engineering Strengths
+  are back, once, as a canonical section on About (after the intro, before
+  the Skills pointer), backed by a restored `Profile.strengths` in
+  `content/profile.ts` and rendered only there. Wording is the resume’s:
+  knowledge-graph tools for exploration/explainability/validation;
+  cross-functional work, code reviews and architectural discussions;
+  infinite scroll, lazy loading, modular components, clean separation of
+  concerns, maintainability/scalability/load times; Three.js/Svelte
+  prototyping, SOLID principles, mentoring peers.
+- The summary’s “translating complex requirements into clean, accessible and
+  user-friendly interfaces” sentence was also restored to `profile.summary`,
+  completing the resume summary (with the earlier React-wording, clients and
+  webinar fixes, every resume summary/strengths fact is now covered; “clean
+  architecture” and close collaboration with designers/backend/data teams
+  are covered in substance by the architecture/cross-functional strengths
+  plus the UBS/Nagarro bullets).
+- Structure follows current portfolio guidance (web research): proof-first
+  Home/Experience/Projects, Skills as evidence, About as the credibility
+  page (strengths → skills pointer → writing/talks → education), Contact as
+  the next step. No strengths content was added to Home or Skills.
+- Tests: `content.test.ts` now asserts the 4 strength titles and key
+  phrases. Verification (TESTING S1–S4): check 0/0, 32 tests, lint 0, both
+  builds green; coverage grep all present; strength techniques occur once
+  (only `content/profile.ts`, only About renders them); CDP About checks at
+  1440×900 + 390×844 clean. Server/browser stopped and verified gone.
+- Still uncommitted on `main` (`d4ac946`); no commit/push.
+
+## Sticky breadcrumbs on detail pages (2027-01-01, uncommitted)
+
+- Owner request: keep the breadcrumbs visible when scrolled to the bottom of
+  a page. Converted both existing breadcrumbs (project detail, experience
+  detail) to a shared, CSS-only sticky bar:
+  `src/lib/components/Breadcrumbs.svelte`, rendered before `.wrap` so it
+  spans full width and pins at `top: var(--header-h)` under the fixed site
+  header; `z-index: 40`, header-style background/blur/border; inner
+  `<nav class="wrap" aria-label="Breadcrumb">`; 44px link target; long current
+  crumb ellipsizes; no-JS mobile pins at `top: 0`. Removed the old per-page
+  `.breadcrumb` markup/CSS from both detail pages.
+- Also removed an accidental duplicate block of `.main-col`/`.section-list`/
+  `.sidebar` CSS inside the `@media (max-width: 900px)` rule of the
+  experience detail page (introduced by the dedupe pass; it now only sets
+  `.sidebar { position: static }`).
+- No other breadcrumbs exist on the site (grep: only these two routes).
+- Verification (TESTING B1–B7): `npm run check` 0/0, `npm run test` 32/32,
+  `npm run lint` 0, `npm run build` and `BASE_PATH=/portfolio npm run build`
+  green; HEAD-style server on 4188 serving `BASE_PATH` build; CDP at
+  1440×900 + 390×844 on both detail pages: bar at y=68..113 flush under
+  header at scroll top and page bottom, hit-tested back link click navigates
+  to `/projects/` / `/experience/`, SPA list→detail→back, night theme,
+  reduced motion, no-JS mobile (bar pinned at top 0 while header flowed
+  away); `scrollWidth == innerWidth`; no console errors; screenshots
+  reviewed (day desktop/mobile, night desktop, no-JS mobile).
+- **Uncommitted** on `main` (`d4ac946`), together with the pending dedupe
+  pass. No commit, push or deploy (owner said no commits until their review).
+
+### Sticky breadcrumbs — remediation after first self-critic pass (2027-01-01)
+
+- Self-critic (fresh context) confirmed B1–B7 and found: (medium) desktop
+  sticky sidebar sat at `top: 84px`, clipped under the 68–113px bar;
+  (medium) sticky-in-`main` bar released at page bottom on short viewports
+  (844×390: bar at −19..26, hidden behind the header); (low) docs cited
+  B1–B6 instead of B1–B7; (low) link focus ring top clipped by the header.
+- Fixes: `app.css` gains `--crumb-h: 2.8125rem`; `Breadcrumbs.svelte` now
+  renders a `.crumb-spacer` + `position: fixed; top: var(--header-h)` bar of
+  height `--crumb-h` (no-JS mobile keeps a sticky fallback at `top: 0` with
+  the spacer hidden); link focus uses `outline-offset: -3px` + inset
+  box-shadow; both detail-page `.sidebar` offsets are now
+  `calc(var(--header-h) + var(--crumb-h) + 1rem)`; stale doc ranges fixed.
+- Re-verification (TESTING R1–R8): check 0/0, 32/32 tests, lint 0, both
+  builds green; CDP at 1440×900, 390×844, 844×390 and 320×568 on both detail
+  pages: fixed bar 68–113 in view at top and max scroll everywhere, back link
+  click from 844×390 page bottom navigates, sidebar cardTop 129 > barBottom
+  113 (h2 hit-test ok), keyboard Tab reaches crumb with inset focus ring,
+  night/reduced-motion/SPA/no-JS mobile pass, no console errors. Noted
+  pre-existing 320px layout-viewport widening on `/projects/` and
+  `/projects/magical-companion/` (wide filter row / badge), unrelated.
+  Server and Chrome stopped and verified gone. Still uncommitted; no commit/push.
+- Final self-critic pass: all four findings confirmed fixed, no new defects
+  (independent re-probe on port 4198; processes stopped/verified gone).
+  Accepted as complete on top of the uncommitted dedupe pass; no commit/push.
+
+## Branch feat/portfolio-redesign — milestones 1–2 + reviewer fixes (2027-01-01)
+
+- Branch `feat/portfolio-redesign` created from `main` (`d4ac946`); 9 commits.
+- Milestone 1: hero positioning + proof chips, resume download (`static/resume.pdf`),
+  About "Now" section, case studies approved (`needsReview: false`), skill-trail stop order fixed.
+- Milestone 2: `/writing/` and `/resume/` pages, `visualizer360` project, nav updated.
+- Dedupe refactor: home §02/§04 are pointers; About keeps strengths/Now; Resume is a hub;
+  writing/talks canonical on `/writing/`; education moved to `/resume/`.
+- Reviewer fixes: dead CSS removed (check 0/0), education rendered on `/resume/`,
+  experience teaser corrected, RAG link added, proof chip contextualised,
+  resume CTA removed from Contact, trailFinish orphan data removed, tests updated.
+- Footer restoration fix: `body.skills-route` class toggled on mount/unmount.
+- Verification on HEAD: `npm run check` 0 errors/0 warnings, `npm test` 32/32,
+  `npm run lint` 0, `npm run build` + BASE_PATH build green.
+- Resume PDF privacy decision pending owner: published `/resume.pdf` is currently
+  byte-identical to the source resume (includes phone number). Owner will replace
+  the file; download link stays unchanged.

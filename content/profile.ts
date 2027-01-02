@@ -29,6 +29,7 @@ export const profile: Profile = {
   email: 'hbilaiya2@gmail.com',
   github: 'https://github.com/codeabider',
   linkedin: 'https://www.linkedin.com/in/harshdeep-bilaiya-362094158',
+  toptal: 'https://www.toptal.com/developers/resume/harshdeep-bilaiya',
   // Canonical site origin. Override per deployment target with PUBLIC_SITE_URL
   // (or SITE_URL) at build time; defaults to the Vercel production site.
   siteUrl: ((): string => {

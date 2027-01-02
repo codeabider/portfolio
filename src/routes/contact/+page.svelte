@@ -45,6 +45,13 @@
                 >LinkedIn: Harshdeep Bilaiya ↗</a
               >
             </li>
+            {#if profile.toptal}
+              <li>
+                <a href={profile.toptal} target="_blank" rel="noopener noreferrer"
+                  >Toptal: Harshdeep Bilaiya ↗</a
+                >
+              </li>
+            {/if}
           </ul>
         </div>
       </Reveal>

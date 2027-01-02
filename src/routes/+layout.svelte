@@ -192,6 +192,9 @@
       <a href={`mailto:${profile.email}`}>Email</a>
       <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      {#if profile.toptal}
+        <a href={profile.toptal} target="_blank" rel="noopener noreferrer">Toptal ↗</a>
+      {/if}
     </nav>
     <p class="copyright">
       © {new Date().getFullYear()}

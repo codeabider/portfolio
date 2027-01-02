@@ -122,6 +122,7 @@ export interface Profile {
   github: string;
   linkedin: string;
   siteUrl: string;
+  toptal?: string;
   /** Public path (relative to the site base) to a downloadable resume PDF, if published. */
   resumeUrl?: string;
   /** Short, current-focus statements rendered on About ("Now"). */

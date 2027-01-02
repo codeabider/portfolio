@@ -45,6 +45,9 @@
         <li><a href={withBase('/writing/')}>Writing, articles and talks</a></li>
         <li><a href={withBase('/about/')}>About, summary, strengths and current focus</a></li>
         <li><a href={withBase('/contact/')}>Contact, email, GitHub, LinkedIn</a></li>
+        {#if profile.toptal}
+          <li><a href={profile.toptal} target="_blank" rel="noopener noreferrer">Toptal, verified talent profile ↗</a></li>
+        {/if}
       </ul>
     </section>
 
